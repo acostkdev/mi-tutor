@@ -6,6 +6,11 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+//Ruta para el ejemplo de la tarjeta KEVIN
+Route::get('/aviso-examen', function () {
+    return view('aviso-examen-example');
+});
+
 Route::middleware([
     'auth:sanctum',
     config('jetstream.auth_session'),
