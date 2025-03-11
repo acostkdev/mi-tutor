@@ -13,4 +13,8 @@ class Grupo extends Model
         'idCuentaTutor',
         'letra'
     ];
+
+    public function tutor()  {
+        return $this->belongsTo(Tutor::class,'idCuentaTutor','idCuentaTutor');
+    }
 }

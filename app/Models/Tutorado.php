@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class Tutorados extends Model
+class Tutorado extends Model
 {
     protected $table = 'tutorados';
     protected $primaryKey = 'idCuentaTutorado';
