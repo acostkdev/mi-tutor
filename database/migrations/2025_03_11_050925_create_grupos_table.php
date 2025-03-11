@@ -17,7 +17,7 @@ return new class extends Migration
             $table->char('letra');
             $table->timestamps();
 
-
+            $table->foreign('idCuentaTutor')->references('idCuentaTutor')->on('tutores')->onDelete('cascade');
         });
     }
 
