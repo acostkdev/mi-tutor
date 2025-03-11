@@ -15,6 +15,6 @@ class Asistencia extends Model
     ];
 
     public function tutorado()  {
-        return $this->belongsTo(Tutor::class,'idCuentaTutorado','idCuentaTutorado');
+        return $this->belongsTo(Tutorado::class,'idCuentaTutorado','idCuentaTutorado');
     }
 }
