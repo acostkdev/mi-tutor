@@ -29,16 +29,21 @@ class UserController extends Controller
     {
 
         $request->validate([
-            'curp' => 'required|string|max:18|unique:users,curp',
-            'contrasena' => 'required|string|min:8',
+            'curp' => 'required|max:18|',
+            'contrasena' => 'required|min:8',
             'rol' => 'required',
         ]);
 
-         User::create([
+        User::insert([
+            'curp' => $request->curp,
+            'contrasena' => Hash::make($request->contrasena),
+            'rol' => $request->rol]);
+
+         /*User::create([
             'curp' => $request->curp,
             'contrasena' => Hash::make($request->contrasena),
             'rol' => $request->rol,
-        ]);
+        ]);*/
 
         return response()->json('Success');
     }
