@@ -93,7 +93,7 @@ class UserController extends Controller
 
 
     /**
-     * Actualiza un usuario. (TODAVIA NO ESTA TERMINADO)
+     * Actualiza un usuario.
      */
     public function update(Request $request, string $curp)
     {
@@ -103,20 +103,14 @@ class UserController extends Controller
             'rol' => 'required|max:1',
         ]);
 
-        $user = User::where('curp',$curp)->firstOrFail();
-
-        
-
         $validated['contrasena'] = Hash::make($validated['contrasena']);
 
-        
+        User::where('curp',$curp)->update([
+            'contrasena' => $validated['contrasena'],
+            'rol' => $validated['rol']
+        ]);
 
-        $user->contrasena = $validated['contrasena'];
-        $user->rol = $validated['rol'];
-
-        
-
-        return redirect()->route('personas.index');
+        return redirect()->route('users.index');
     }
 
 
