@@ -28,21 +28,23 @@ class UserController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'curp' => 'required|string|max:18|unique:users,curp',
-            'contrasena' => 'required|string|min:8',
+            'curp' => 'required|max:18|',
+            'contrasena' => 'required|min:8',
             'rol' => 'required',
         ]);
-    
-        $user = User::create([
+
+        User::insert([
+            'curp' => $request->curp,
+            'contrasena' => Hash::make($request->contrasena),
+            'rol' => $request->rol]);
+
+         /*User::create([
             'curp' => $request->curp,
             'contrasena' => Hash::make($request->contrasena),
             'rol' => $request->rol,
-        ]);
-    
-        return response()->json([
-            'message' => 'Usuario creado exitosamente',
-            'curp' => $user->curp, // Devolvemos `curp` en lugar de `id`
-        ]);
+        ]);*/
+
+        return response()->json('Success');
     }
 
 
@@ -95,7 +97,7 @@ class UserController extends Controller
 
 
     /**
-     * Actualiza un usuario. (TODAVIA NO ESTA TERMINADO)
+     * Actualiza un usuario.
      */
     public function update(Request $request, string $curp)
     {
@@ -105,28 +107,21 @@ class UserController extends Controller
             'rol' => 'required|max:1',
         ]);
 
-        $user = User::where('curp',$curp)->firstOrFail();
-
-        
-
         $validated['contrasena'] = Hash::make($validated['contrasena']);
 
-        
+        User::where('curp',$curp)->update([
+            'contrasena' => $validated['contrasena'],
+            'rol' => $validated['rol']
+        ]);
 
-        $user->contrasena = $validated['contrasena'];
-        $user->rol = $validated['rol'];
-
-        
-
-        return redirect()->route('personas.index');
+        return redirect()->route('users.index');
     }
 
     
     public function destroy(string $curp)
-    {
-        $user = User::where('curp', $curp)->firstOrFail();
-        $user->delete();
-        return redirect()->route('users.index')->with('success', 'Usuario eliminado correctamente.');
+    {   
+        User::where('curp',$curp)->delete();
+        return redirect()->route('users.index');
     }
 
 }
