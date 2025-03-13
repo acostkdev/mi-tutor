@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Hash;
 
 //RUTA DE LA API DE USUARIOS
 Route::apiResource('users',UserController::class);
+
 //RUTA PARA LOGIN
 Route::post('/loginUser', [UserController::class, 'login'])->name('users.login');
 

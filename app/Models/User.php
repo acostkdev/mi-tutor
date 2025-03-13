@@ -26,7 +26,7 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $table = 'users';
-    protected $primaryKey = 'curp';
+    //publi $primaryKey = 'curp';
     public $timestamps = true;
 
     protected $fillable = [
