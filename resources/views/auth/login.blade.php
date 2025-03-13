@@ -12,17 +12,19 @@
             </div>
         @endsession
 
-        <form method="POST" action="{{ route('login') }}">
+        <form method="POST" action="{{ route('users.login') }}">
             @csrf
-
+            
+            <!-- CURP -->
             <div>
-                <x-label for="email" value="{{ __('Email') }}" />
-                <x-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
+                <x-label for="curp" value="CURP" />
+                <x-input id="curp" class="block mt-1 w-full" type="text" name="curp" required autofocus />
             </div>
 
-            <div class="mt-4">
-                <x-label for="password" value="{{ __('Password') }}" />
-                <x-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="current-password" />
+             <!-- Contraseña -->
+             <div class="mt-4">
+                <x-label for="contrasena" value="Contraseña" />
+                <x-input id="contrasena" class="block mt-1 w-full" type="password" name="contrasena" required />
             </div>
 
             <div class="block mt-4">
