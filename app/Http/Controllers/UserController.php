@@ -27,20 +27,22 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-
         $request->validate([
             'curp' => 'required|string|max:18|unique:users,curp',
             'contrasena' => 'required|string|min:8',
             'rol' => 'required',
         ]);
-
-         User::create([
+    
+        $user = User::create([
             'curp' => $request->curp,
             'contrasena' => Hash::make($request->contrasena),
             'rol' => $request->rol,
         ]);
-
-        return response()->json('Success');
+    
+        return response()->json([
+            'message' => 'Usuario creado exitosamente',
+            'curp' => $user->curp, // Devolvemos `curp` en lugar de `id`
+        ]);
     }
 
 
@@ -119,16 +121,12 @@ class UserController extends Controller
         return redirect()->route('personas.index');
     }
 
-
-
-
-
     
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $curp)
     {
-        
+        $user = User::where('curp', $curp)->firstOrFail();
+        $user->delete();
+        return redirect()->route('users.index')->with('success', 'Usuario eliminado correctamente.');
     }
+
 }
