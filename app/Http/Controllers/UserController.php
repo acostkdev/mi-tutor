@@ -15,8 +15,12 @@ class UserController extends Controller
      */
     public function index()
     {
-        return response()->json(User::all());
+        $users = User::all();
+        return view('example-apicrud', compact('users'));
+        
     }
+
+
 
      /**
      * Crea un nuevo usuario.
@@ -39,14 +43,20 @@ class UserController extends Controller
         return response()->json('Success');
     }
 
+
+
+
     /**
      * Muestra un usuario específico.
      */
     public function show(string $curp)
     {
-        $user = User::findOrFail($curp);
-        return response()->json($user);
+        $user = User::where('curp',$curp)->firstOrFail();
+        return view('edit', compact('user'));
     }
+
+
+
 
 
     /**
@@ -78,39 +88,47 @@ class UserController extends Controller
         ]);
     }
 
+
+
+
+
     /**
-     * Actualiza un usuario.
+     * Actualiza un usuario. (TODAVIA NO ESTA TERMINADO)
      */
     public function update(Request $request, string $curp)
     {
-        $user = User::findOrFail($curp);
 
-        $request->validate([
-            'contrasena' => 'nullable|string|min:8',
-            'rol' => 'nullable|char',
+        $validated = $request->validate([
+            'contrasena' => 'required|min:8',
+            'rol' => 'required|max:1',
         ]);
 
-        if ($request->has('contrasena')) {
-            $user->contrasena = Hash::make($request->contrasena);
-        }
+        $user = User::where('curp',$curp)->firstOrFail();
 
-        if ($request->has('rol')) {
-            $user->rol = $request->rol;
-        }
+        
 
-        $user->save();
+        $validated['contrasena'] = Hash::make($validated['contrasena']);
 
-        return response()->json($user);
+        
+
+        $user->contrasena = $validated['contrasena'];
+        $user->rol = $validated['rol'];
+
+        
+
+        return redirect()->route('personas.index');
     }
 
+
+
+
+
+    
     /**
      * Remove the specified resource from storage.
      */
     public function destroy(string $curp)
     {
-        $user = User::findOrFail($curp);
-        $user->delete();
-
-        return response()->json(['message' => 'Usuario eliminado']);
+        
     }
 }
