@@ -20,3 +20,7 @@ Route::middleware([
         return view('dashboard');
     })->name('dashboard');
 });
+
+Route::get('/modal', function () {
+    return view('components.modal');
+});
