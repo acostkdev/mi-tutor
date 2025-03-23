@@ -26,7 +26,9 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $table = 'users';
-    //publi $primaryKey = 'curp';
+    protected $primaryKey = 'curp';
+    protected $keyType = 'string';
+    public $incrementing = false;
     public $timestamps = true;
 
     protected $fillable = [
@@ -55,6 +57,10 @@ class User extends Authenticatable
     protected $appends = [
         'profile_photo_url',
     ];
+
+    protected $primaryKey = 'curp';  // Usamos 'curp' como clave primaria
+    public $incrementing = false;    // No usamos autoincremento
+    protected $keyType = 'string';   // El tipo de la clave es string, ya que 'curp' es un string
 
     /**
      * Get the attributes that should be cast.

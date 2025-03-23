@@ -16,8 +16,7 @@ class UserController extends Controller
     public function index()
     {
         $users = User::all();
-        return view('example-apicrud', compact('users'));
-        
+        return response()->json($users, 200);
     }
 
 
@@ -33,18 +32,14 @@ class UserController extends Controller
             'rol' => 'required',
         ]);
 
-        User::insert([
-            'curp' => $request->curp,
-            'contrasena' => Hash::make($request->contrasena),
-            'rol' => $request->rol]);
 
-         /*User::create([
+        $user = User::create([
             'curp' => $request->curp,
             'contrasena' => Hash::make($request->contrasena),
             'rol' => $request->rol,
-        ]);*/
+        ]);
 
-        return response()->json('Success');
+        return response()->json($user, 201);
     }
 
 
