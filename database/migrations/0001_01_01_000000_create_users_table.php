@@ -12,13 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
-            $table->string('curp',18);
+            $table->string('curp',18)->primary();
             $table->string('contrasena');
             $table->char('rol');
             $table->rememberToken();
             $table->timestamps();
 
-            $table->primary('curp');
+            
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {
