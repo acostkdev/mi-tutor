@@ -17,7 +17,7 @@ class UserApiTest extends TestCase
     use RefreshDatabase;
     
     /**
-     * ALEXXXIS
+     * ALEXXXIS 2 test de API
      */
     public function test_crear_usuario(): void
     {
@@ -51,7 +51,7 @@ class UserApiTest extends TestCase
     }
 
      /**
-     * SINUHE
+     * SINUHE 1 Controller y 1 Component
      */
     public function test_el_componente_test_component_funciona()
     {
@@ -70,7 +70,7 @@ class UserApiTest extends TestCase
     }
 
     /**
-     * KEVIN
+     * KEVIN 2 Componentes
      */
 
      /** @test */
@@ -111,7 +111,7 @@ class UserApiTest extends TestCase
 
 
      /**
-      * YAYO
+      * YAYO 1 test API y 1 de react
       */
 
       public function test_elimina_usuario_correctamente_y_redirecciona()
