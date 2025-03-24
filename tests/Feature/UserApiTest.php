@@ -6,7 +6,8 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
-
+use Livewire\Livewire;
+use PHPUnit\Framework\Attributes\Test;
 class UserApiTest extends TestCase
 {
     use RefreshDatabase;
@@ -43,5 +44,24 @@ class UserApiTest extends TestCase
                 ->assertJsonStructure([
                     '*' => ['curp', 'rol', 'created_at', 'updated_at']
                 ]);
+    }
+
+     /**
+     * SINUHE
+     */
+    public function test_el_componente_test_component_funciona()
+    {
+        Livewire::test(\App\Http\Livewire\TestComponent::class)
+            ->assertSee('Hola desde Livewire')
+            ->call('actualizarMensaje')
+            ->assertSee('Mensaje actualizado');
+    }
+
+    public function test_la_ruta_test_carga_correctamente()
+    {
+        $response = $this->get('/test');
+
+        $response->assertStatus(200);
+        $response->assertSee('Hola desde Livewire');
     }
 }
