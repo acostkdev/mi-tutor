@@ -15,19 +15,16 @@ class EstudianteControllerTest extends TestCase
     {
         // Crear un usuario de prueba con el campo curp
         /** @var \App\Models\User $usuario */
-        $usuario = User::factory()->create();  // Usamos la fábrica para crear un usuario con CURP
+        $usuario = User::factory()->create();
 
         // Autenticamos al usuario
-        $response = $this->actingAs($usuario)  // Aquí autenticamos al usuario
-                        ->get('/inicio');  // Realizamos la petición GET a la ruta '/inicio'
+        $response = $this->actingAs($usuario)
+                        ->get('/inicio');
 
-        // Verificar que la respuesta fue exitosa (status 200)
         $response->assertStatus(200);
 
-        // Verificamos que la vista cargada sea la correcta
         $response->assertViewIs('estudiante.inicio');
 
-        // Verificamos que el CURP se muestre correctamente en la vista
         $response->assertSee($usuario->curp);
     }
 }
