@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 
+
 Route::get('/', function () {
     return view('welcome');
 });
@@ -20,4 +21,18 @@ Route::middleware([
 
 Route::get('/modal', function () {
     return view('components.modal');
+});
+
+Route::get('/test', function () {
+    return 'Hola desde Livewire';
+});
+
+
+Route::get('/test', function () {
+    return 'Hola desde Livewire';
+});
+
+
+Route::get('/test-component', function () {
+    return view('test-component-view');
 });
