@@ -140,4 +140,36 @@ class UserApiTest extends TestCase
             'curp' => 'ABC123456789MICH00',
         ]);
     }
+
+    /**
+     * SAUL 2 test 
+     */
+
+    /** @test */
+    #[Test]
+    public function un_usuario_no_autenticado_no_puede_acceder_a_rutas_protegidas()
+    {
+        $response = $this->get('/inicio');
+
+        $response->assertRedirect('/login');
+    }
+
+    /** @test */
+    #[Test]
+    public function puede_ver_la_pagina_de_inicio()
+    {
+        // Crear un usuario de prueba con el campo curp
+        /** @var \App\Models\User $usuario */
+        $usuario = User::factory()->create();
+
+        // Autenticamos al usuario
+        $response = $this->actingAs($usuario)
+                        ->get('/inicio');
+
+        $response->assertStatus(200);
+
+        $response->assertViewIs('estudiante.inicio');
+
+        $response->assertSee($usuario->curp);
+    }
 }
