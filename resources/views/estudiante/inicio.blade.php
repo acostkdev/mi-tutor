@@ -4,7 +4,7 @@
         <div class="flex flex-col space-y-4 w-full max-w-lg mx-2">
             <!-- Tarjeta de Bienvenida -->
             <div class="bg-white shadow-md rounded-lg overflow-hidden">
-                <h2 class="text-lg text-center font-semibold bg-[#86A0FE] text-white p-2 rounded-t-lg">Bienvenido {{ $estudiante->name ?? 'Invitado' }}</h2>
+                <h2 class="text-lg text-center font-semibold bg-[#86A0FE] text-white p-2 rounded-t-lg">Bienvenido {{ $estudiante->curp ?? 'Invitado' }}</h2>
                 <div class="p-4">
                     <div class="flex items-center justify-between mb-2">
                         <p class="text-sm">Seleccione la opción que requiera de acuerdo a sus actividades en:</p>
