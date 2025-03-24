@@ -25,10 +25,16 @@ class User extends Authenticatable
      *
      * @var array<int, string>
      */
+    protected $table = 'users';
+    protected $primaryKey = 'curp';
+    protected $keyType = 'string';
+    public $incrementing = false;
+    public $timestamps = true;
+
     protected $fillable = [
-        'name',
-        'email',
-        'password',
+        'curp',
+        'contrasena',
+        'rol'
     ];
 
     /**

@@ -1,9 +1,18 @@
 <?php
 
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+
+//RUTA DE LA API DE USUARIOS
+Route::apiResource('users',UserController::class);
+
+//RUTA PARA LOGIN
+Route::post('/loginUser', [UserController::class, 'login'])->name('users.login');
+
 
 // Ruta de prueba para verificar que la API funciona
 Route::get('/test', function () {

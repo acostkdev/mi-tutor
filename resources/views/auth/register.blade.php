@@ -5,29 +5,32 @@
         </x-slot>
 
         <x-validation-errors class="mb-4" />
-
-        <form method="POST" action="{{ route('register') }}">
+        <form method="POST" action="{{ route('users.store') }}">
             @csrf
 
+            <!-- CURP -->
             <div>
-                <x-label for="name" value="{{ __('Name') }}" />
-                <x-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
+                <x-label for="curp" value="CURP" />
+                <x-input id="curp" class="block mt-1 w-full" type="text" name="curp" required autofocus />
             </div>
 
-            <div class="mt-4">
-                <x-label for="email" value="{{ __('Email') }}" />
-                <x-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
+             <!-- Contraseña -->
+             <div class="mt-4">
+                <x-label for="password" value="Contraseña" />
+                <x-input id="password" class="block mt-1 w-full" type="password" name="contrasena" required />
             </div>
 
-            <div class="mt-4">
-                <x-label for="password" value="{{ __('Password') }}" />
-                <x-input id="password" class="block mt-1 w-full" type="password" name="password" required autocomplete="new-password" />
+             <!-- Rol -->
+             <div class="mt-4">
+                <x-label for="rol" value="Rol" />
+                <select id="rol" name="rol" class="block mt-1 w-full">
+                    <option value="A">Administrador</option>
+                    <option value="P">Tutor</option>
+                    <option value="E">Tutorado</option>
+                </select>
             </div>
 
-            <div class="mt-4">
-                <x-label for="password_confirmation" value="{{ __('Confirm Password') }}" />
-                <x-input id="password_confirmation" class="block mt-1 w-full" type="password" name="password_confirmation" required autocomplete="new-password" />
-            </div>
+
 
             @if (Laravel\Jetstream\Jetstream::hasTermsAndPrivacyPolicyFeature())
                 <div class="mt-4">
