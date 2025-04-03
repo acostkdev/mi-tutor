@@ -8,17 +8,20 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::middleware([
-    'auth:sanctum',
-    config('jetstream.auth_session'),
-    'verified',
-])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
-    // Ruta para la vista de inicio del estudiante
-    Route::get('/inicio', [EstudianteController::class, 'inicio'])->name('estudiante.inicio');
-});
+// Para desarrollo sin autenticación:
+Route::get('/dashboardE', function () {
+    return view('dashboard-inicio-estudiante');
+})->name('dashboardE'); // Quita el middleware auth para pruebas
+
+Route::get('/mi-informacionE', function () {
+    return view('dashboard-mi-informacionE');
+})->name('mi-informacionE'); // Quita el middleware auth para pruebas
+
+Route::get('/mi-informacionEe', function () {
+    return view('dashboard-mi-informacionE-editar');
+})->name('mi-informacionEe');
+
+
 
 //Ruta para el ejemplo de la tarjeta KEVIN
 Route::get('/aviso-examen', function () {
