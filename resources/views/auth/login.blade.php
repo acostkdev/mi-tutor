@@ -1,50 +1,29 @@
 <x-guest-layout>
-    <x-authentication-card>
-        <x-slot name="logo">
-            <x-authentication-card-logo />
-        </x-slot>
-
-        <x-validation-errors class="mb-4" />
-
-        @session('status')
-            <div class="mb-4 font-medium text-sm text-green-600">
-                {{ $value }}
-            </div>
-        @endsession
-
-        <form method="POST" action="{{ route('users.login') }}">
-            @csrf
-            
-            <!-- CURP -->
-            <div>
-                <x-label for="curp" value="CURP" />
-                <x-input id="curp" class="block mt-1 w-full" type="text" name="curp" required autofocus />
+    <div class="flex items-center justify-center min-h-screen bg-gray-100">
+        <div
+            class="relative bg-white p-10 rounded-md shadow-md w-full max-w-md overflow-hidden border-l border-gray-300">
+            {{-- Franja lateral derecha de colores --}}
+            <div class="absolute top-0 right-0 h-full w-1 flex flex-col">
+                <div class="h-1/3 bg-green-400 rounded-tr-md"></div>
+                <div class="h-1/3 bg-blue-400"></div>
+                <div class="h-1/3 bg-red-400 rounded-br-md"></div>
             </div>
 
-             <!-- Contraseña -->
-             <div class="mt-4">
-                <x-label for="contrasena" value="Contraseña" />
-                <x-input id="contrasena" class="block mt-1 w-full" type="password" name="contrasena" required />
+            {{-- Contenido del login --}}
+            <div class="flex flex-col items-center mb-6">
+                <img src="{{ asset('images/logo.png') }}" alt="MiTutor" class="h-16 mb-2">
             </div>
 
-            <div class="block mt-4">
-                <label for="remember_me" class="flex items-center">
-                    <x-checkbox id="remember_me" name="remember" />
-                    <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-                </label>
+            @livewire('login-form')
+
+            <div class="text-center mt-4">
+                <a href="{{ route('password.request') }}" class="text-sm text-gray-600 hover:underline">¿Olvidaste tu
+                    contraseña?</a>
             </div>
 
-            <div class="flex items-center justify-end mt-4">
-                @if (Route::has('password.request'))
-                    <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                        {{ __('Forgot your password?') }}
-                    </a>
-                @endif
-
-                <x-button class="ms-4">
-                    {{ __('Log in') }}
-                </x-button>
+            <div class="text-center mt-2">
+                <a href="#" class="text-xs text-gray-400 hover:underline">About us</a>
             </div>
-        </form>
-    </x-authentication-card>
+        </div>
+    </div>
 </x-guest-layout>
