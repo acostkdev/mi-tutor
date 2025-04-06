@@ -3,24 +3,43 @@
 namespace App\Livewire;
 
 use Livewire\Component;
+use App\Models\Tutorado;
 
 class MiInformacionE extends Component
 {
-    // Variables for the form fields - these would normally be populated from the database
-    // but we're just setting default values for the design
     public $hasDisability = null;
     public $disabilityDetails = '';
+
     public $hasIllness = null;
     public $illnessDetails = '';
+
     public $hasSpecialCondition = null;
     public $specialConditionDetails = '';
-    public function render()
+
+    public $generalNeeds = ''; // Para necesidadEspecial
+
+    public $tutorado;
+    public $curp = 'CURP1234567890123'; // Por ahora es fijo
+
+    public function mount()
     {
-        return view('livewire.mi-informacionE');
+        $this->tutorado = Tutorado::where('curp', $this->curp)->first();
+
+        if ($this->tutorado) {
+            $this->hasDisability = $this->tutorado->discapacidadFisica ? 'Sí' : 'No';
+            $this->disabilityDetails = $this->tutorado->discapacidadFisica;
+
+            $this->hasIllness = $this->tutorado->enfemerdad ? 'Sí' : 'No';
+            $this->illnessDetails = $this->tutorado->enfemerdad;
+
+            $this->hasSpecialCondition = $this->tutorado->situacionPsicologica ? 'Sí' : 'No';
+            $this->specialConditionDetails = $this->tutorado->situacionPsicologica;
+
+            // Guardar el valor de la condición especial en el campo generalNeeds
+            $this->generalNeeds = $this->tutorado->necesidadEspecial;
+        }
     }
 
-
-    // Method to toggle visibility of detail fields
     public function updatedHasDisability()
     {
         if ($this->hasDisability !== 'Sí') {
@@ -42,11 +61,26 @@ class MiInformacionE extends Component
         }
     }
 
-    // Method to save the form - this would normally save to the database
     public function saveSpecialNeeds()
     {
-        // Just for the design, this method doesn't do anything
+        if ($this->tutorado) {
+            // Aquí actualizamos la columna 'necesidadEspecial' directamente con el valor de la condición especial
+            $this->tutorado->discapacidadFisica = $this->hasDisability === 'Sí' ? $this->disabilityDetails : null;
+            $this->tutorado->enfemerdad = $this->hasIllness === 'Sí' ? $this->illnessDetails : null;
+
+            // Actualizamos 'necesidadEspecial' con la respuesta de la condición especial
+            $this->tutorado->necesidadEspecial = $this->hasSpecialCondition === 'Sí' ? $this->specialConditionDetails : null;
+            
+            // Guardamos en la base de datos
+            $this->tutorado->save();
+
+            session()->flash('message', 'Información de necesidades especiales guardada correctamente.');
+        }
+    }
+
+    public function render()
+    {
+        return view('livewire.mi-informacionE')
+            ->layout('layouts.template-estudiante');
     }
 }
-
-

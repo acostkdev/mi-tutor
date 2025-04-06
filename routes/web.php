@@ -1,7 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\EstudianteController; // Agregar esta línea
+use App\Http\Controllers\EstudianteController; // Agregar esta línea}use App\Livewire\MiInformacionE;
+use App\Livewire\MiInformacionE;
+use App\Livewire\MiInformacionEEditar;
+
+
 
 
 Route::get('/', function () {
@@ -20,8 +24,6 @@ Route::get('/mi-informacionE', function () {
 Route::get('/mi-informacionEe', function () {
     return view('dashboard-mi-informacionE-editar');
 })->name('mi-informacionEe');
-
-
 
 //Ruta para el ejemplo de la tarjeta KEVIN
 Route::get('/aviso-examen', function () {

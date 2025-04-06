@@ -7,54 +7,62 @@
         }">
             <h2 class="text-lg font-medium text-blue-400 bg-blue-50 py-2 px-4 rounded-lg mb-6">Necesidad especial</h2>
 
-            <!-- Pregunta 1 -->
-            <div class="mb-4">
-                <label class="block text-gray-700 mb-2">¿Cuenta con alguna discapacidad?</label>
-                <select x-model="disability" class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
-                    <option value="">--Seleccione una opción--</option>
-                    <option value="Sí">Sí</option>
-                    <option value="No">No</option>
-                </select>
-            </div>
-            <div class="mb-4" x-show="disability === 'Sí'" x-transition>
-                <label class="block text-gray-700 mb-2">¿Cuál?</label>
-                <textarea class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" rows="3" placeholder="Explique aquí..."></textarea>
-            </div>
+            <!-- Pregunta 1: Discapacidad -->
+<div class="mb-4">
+    <label class="block text-gray-700 mb-2">¿Cuenta con alguna discapacidad?</label>
+    <select wire:model.defer="hasDisability" class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" x-model="disability">
+        <option value="">--Seleccione una opción--</option>
+        <option value="Sí">Sí</option>
+        <option value="No">No</option>
+    </select>
+</div>
+<div class="mb-4" x-show="disability === 'Sí'" x-transition>
+    <label class="block text-gray-700 mb-2">¿Cuál?</label>
+    <textarea wire:model.defer="disabilityDetails" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" rows="3" placeholder="Explique aquí..."></textarea>
+</div>
 
-            <!-- Pregunta 2 -->
-            <div class="mb-4">
-                <label class="block text-gray-700 mb-2">¿Usted tiene alguna enfermedad?</label>
-                <select x-model="illness" class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
-                    <option value="">--Seleccione una opción--</option>
-                    <option value="Sí">Sí</option>
-                    <option value="No">No</option>
-                </select>
-            </div>
-            <div class="mb-4" x-show="illness === 'Sí'" x-transition>
-                <label class="block text-gray-700 mb-2">¿Cuál?</label>
-                <textarea class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" rows="3" placeholder="Explique aquí..."></textarea>
-            </div>
+<!-- Pregunta 2: Enfermedad -->
+<div class="mb-4">
+    <label class="block text-gray-700 mb-2">¿Usted tiene alguna enfermedad?</label>
+    <select wire:model.defer="hasIllness" class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" x-model="illness">
+        <option value="">--Seleccione una opción--</option>
+        <option value="Sí">Sí</option>
+        <option value="No">No</option>
+    </select>
+</div>
+<div class="mb-4" x-show="illness === 'Sí'" x-transition>
+    <label class="block text-gray-700 mb-2">¿Cuál?</label>
+    <textarea wire:model.defer="illnessDetails" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" rows="3" placeholder="Explique aquí..."></textarea>
+</div>
 
-            <!-- Pregunta 3 -->
-            <div class="mb-4">
-                <label class="block text-gray-700 mb-2">¿Usted tiene alguna condición especial?</label>
-                <select x-model="condition" class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
-                    <option value="">--Seleccione una opción--</option>
-                    <option value="Sí">Sí</option>
-                    <option value="No">No</option>
-                </select>
-            </div>
-            <div class="mb-4" x-show="condition === 'Sí'" x-transition>
-                <label class="block text-gray-700 mb-2">¿Cuál?</label>
-                <textarea class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" rows="3" placeholder="Explique aquí..."></textarea>
-            </div>
+<!-- Pregunta 3: Condición especial -->
+<div class="mb-4">
+    <label class="block text-gray-700 mb-2">¿Usted tiene alguna condición especial?</label>
+    <select wire:model.defer="hasSpecialCondition" class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" x-model="condition">
+        <option value="">--Seleccione una opción--</option>
+        <option value="Sí">Sí</option>
+        <option value="No">No</option>
+    </select>
+</div>
+<div class="mb-4" x-show="condition === 'Sí'" x-transition>
+    <label class="block text-gray-700 mb-2">¿Cuál?</label>
+    <textarea wire:model.defer="specialConditionDetails" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" rows="3" placeholder="Explique aquí..."></textarea>
+</div>
 
-            <!-- Botón Guardar -->
-            <div class="text-right">
-                <button class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded">
-                    Guardar
-                </button>
-            </div>
+<!-- Botón Guardar -->
+<div class="text-right">
+    <button wire:click="saveSpecialNeeds" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-4 rounded">
+        Guardar
+    </button>
+</div>
+
+<!-- Mensaje de éxito -->
+@if (session()->has('message'))
+    <div class="bg-green-100 text-green-700 border border-green-300 px-4 py-3 rounded-md text-sm font-medium">
+        {{ session('message') }}
+    </div>
+@endif
+
         </div>
 
         <!-- Right Side - General Information -->
@@ -69,17 +77,20 @@
 
                 <div class="flex flex-wrap md:flex-nowrap">
                     <div class="w-full md:w-2/3 space-y-2 mb-4 md:mb-0">
-                        <div><span class="font-semibold">Nombre:</span> Saul</div>
-                        <div><span class="font-semibold">Apellido paterno:</span> Romero</div>
-                        <div><span class="font-semibold">Apellido materno:</span> Cruz</div>
-                        <div><span class="font-semibold">Fecha de nacimiento:</span> 23/12/2003</div>
-                        <div><span class="font-semibold">Género:</span> Masculino</div>
-                        <div><span class="font-semibold">CURP:</span> ROCS031223HMNMRLA1</div>
-                        <div><span class="font-semibold">Tutor asignado:</span> Aurelio Amaury Coria Ramirez</div>
-                        <div>
-                            <span class="font-semibold">Necesidad especial:</span>
-                            <span class="bg-red-100 text-red-600 px-2 py-0.5 rounded text-xs uppercase font-bold">No</span>
+                    @if($tutorado)
+                        <div class="space-y-2">
+                            <p><strong>Nombre:</strong> {{ $tutorado->nombres }}</p>
+                            <p><strong>CURP:</strong> {{ $tutorado->curp }}</p>
+                            <p><strong>Correo:</strong> {{ $tutorado->email }}</p>
+                            <p><strong>Teléfono:</strong> {{ $tutorado->telefono }}</p>
+                            <p><strong>Carrera:</strong> {{ $tutorado->carrera }}</p>
+                            <!-- Agrega los campos que tengas en tu tabla -->
                         </div>
+                    @else
+                        <div class="text-red-600 font-semibold">
+                            No se encontró información del tutorado con CURP: {{ $curp }}
+                        </div>
+                    @endif
                     </div>
 
                     <div class="w-full md:w-1/3 flex justify-center items-start">
@@ -103,22 +114,18 @@
                 <h2 class="text-lg font-medium text-blue-400 bg-blue-50 py-2 px-4 rounded-lg mb-6">Información adicional</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="space-y-2">
-                        <div><span class="font-semibold">Teléfono:</span> 4434227563</div>
-                        <div><span class="font-semibold">Estado civil:</span> Soltero</div>
-                        <div><span class="font-semibold">Email:</span> saulromero200323@gmail.com</div>
-                        <div><span class="font-semibold">Municipio:</span> Morelia</div>
+                        <div><span class="font-semibold">Teléfono:</span> {{ $tutorado->telefono }}</div>
+                        <div><span class="font-semibold">Estado civil:</span> {{ $tutorado->estadoCivil }}</div>
+                        <div><span class="font-semibold">Email:</span> {{ $tutorado->email }}</div>
+                        <div><span class="font-semibold">Municipio:</span> {{ $tutorado->municipio }}</div>
                     </div>
                     <div class="space-y-2">
-                        <div><span class="font-semibold">Estado:</span> Michoacán</div>
-                        <div><span class="font-semibold">Calle y número:</span> Paseo del ébano 282</div>
-                        <div><span class="font-semibold">Código postal:</span> 58110</div>
-                        <div><span class="font-semibold">Colonia:</span> Prados verdes</div>
+                        <div><span class="font-semibold">Estado:</span> {{ $tutorado->estado }}</div>
+                        <div><span class="font-semibold">Calle y número:</span> {{ $tutorado->calleYnumero }}</div>
+                        <div><span class="font-semibold">Código postal:</span> {{ $tutorado->codigoPostal }}</div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-
-<!-- Alpine.js (agrega esto si aún no lo tienes) -->
-<script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
