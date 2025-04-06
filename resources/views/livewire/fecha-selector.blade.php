@@ -16,6 +16,6 @@
     </div>
     <!-- Botón de guardar -->
     <button class="bg-gray-300 text-black px-4 py-1 rounded-md">
-        Guardar
+        Terminar
     </button>
 </div>
