@@ -21,3 +21,7 @@ Route::middleware([
 Route::get('/modal', function () {
     return view('components.modal');
 });
+
+
+//RUTA PARA VER LA LISTA DE TUTORES Y TUTORADOS
+Route::view('lista-tutores-tutorados','lista-tutorados-tutores')->name('lista-tutores-tutorados');
