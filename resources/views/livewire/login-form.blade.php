@@ -1,49 +1,30 @@
-<div>
-    <x-authentication-card>
-        <x-slot name="logo">
-            <x-authentication-card-logo />
-        </x-slot>
-        <x-validation-errors class="mb-4" />
+@if (session()->has('error'))
+    <div class="bg-red-100 text-red-700 p-2 rounded mb-3 text-sm">
+        {{ session('error') }}
+    </div>
+@endif
 
-        @session('status')
-            <div class="mb-4 font-medium text-sm text-green-600">
-                {{ $value }}
-            </div>
-        @endsession
+<form wire:submit.prevent="login">
+    <div class="mb-4">
+        <input wire:model="curp" type="text" placeholder="curp"
+            class="w-full border border-gray-300 px-3 py-2 rounded shadow-sm focus:outline-none focus:ring focus:border-blue-300">
+        @error('curp') 
+            <span class="text-sm text-red-600">{{ $message }}</span> 
+        @enderror
+    </div>
 
-        <form method="POST" action="{{ route('users.login') }}">
-            @csrf
+    <div class="mb-4">
+        <input wire:model="contrasena" type="password" placeholder="contraseña"
+            class="w-full border border-gray-300 px-3 py-2 rounded shadow-sm focus:outline-none focus:ring focus:border-blue-300">
+        @error('contrasena') 
+            <span class="text-sm text-red-600">{{ $message }}</span> 
+        @enderror
+    </div>
 
-            <!-- CURP -->
-            <div>
-                <x-label for="curp" value="CURP" />
-                <x-input id="curp" class="block mt-1 w-full" type="text" name="curp" required autofocus />
-            </div>
+    <div class="flex flex-col space-y-2">
+        <button type="submit" class="bg-black text-white py-2 rounded hover:bg-gray-800 transition">
+            Iniciar Sesión
+        </button>
+    </div>
+</form>
 
-            <!-- Contraseña -->
-            <div class="mt-4">
-                <x-label for="contrasena" value="Contraseña" />
-                <x-input id="   " class="block mt-1 w-full" type="password" name="contrasena" required />
-            </div>
-
-            <div class="block mt-4">
-                <label for="remember_me" class="flex items-center">
-                    <x-checkbox id="remember_me" name="remember" />
-                    <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-                </label>
-            </div>
-
-            <div class="flex items-center justify-end mt-4">
-                @if (Route::has('password.request'))
-                    <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                        {{ __('Forgot your password?') }}
-                    </a>
-                @endif
-
-                <x-button class="ms-4">
-                    {{ __('Log in') }}
-                </x-button>
-            </div>
-        </form>
-    </x-authentication-card>
-</div>

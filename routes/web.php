@@ -4,9 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\EstudianteController; // Agregar esta línea}use App\Livewire\MiInformacionE;
 use App\Livewire\MiInformacionE;
 use App\Livewire\MiInformacionEEditar;
-
-
-
+use App\Livewire\LoginForm;
 
 Route::get('/', function () {
     return view('welcome');
@@ -55,3 +53,8 @@ Route::get('/test-component', function () {
 
 //RUTA PARA VER LA LISTA DE TUTORES Y TUTORADOS
 Route::view('lista-tutores-tutorados','lista-tutorados-tutores')->name('lista-tutores-tutorados');
+Route::get('/login-custom', LoginForm::class)->name('login.custom');
+
+Route::get('/dashboard-prueba', function () {
+    return view('dashboard-prueba');
+})->name('dashboard.prueba');

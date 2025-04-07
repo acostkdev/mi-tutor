@@ -30,10 +30,10 @@ class UserApiTest extends TestCase
         $response = $this->postJson(route('users.store'), $data);
 
         $response->assertStatus(201) // Código HTTP 201 significa "Creado"
-                 ->assertJson([
-                     'curp' => $data['curp'],
-                     'rol' => $data['rol'],
-                 ]);
+            ->assertJson([
+                'curp' => $data['curp'],
+                'rol' => $data['rol'],
+            ]);
 
         $this->assertDatabaseHas('users', ['curp' => $data['curp']]);
     }
