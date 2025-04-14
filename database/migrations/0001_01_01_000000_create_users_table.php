@@ -14,11 +14,11 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->string('curp',18)->primary();
             $table->string('contrasena');
-            $table->char('rol');
+            $table->enum('rol',['Admin','Estudiante','Profesor']);
             $table->rememberToken();
             $table->timestamps();
 
-            
+
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

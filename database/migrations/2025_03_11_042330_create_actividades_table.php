@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('actividades', function (Blueprint $table) {
             $table->id('idActividad');
-            $table->string('nombre',30);
+            $table->string('nombre');
             $table->text('descripcion');
             $table->timestamps();
         });
