@@ -1,7 +1,7 @@
 <x-guest-layout>
-    <div class="flex flex-col items-center">
+    <div class="flex flex-col items-center h-screen">
         @livewire('fecha-selector')
-        <div class="w-[1300px] h-[600px] bg-white mt-1 flex flex-col items-center overflow-y-auto">
+        <div class="w-5/6 h-4/5 mt-1 overflow-y-auto flex-shrink-0 flex flex-col items-center">
             @livewire('asistencia-card')
             @livewire('asistencia-card')
             @livewire('asistencia-card')
