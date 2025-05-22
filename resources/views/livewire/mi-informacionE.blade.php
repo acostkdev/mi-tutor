@@ -38,7 +38,7 @@
 <!-- Pregunta 3: Condición especial -->
 <div class="mb-4">
     <label class="block text-gray-700 mb-2">¿Usted tiene alguna condición especial?</label>
-    <select wire:model.defer="hasSpecialCondition" class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" x-model="condition">
+    <select wire:model.defer="PsychologicalSituation" class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" x-model="condition">
         <option value="">--Seleccione una opción--</option>
         <option value="Sí">Sí</option>
         <option value="No">No</option>
@@ -46,7 +46,7 @@
 </div>
 <div class="mb-4" x-show="condition === 'Sí'" x-transition>
     <label class="block text-gray-700 mb-2">¿Cuál?</label>
-    <textarea wire:model.defer="specialConditionDetails" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" rows="3" placeholder="Explique aquí..."></textarea>
+    <textarea wire:model.defer="PsychologicalSituationDetails" class="w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" rows="3" placeholder="Explique aquí..."></textarea>
 </div>
 
 <!-- Botón Guardar -->
@@ -70,7 +70,7 @@
             <!-- General Info Card -->
             <div class="bg-white rounded-lg shadow-md p-6 relative">
                 <div class="absolute top-3 right-3 bg-blue-500 text-white py-1 px-3 rounded-full text-sm font-semibold">
-                    MATRICULA: 01
+                        <div><span class="font-semibold">MATRICULA:</span> {{ $tutorado->idCuentaTutorado }}</div>
                 </div>
 
                 <h2 class="text-lg font-medium text-blue-400 bg-blue-50 py-2 px-4 rounded-lg mb-6 mt-7">Mi información general</h2>
@@ -95,7 +95,7 @@
 
                     <div class="w-full md:w-1/3 flex justify-center items-start">
                         <div class="w-32 h-32 overflow-hidden rounded-full">
-                            <img src="https://via.placeholder.com/150" alt="Foto de perfil" class="w-full h-full object-cover">
+                            <img src="{{ asset('storage/' . $tutorado->fotoPerfil) }}" alt="Foto de perfil" class="w-full h-full object-cover">
                         </div>
                     </div>
                 </div>

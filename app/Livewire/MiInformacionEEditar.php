@@ -11,7 +11,7 @@ class MiInformacionEEditar extends Component
 {
     use WithFileUploads;
 
-    public $foto, $nuevaFoto;
+    public $fotoPerfil, $nuevaFoto;
     public $nombres, $apellidoPaterno, $apellidoMaterno, $fechaNacimiento;
     public $genero, $telefono, $estadoCivil, $email, $municipio;
     public $estado, $calleYnumero, $codigoPostal, $colonia;
@@ -30,6 +30,7 @@ class MiInformacionEEditar extends Component
         'calleYnumero' => 'required|string|max:70',
         'codigoPostal' => 'required|string|max:5',
         'colonia' => 'nullable|string|max:50',
+        'fotoPerfil' => 'nullable|string|max:255',
     ];
 
     public function mount()
@@ -51,7 +52,7 @@ class MiInformacionEEditar extends Component
         $this->calleYnumero = $tutorado->calleYnumero;
         $this->codigoPostal = $tutorado->codigoPostal;
         $this->colonia = $tutorado->colonia;
-        $this->foto = $tutorado->foto; // el campo que ya tienes en la BD
+        $this->fotoPerfil = $tutorado->fotoPerfil; // el campo que ya tienes en la BD
 
     }
 
@@ -76,14 +77,17 @@ class MiInformacionEEditar extends Component
         'estado' => $this->estado,
         'calleYnumero' => $this->calleYnumero,
         'codigoPostal' => $this->codigoPostal,
-        'colonia' => $this->colonia
+        'colonia' => $this->colonia,
+        'fotoPerfil' => $this->fotoPerfil
         
     ]);
-    if ($this->nuevaFoto) {
+        if ($this->nuevaFoto) {
         $nombreArchivo = $this->nuevaFoto->store('fotos', 'public');
-        $tutorado->foto = $nombreArchivo;
+        $tutorado->fotoPerfil = $nombreArchivo;
+         $tutorado->save(); 
+
     }
-    
+        
 
     session()->flash('mensaje', '¡Datos actualizados correctamente!');
 }

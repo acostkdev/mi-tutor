@@ -11,7 +11,7 @@
             <!-- Datos generales -->
             <div class="bg-white rounded-lg shadow">
                 <div class="bg-[#86A0FE] text-white p-1 rounded-t-lg shadow-sm mb-2 text-center">
-                    <h2 class="text-xl font-medium">Bienvenido Nombre</h2>
+                    <h2 class="text-xl font-medium">Bienvenido {{ $tutorado->nombres }}</h2>
                 </div>
                 <div class="p-4 pl-0">
 
@@ -25,8 +25,8 @@
 
                     <div class="rounded-md p-1">
                         <div class="space-y-2">
-                            <p class="pl-3"><span class="font-medium">Matrícula: num</span> </p>
-                            <p class="pl-3"><span class="font-medium">Carrera deseada: carr</span> </p>
+                            <p class="pl-3"><span class="font-medium">Matrícula: {{ $tutorado->idCuentaTutorado }} </span> </p>
+                            <p class="pl-3"><span class="font-medium">Carrera deseada: {{ $tutorado->carrera }} </span> </p>
                             <p class="pl-3">
                                 <span class="font-medium">Necesidad especial:</span>
                                 <span class="bg-red-100 text-red-600 px-2 py-0.5 rounded text-xs font-semibold">SI/NO</span>
