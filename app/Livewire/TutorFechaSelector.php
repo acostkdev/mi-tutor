@@ -4,7 +4,7 @@ namespace App\Livewire;
 
 use Livewire\Component;
 
-class FechaSelector extends Component
+class TutorFechaSelector extends Component
 {
     public $fechas = [];
     public $fechaSeleccionada = '';
@@ -24,6 +24,6 @@ class FechaSelector extends Component
     }
     public function render()
     {
-        return view('livewire.fecha-selector');
+        return view('livewire.tutor-fecha-selector');
     }
 }

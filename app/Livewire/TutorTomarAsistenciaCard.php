@@ -4,12 +4,12 @@ namespace App\Livewire;
 
 use Livewire\Component;
 
-class TomarAsistenciaCard extends Component
+class TutorTomarAsistenciaCard extends Component
 {
     public $grupo;
 
     public function render()
     {
-        return view('livewire.tomar-asistencia-card');
+        return view('livewire.tutor-tomar-asistencia-card');
     }
 }
