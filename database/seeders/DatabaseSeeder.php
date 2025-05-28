@@ -5,6 +5,9 @@ namespace Database\Seeders;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Database\Seeders\GrupoSeeder;
+use Database\Seeders\TutorSeeder;
+use Database\Seeders\UserSeeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -20,5 +23,11 @@ class DatabaseSeeder extends Seeder
             'contrasena' => 'XXX',
             'rol' => 'A'
         ]);*/
+        
+        $this->call([
+        UserSeeder::class,
+        TutorSeeder::class,
+        GrupoSeeder::class,
+    ]);
     }
 }
