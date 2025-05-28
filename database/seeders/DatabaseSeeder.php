@@ -8,6 +8,7 @@ use Illuminate\Database\Seeder;
 use Database\Seeders\GrupoSeeder;
 use Database\Seeders\TutorSeeder;
 use Database\Seeders\UserSeeder;
+use Database\Seeders\TutoradoSeeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -28,6 +29,7 @@ class DatabaseSeeder extends Seeder
         UserSeeder::class,
         TutorSeeder::class,
         GrupoSeeder::class,
+        TutoradoSeeder::class,
     ]);
     }
 }

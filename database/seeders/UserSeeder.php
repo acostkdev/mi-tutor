@@ -20,7 +20,10 @@ class UserSeeder extends Seeder
     ];
 
     foreach ($usuarios as $usuario) {
-        User::create($usuario);
+        \App\Models\User::firstOrCreate(
+            ['curp' => $usuario['curp']],
+            $usuario
+        );
     }
     }
 }

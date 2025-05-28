@@ -80,7 +80,10 @@ class TutorSeeder extends Seeder
         ];
 
         foreach ($tutores as $tutor) {
-            Tutor::create($tutor);
+            Tutor::firstOrCreate(
+                ['idCuentaTutor' => $tutor['idCuentaTutor']],
+                $tutor
+            );
         }
     }
 }
