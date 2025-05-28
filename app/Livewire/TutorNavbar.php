@@ -4,10 +4,10 @@ namespace App\Livewire;
 
 use Livewire\Component;
 
-class InicioEstudiante extends Component
+class TutorNavbar extends Component
 {
     public function render()
     {
-        return view('livewire.inicio-estudiante');
+        return view('livewire.tutor-navbar');
     }
 }
