@@ -1,5 +1,5 @@
 <div @class([
-    'bg-white shadow-lg flex flex-col justify-between py-6 fixed h-full z-20',
+    'bg-white shadow-lg flex flex-col justify-between py-6 fixed z-20',
     'transition-all duration-300 ease-in-out',
 
     // Ancho y alineación general basados en el estado $isOpen
@@ -7,6 +7,12 @@
     'w-64' => $isOpen, // Ancho amplio si está expandido
     'items-center' => !$isOpen, // Centra los elementos si está contraído
     'items-start px-4' => $isOpen, // Alinea a la izquierda y añade padding si está expandido
+
+    // Altura del sidebar:
+    'h-full' => $isOpen, // Ocupa toda la altura si está abierto
+    // En pantallas pequeñas y cuando está cerrado, la altura se limita a lo que ocupe el contenido visible.
+    // md:h-full asegura que en escritorio, aunque esté "contraído", siga ocupando toda la altura.
+    'max-h-[70px] md:h-full' => !$isOpen, // Ajusta esta altura si tu botón es más grande o más pequeño
 ])>
     {{-- Aseguramos que este div sea un flexbox para controlar la alineación de sus hijos --}}
     <div class="flex items-center w-full mb-8"> {{-- mb-8 para un espacio consistente debajo del encabezado --}}
@@ -31,7 +37,7 @@
                 'mx-auto' => !$isOpen, // Centrado si está contraído (el logo está oculto)
                 'ml-auto' => $isOpen, // Alineado a la derecha si está expandido (el logo está visible)
             ])>
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-[25px] h-[25px]" fill="none" viewBox="0 0 24 24"
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-[25px] h-[25px] flex items-center justify-center" fill="none" viewBox="0 0 24 24"
                 stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
@@ -143,6 +149,7 @@
         </nav>
     </div>
 
+    {{-- Este div se moverá al final gracias a su posicionamiento en el flex container principal --}}
     <div @class([
         'flex flex-col space-y-6 w-full pb-4',
         // Comportamiento en móvil: oculto si no está abierto, visible si sí

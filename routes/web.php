@@ -19,6 +19,9 @@ Route::get('/modal', function () {
     return view('components.modal');
 });
 
+Route::get('/test', function () {
+    return view('test');
+});
 Route::prefix('/tutor')->name('tutor.')->group(function () {
     Route::get('/', function () {
         return view('tutor-index');
