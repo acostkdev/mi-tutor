@@ -4,7 +4,6 @@
             @livewire('tutor-datos-generales-card')
             @livewire('tutor-guia-rapida-card')
         </div>
-
         <div class="w-full lg:w-1/3">
             @livewire('tutor-informacion-card')
         </div>
