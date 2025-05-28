@@ -1,3 +1,3 @@
-<x-guest-layout>
-    @livewire('tutor-navbar')
-</x-guest-layout>
+<x-layouts.tutor>
+
+</x-layouts.tutor>
