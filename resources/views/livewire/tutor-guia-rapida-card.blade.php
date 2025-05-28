@@ -1,4 +1,4 @@
-<div class="bg-white rounded-lg shadow-md flex flex-col sm:flex-col w-full max-w-md">
+<div class="bg-white rounded-lg shadow-md flex flex-col max-w-md mx-auto w-full sm:flex-col sm:max-w-lg md:max-w-xl lg:max-w-2xl">
     <div class="w-full h-[5px] sm:h-auto sm:w-[5px] bg-red-400 rounded-t-lg sm:rounded-tr-none sm:rounded-l-lg"></div>
     <div class="p-4">
         <div class="bg-[#FFEEEC] text-[#F5A89F] p-2 rounded-full w-fit mb-4">

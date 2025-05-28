@@ -1,4 +1,4 @@
-<div class="bg-white rounded-lg shadow-md max-w-md mx-auto sm:max-w-lg md:max-w-xl lg:max-w-2xl">
+<div class="bg-white rounded-lg shadow-md max-w-md mx-auto w-full sm:max-w-lg md:max-w-xl lg:max-w-2xl">
     <div class="bg-[#FA8072] text-white p-2 rounded-t-lg text-center text-md">
         <h1 class="font-bold">Bienvenido {{ $name }}</h1>
     </div>
