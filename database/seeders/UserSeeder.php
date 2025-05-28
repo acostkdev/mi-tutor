@@ -14,13 +14,13 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         $usuarios = [
-            ['curp' => 'GALA850615HMCRPN08', 'contrasena' => bcrypt('secret1'), 'rol' => 'T'],
-            ['curp' => 'RAMC791210HDFMNR07', 'contrasena' => bcrypt('secret2'), 'rol' => 'T'],
-            ['curp' => 'FEGL900322MDFLRL03', 'contrasena' => bcrypt('secret3'), 'rol' => 'T'],
-        ];
+        ['curp' => 'GALA850615HMCRPN08', 'contrasena' => bcrypt('secret1'), 'rol' => 'T'],
+        ['curp' => 'RAMC791210HDFMNR07', 'contrasena' => bcrypt('secret2'), 'rol' => 'T'],
+        ['curp' => 'FEGL900322MDFLRL03', 'contrasena' => bcrypt('secret3'), 'rol' => 'T'],
+    ];
 
-        foreach ($usuarios as $usuario) {
-            User::create($usuario);
-        }
+    foreach ($usuarios as $usuario) {
+        User::create($usuario);
+    }
     }
 }

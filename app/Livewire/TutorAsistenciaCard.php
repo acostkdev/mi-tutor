@@ -4,7 +4,7 @@ namespace App\Livewire;
 
 use Livewire\Component;
 
-class AsistenciaCard extends Component
+class TutorAsistenciaCard extends Component
 {
     public $nombre;
     public $carrera;
@@ -19,7 +19,7 @@ class AsistenciaCard extends Component
             $this->estadoAsistencia = 'Asistió';
         } else {
             $this->estadoAsistencia = 'No asistió';
-        }   
+        }
     }
 
     public function cambiarEstadoAsistencia()
@@ -33,6 +33,6 @@ class AsistenciaCard extends Component
     }
     public function render()
     {
-        return view('livewire.asistencia-card');
+        return view('livewire.tutor-asistencia-card');
     }
 }

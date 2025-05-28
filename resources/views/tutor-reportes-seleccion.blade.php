@@ -1,5 +1,5 @@
 <x-guest-layout>
     <div class="flex justify-center items-center min-h-screen px-4">
-        @livewire('tomar-asistencia-card')
+        @livewire('tutor-reporte-consulta-card')
     </div>
 </x-guest-layout>
