@@ -50,7 +50,7 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
         Route::get('/', function () {
             return view('tutor-tutorados-seleccion');
         })->name('index');
-        Route::get('/', function () {
+        Route::get('/grupo', function () {
             return view('tutor-tutorados-result');
         })->name('result');
     });
@@ -59,6 +59,8 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
         Route::get('/', function () {
             return view('tutor-actividades-seleccion');
         })->name('index');
+        Route::get('/resultado', function () { //en vez de grupo, llevará {grupo} para que sea dinámico, llega por url
+            return view('tutor-actividades');
+        })->name('result');
     });
-
 });
