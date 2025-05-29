@@ -1,5 +1,5 @@
 <div @class([
-    'bg-white shadow-lg flex flex-col justify-between py-6 fixed z-20',
+    'bg-white shadow-lg flex flex-col justify-between py-6 fixed top-0 z-20',
     'transition-all duration-300 ease-in-out',
 
     // Ancho y alineación general basados en el estado $isOpen
