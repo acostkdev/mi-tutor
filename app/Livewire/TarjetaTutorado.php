@@ -7,8 +7,8 @@ use Livewire\Component;
 class TarjetaTutorado extends Component
 {
     public $responsable;
-    public $estado;
     public $carrera;
+    public $estado;
     public $grupo;
 
     public function render()
