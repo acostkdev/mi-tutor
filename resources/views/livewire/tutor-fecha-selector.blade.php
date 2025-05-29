@@ -16,9 +16,10 @@
     </div>
 
     <!-- Botón de guardar -->
-    <button class="bg-gray-300 text-black px-4 py-1 rounded-md lg:w-40 w-full">
-        Terminar
-    </button>
+    <a href="{{ route('tutor.index') }}" class="bg-gray-300 text-black px-4 py-1 rounded-md lg:w-40 w-full text-center">
+    Terminar
+</a>
+
 </div>
 
 

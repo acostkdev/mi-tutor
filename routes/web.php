@@ -29,7 +29,7 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
     Route::prefix('/asistencia')->name('asistencia.')->group(function () {
         Route::get('/', function(){
             return view('tutor-asistencia-seleccion');
-        })->name('index');
+        })->name('seleccion');
         Route::get('/grupo', function () {
     $grupoId = request('grupo');
     return view('tutor-asistencia-index', compact('grupoId'));
