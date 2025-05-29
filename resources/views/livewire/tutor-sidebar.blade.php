@@ -44,7 +44,7 @@
         </button>
     </div>
 
-    <div class="flex flex-col space-y-8 w-full flex-grow"> {{-- flex-grow para que ocupe el espacio restante --}}
+    <div class="flex flex-col space-y-8 w-full flex-grow overflow-y-auto lg:overflow-y-visible"> {{-- flex-grow para que ocupe el espacio restante --}}
         <nav @class([
             'space-y-6 w-full',
             // Comportamiento en móvil: oculto si no está abierto, visible si sí
