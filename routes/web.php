@@ -50,6 +50,9 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
         Route::get('/', function () {
             return view('tutor-tutorados-seleccion');
         })->name('index');
+        Route::get('/', function () {
+            return view('tutor-tutorados-result');
+        })->name('result');
     });
 
     Route::prefix('/actividades')->name('actividades.')->group(function () {
