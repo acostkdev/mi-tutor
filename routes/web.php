@@ -23,9 +23,11 @@ Route::get('/test', function () {
     return view('test');
 });
 Route::prefix('/tutor')->name('tutor.')->group(function () {
+
     Route::get('/', function () {
         return view('tutor-index');
     })->name('index');
+
     Route::prefix('/asistencia')->name('asistencia.')->group(function () {
         Route::get('/', function(){
             return view('tutor-asistencia-seleccion');
@@ -34,19 +36,23 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
             return view('tutor-asistencia-index');
         })->name('index');
     });
+
     Route::prefix('/reportes')->name('reportes.')->group(function () {
         Route::get('/', function(){
             return view('tutor-reportes-seleccion');
         })->name('index');
     });
+
     Route::prefix('/tutorados')->name('tutorados.')->group(function () {
         Route::get('/', function () {
             return view('tutor-tutorados-seleccion');
         })->name('index');
     });
+
     Route::prefix('/actividades')->name('actividades.')->group(function () {
         Route::get('/', function () {
             return view('tutor-actividades-seleccion');
         })->name('index');
     });
+    
 });
