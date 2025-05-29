@@ -13,7 +13,7 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         $usuarios = [
-            ['curp' => 'GALA850615HMCRPN08', 'contrasena' => bcrypt('secret1'), 'rol' => 'Profesor'],
+            ['curp' => 'GALA850615HMCRPN08', 'contrasena' => bcrypt('12345678'), 'rol' => 'Profesor'],
             ['curp' => 'RAMC791210HDFMNR07', 'contrasena' => bcrypt('secret2'), 'rol' => 'Profesor'],
             ['curp' => 'FEGL900322MDFLRL03', 'contrasena' => bcrypt('secret3'), 'rol' => 'Profesor'],
         ];

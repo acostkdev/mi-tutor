@@ -5,40 +5,68 @@ namespace App\Livewire;
 use Livewire\Component;
 use App\Models\Tutorado;
 use App\Models\Asistencia;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
+use Livewire\Attributes\On;
 
 class TutorAsistenciaCard extends Component
 {
     public $grupoId;
     public $tutorados = [];
     public $asistencias = [];
+    public $fechaSeleccionada;
+
+    #[On('fechaSeleccionadaCambiada')] // ✅ Esto reemplaza $listeners
+    public function actualizarFechaSeleccionada($fecha)
+    {
+        $this->fechaSeleccionada = Carbon::parse($fecha)->toDateString();
+        $this->cargarTutoradosYAsistencias();
+    }
 
     public function mount($grupoId)
-{
-    $this->grupoId = $grupoId;
-    $this->tutorados = Tutorado::where('idGrupo', $grupoId)->get();
-
-    foreach ($this->tutorados as $tutorado) {
-        $registro = Asistencia::where('idCuentaTutorado', $tutorado->idCuentaTutorado)->first();
-        $this->asistencias[$tutorado->idCuentaTutorado] = $registro ? (bool) $registro->asistencia : false;
+    {
+        $this->grupoId = $grupoId;
+        $this->fechaSeleccionada = Carbon::now()->startOfWeek()->toDateString();
+        $this->cargarTutoradosYAsistencias();
     }
-}
 
-public function cambiarEstadoAsistencia($id)
-{
-    dd('click recibido', $id);
-    // Buscar si ya existe una asistencia
-    $asistencia = Asistencia::firstOrNew(['idCuentaTutorado' => $id]);
+    private function cargarTutoradosYAsistencias()
+    {
+        $this->tutorados = Tutorado::where('idGrupo', $this->grupoId)->get();
+        $this->asistencias = [];
 
-    // Alternar el estado de asistencia
-    $asistencia->asistencia = !$asistencia->asistencia;
+        foreach ($this->tutorados as $tutorado) {
+            $registro = Asistencia::where('idCuentaTutorado', $tutorado->idCuentaTutorado)
+                ->whereDate('asistencia', $this->fechaSeleccionada)
+                ->exists();
 
-    // Guardar en base de datos
-    $asistencia->save();
+            $this->asistencias[$tutorado->idCuentaTutorado] = $registro;
+        }
+    }
 
-    // Actualizar el estado en el arreglo local
-    $this->asistencias[$id] = $asistencia->asistencia;
-}
+    public function cambiarEstadoAsistencia($id)
+    {
+        $fecha = Carbon::parse($this->fechaSeleccionada)->startOfDay();
 
+        $existe = Asistencia::where('idCuentaTutorado', $id)
+            ->whereDate('asistencia', $fecha)
+            ->exists();
+
+        if ($existe) {
+            Asistencia::where('idCuentaTutorado', $id)
+                ->whereDate('asistencia', $fecha)
+                ->delete();
+        } else {
+            DB::table('asistencias')->insert([
+                'idCuentaTutorado' => $id,
+                'asistencia' => $fecha,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+        }
+
+        $this->asistencias[$id] = !$existe;
+    }
 
     public function render()
     {
@@ -48,4 +76,6 @@ public function cambiarEstadoAsistencia($id)
         ]);
     }
 }
+
+
 

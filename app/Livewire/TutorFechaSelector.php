@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use Livewire\Component;
+use Carbon\Carbon;
 
 class TutorFechaSelector extends Component
 {
@@ -11,19 +12,32 @@ class TutorFechaSelector extends Component
 
     public function mount()
     {
-        // Aquí puedes agregar las fechas dinámicamente, no se si en bd esté definido ese pedo
-        $this->fechas = [
-            '24 - febrero', '3 - marzo', '10 - marzo', '17 - marzo',
-            '24 - marzo', '31 - marzo', '7 - abril', '14 - abril',
-            '24 - febrero', '3 - marzo', '10 - marzo', '17 - marzo',
-            '24 - marzo', '31 - marzo', '7 - abril', '14 - abril',
-        ];
+        $inicio = Carbon::now()->startOfWeek();
+        $semanas = 10;
 
-        // Establecer una fecha inicial seleccionada
-        $this->fechaSeleccionada = $this->fechas[0];
+        for ($i = 0; $i < $semanas; $i++) {
+            $fecha = $inicio->copy()->addWeeks($i);
+            $this->fechas[] = [
+                'valor' => $fecha->format('Y-m-d'),
+                'formateado' => $fecha->translatedFormat('d - F')
+            ];
+        }
+
+        $this->fechaSeleccionada = $this->fechas[0]['valor'];
     }
+
+    public function seleccionarFecha($fecha)
+    {
+        $this->fechaSeleccionada = $fecha;
+
+        // ✅ En Livewire 3 se usa dispatch
+        $this->dispatch('fechaSeleccionadaCambiada', $fecha);
+    }
+
     public function render()
     {
         return view('livewire.tutor-fecha-selector');
     }
 }
+
+

@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Livewire\LoginForm;
+use App\Http\Middleware\RemoveUserIdFromSession;
 
 Route::get('/', function () {
     return view('welcome');
@@ -19,6 +20,7 @@ Route::get('/dashboard', function () {
 Route::get('/modal', function () {
     return view('components.modal');
 });
+
 
 Route::prefix('/tutor')->name('tutor.')->group(function () {
     Route::get('/', function () {
