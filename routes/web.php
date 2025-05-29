@@ -21,22 +21,37 @@ Route::get('/modal', function () {
     return view('components.modal');
 });
 
+// KuriZd rutas
+Route::get('/selector', function () {
+    return view('tutor-tutoradosadmin-seleccion');
+});
+
+Route::get('/home', function () {
+    return view('pages.home');
+})->name('home');
+Route::get('/profile', function () {
+    return view('pages.profile');
+})->name('profile');
+Route::get('/citas', function () {
+    return view('pages.citas');
+})->name('citas');
+
 
 Route::prefix('/tutor')->name('tutor.')->group(function () {
     Route::get('/', function () {
         return view('tutor-index');
     })->name('index');
     Route::prefix('/asistencia')->name('asistencia.')->group(function () {
-        Route::get('/', function(){
+        Route::get('/', function () {
             return view('tutor-asistencia-seleccion');
         })->name('index');
         Route::get('/grupo', function () {
-    $grupoId = request('grupo');
-    return view('tutor-asistencia-index', compact('grupoId'));
-})->name('index');
+            $grupoId = request('grupo');
+            return view('tutor-asistencia-index', compact('grupoId'));
+        })->name('index');
     });
     Route::prefix('/reportes')->name('reportes.')->group(function () {
-        Route::get('/', function(){
+        Route::get('/', function () {
             return view('tutor-reportes-seleccion');
         })->name('index');
     });
