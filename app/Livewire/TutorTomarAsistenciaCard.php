@@ -9,6 +9,13 @@ class TutorTomarAsistenciaCard extends Component
 {
     public $grupo;
 
+    public function guardar()
+{
+    if ($this->grupo) {
+        return redirect()->route('tutor.asistencia.index', ['grupo' => $this->grupo]);
+    }
+}
+
     public function render()
     {
         $grupos = Grupo::all();
@@ -18,3 +25,4 @@ class TutorTomarAsistenciaCard extends Component
         ]);
     }
 }
+

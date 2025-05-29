@@ -28,9 +28,10 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
         Route::get('/', function(){
             return view('tutor-asistencia-seleccion');
         })->name('index');
-        Route::get('/grupo', function(){//en vez de grupo, llevará {grupo} para que sea dinámico, llega por url
-            return view('tutor-asistencia-index');
-        })->name('index');
+        Route::get('/grupo', function () {
+    $grupoId = request('grupo');
+    return view('tutor-asistencia-index', compact('grupoId'));
+})->name('index');
     });
     Route::prefix('/reportes')->name('reportes.')->group(function () {
         Route::get('/', function(){
