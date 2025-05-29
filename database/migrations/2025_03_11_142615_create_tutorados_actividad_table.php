@@ -15,13 +15,13 @@ return new class extends Migration
             $table->unsignedBigInteger('idCuentaTutorado');
             $table->unsignedBigInteger('idActividad');
             $table->date('tiempoLimite');
-            $table->char('terminada');
-            $table->text('resultado');
+            $table->enum('terminada',['No','Si']);
+            $table->text('resultado')->nullable();
             $table->timestamps();
 
             $table->foreign('idCuentaTutorado')->references('idCuentaTutorado')->on('tutorados')->onDelete('cascade');
             $table->foreign('idActividad')->references('idActividad')->on('actividades')->onDelete('cascade');
-        
+
             $table->primary(['idCuentaTutorado','idActividad']);
         });
     }
