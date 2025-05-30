@@ -13,8 +13,8 @@ class MiInformacionE extends Component
     public $hasIllness = null;
     public $illnessDetails = '';
 
-    public $hasSpecialCondition = null;
-    public $specialConditionDetails = '';
+    public $PsychologicalSituation = null;
+    public $PsychologicalSituationDetails = '';
 
     public $generalNeeds = ''; // Para necesidadEspecial
 
@@ -32,8 +32,8 @@ class MiInformacionE extends Component
             $this->hasIllness = $this->tutorado->enfemerdad ? 'Sí' : 'No';
             $this->illnessDetails = $this->tutorado->enfemerdad;
 
-            $this->hasSpecialCondition = $this->tutorado->situacionPsicologica ? 'Sí' : 'No';
-            $this->specialConditionDetails = $this->tutorado->situacionPsicologica;
+            $this->PsychologicalSituation = $this->tutorado->situacionPsicologica ? 'Sí' : 'No';
+            $this->PsychologicalSituationDetails = $this->tutorado->situacionPsicologica;
 
             // Guardar el valor de la condición especial en el campo generalNeeds
             $this->generalNeeds = $this->tutorado->necesidadEspecial;
@@ -70,6 +70,8 @@ class MiInformacionE extends Component
 
             // Actualizamos 'necesidadEspecial' con la respuesta de la condición especial
             $this->tutorado->necesidadEspecial = $this->hasSpecialCondition === 'Sí' ? $this->specialConditionDetails : null;
+
+            $this->tutorado->situacionPsicologica = $this->PsychologicalSituation === 'Sí' ? $this->PsychologicalSituationDetails : null;
 
             // Guardamos en la base de datos
             $this->tutorado->save();

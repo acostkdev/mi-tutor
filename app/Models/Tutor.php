@@ -33,4 +33,8 @@ class Tutor extends Model
     public function user() {
         return $this->belongsTo(User::class,'curp','curp');
     }
+
+    public function grupo() {
+        return $this->belongsTo(Grupo::class,'idCuentaTutor','idCuentaTutor');
+    }
 }

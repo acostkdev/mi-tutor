@@ -1,12 +1,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\EstudianteController; // Agregar esta línea}use App\Livewire\MiInformacionE;
+use App\Http\Controllers\EstudianteController;
 use App\Livewire\MiInformacionE;
 use App\Livewire\MiInformacionEEditar;
-
-
-
+use App\Livewire\LoginForm;
+use App\Http\Middleware\RemoveUserIdFromSession;
 
 Route::get('/', function () {
     return view('welcome');
@@ -42,6 +41,25 @@ Route::get('/modal', function () {
     return view('components.modal');
 });
 
+// KuriZd rutas
+Route::get('/selector', function () {
+    return view('tutor-tutoradosadmin-seleccion');
+});
+
+Route::get('/home', function () {
+    return view('pages.home');
+})->name('home');
+Route::get('/profile', function () {
+    return view('pages.profile');
+})->name('profile');
+Route::get('/citas', function () {
+    return view('pages.citas');
+})->name('citas');
+
+
+//RUTA PARA VER LA LISTA DE TUTORES Y TUTORADOS
+Route::view('lista-tutores-tutorados','lista-tutorados-tutores')->name('lista-tutores-tutorados');
+
 Route::get('/test', function () {
     return 'Hola desde Livewire';
 });
@@ -54,4 +72,52 @@ Route::get('/test', function () {
 
 Route::get('/test-component', function () {
     return view('test-component-view');
+});
+
+Route::prefix('/tutor')->name('tutor.')->group(function () {
+
+    Route::get('/', function () {
+        return view('tutor-index');
+    })->name('index');
+
+    Route::prefix('/asistencia')->name('asistencia.')->group(function () {
+        Route::get('/', function () {
+            return view('tutor-asistencia-seleccion');
+        })->name('seleccion');
+        Route::get('/grupo', function () {
+            $grupoId = request('grupo');
+            return view('tutor-asistencia-index', compact('grupoId'));
+        })->name('index');
+    });
+
+    Route::prefix('/reportes')->name('reportes.')->group(function () {
+        Route::get('/', function () {
+            return view('tutor-reportes-seleccion');
+        })->name('index');
+        Route::get('/reporte', function () { //en vez de grupo, llevará {grupo} para que sea dinámico, llega por url
+            return view('tutor-reporte-result');
+        })->name('result');
+    });
+
+    Route::prefix('/tutorados')->name('tutorados.')->group(function () {
+        Route::get('/', function () {
+            return view('tutor-tutorados-seleccion');
+        })->name('index');
+        Route::get('/grupo', function () {
+            $grupoId = request('grupo');
+            return view('tutor-tutorados-result', compact('grupoId'));
+        })->name('result');
+        Route::get('/tutorado', function () {
+            return view('tutor-tutorado-index');
+        })->name('result');
+    });
+
+    Route::prefix('/actividades')->name('actividades.')->group(function () {
+        Route::get('/', function () {
+            return view('tutor-actividades-seleccion');
+        })->name('index');
+        Route::get('/resultado', function () { //en vez de grupo, llevará {grupo} para que sea dinámico, llega por url
+            return view('tutor-actividades');
+        })->name('result');
+    });
 });

@@ -11,7 +11,7 @@ class MiInformacionEEditar extends Component
 {
     use WithFileUploads;
 
-    public $foto, $nuevaFoto;
+    public $fotoPerfil, $nuevaFoto;
     public $nombres, $apellidoPaterno, $apellidoMaterno, $fechaNacimiento;
     public $genero, $telefono, $estadoCivil, $email, $municipio;
     public $estado, $calleYnumero, $codigoPostal, $colonia;
@@ -30,6 +30,7 @@ class MiInformacionEEditar extends Component
         'calleYnumero' => 'required|string|max:70',
         'codigoPostal' => 'required|string|max:5',
         'colonia' => 'nullable|string|max:50',
+        'fotoPerfil' => 'nullable|string|max:255',
     ];
 
     public function mount()
@@ -83,9 +84,11 @@ class MiInformacionEEditar extends Component
         'colonia' => $this->colonia
 
     ]);
-    if ($this->nuevaFoto) {
+        if ($this->nuevaFoto) {
         $nombreArchivo = $this->nuevaFoto->store('fotos', 'public');
-        $tutorado->foto = $nombreArchivo;
+        $tutorado->fotoPerfil = $nombreArchivo;
+         $tutorado->save();
+
     }
 
 

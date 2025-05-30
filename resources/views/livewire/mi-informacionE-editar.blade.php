@@ -50,11 +50,11 @@
                     </div>
                     <div class="flex justify-center items-start mt-6">
                     <div class="text-center">
-                        @if ($foto)
-                            <img src="{{ asset('storage/' . $foto) }}" class="w-32 h-32 rounded-full object-cover mx-auto mb-2">
-                        @else
-                            <img src="{{ asset('img/avatar.png') }}" class="w-32 h-32 rounded-full object-cover mx-auto mb-2">
-                        @endif
+    @if ($foto)
+        <img src="{{ asset('storage/' . $foto) }}" class="w-32 h-32 rounded-full object-cover mx-auto mb-2">
+    @else
+        <img src="{{ asset('img/avatar.png') }}" class="w-32 h-32 rounded-full object-cover mx-auto mb-2">
+    @endif
 
                     </div>
 

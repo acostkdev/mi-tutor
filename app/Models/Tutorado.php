@@ -34,8 +34,13 @@ class Tutorado extends Model
         'necesidadEspecial',
         'fotoPerfil'
     ];
-    
+
     public function user() {
         return $this->belongsTo(User::class,'curp','curp');
+    }
+
+    public function grupo(){
+        return $this->belongsTo(Grupo::class,'idGrupo','idGrupo');
+
     }
 }
