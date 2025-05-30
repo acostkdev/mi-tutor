@@ -28,6 +28,10 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
         return view('tutor-index');
     })->name('index');
 
+    Route::get('/edit-info', function () {
+        return view('tutor-edit-info');
+    })->name('index');
+
     Route::prefix('/asistencia')->name('asistencia.')->group(function () {
         Route::get('/', function () {
             return view('tutor-asistencia-seleccion');
@@ -71,8 +75,28 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
         Route::get('/', function () {
             return view('tutor-actividades-seleccion');
         })->name('index');
-        Route::get('/resultado', function () { //en vez de grupo, llevará {grupo} para que sea dinámico, llega por url
-            return view('tutor-actividades');
-        })->name('result');
+
+        Route::prefix('/banco')->name('banco.')->group(function () {
+            Route::get('/', function () {
+                return view('tutor-actividades');
+            })->name('index');
+
+            Route::prefix('/actividad')->name('actividad.')->group(function () {
+                Route::get('/foda', function () {
+                    return view('tutor-actividades.foda');
+                })->name('foda');
+                Route::get('/vocacion', function () {
+                    return view('tutor-actividades.vocacion');
+                })->name('vocacion');
+                Route::get('/comprensionL', function () {
+                    return view('tutor-actividades.comprensionL');
+                })->name('comprensionL');
+                Route::get('/lineaVida', function () {
+                    return view('tutor-actividades.lineaVida');
+                })->name('lineaVida');
+            });
+
+        });
+
     });
 });
