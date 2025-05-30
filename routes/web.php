@@ -42,6 +42,8 @@ Route::get('/selector', function () {
     return view('tutor-tutoradosadmin-seleccion');
 });
 
+Route::view('/admin-editar-perfil/{curp}','admin-editar-perfil')->name('admin-editar-perfil');
+
 Route::get('/home', function () {
     return view('pages.home');
 })->name('home');
