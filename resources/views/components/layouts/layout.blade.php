@@ -91,9 +91,10 @@
 
             {{-- Topbar --}}
             <nav class="sticky top-0 p-4 flex justify-between items-center bg-white shadow-md z-30 h-16">
-                <div class="invisible md:visible flex items-center">
+                <div x-show="!expanded" x-transition class="hidden md:flex items-center">
                     <img src="{{ asset('images/AdmLogo.png') }}" alt="Logo" class="h-10">
                 </div>
+
                 <div
                     class="flex items-center gap-2 bg-green-100 px-4 py-1.5 rounded-full hover:bg-green-200 transition cursor-pointer">
                     <div class="w-7 h-7 bg-green-300 rounded-full overflow-hidden">

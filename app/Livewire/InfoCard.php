@@ -4,15 +4,17 @@ namespace App\Livewire;
 
 use Livewire\Component;
 
-class TarjetaTutorado extends Component
+class InfoCard extends Component
 {
     public $responsable;
     public $carrera;
     public $estado;
     public $grupo;
+    public $tipo;
 
     public function render()
     {
-        return view('livewire.tarjeta-tutorado');
+        logger('Renderizando InfoCard'); // Para probar si se ejecuta
+        return view('livewire.info-card');
     }
 }
