@@ -22,7 +22,7 @@ Route::get('/modal', function () {
 });
 
 // KuriZd rutas
-Route::get('/selector', function () {
+Route::get('/homss', function () {
     return view('tutor-tutoradosadmin-seleccion');
 });
 

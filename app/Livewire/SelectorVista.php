@@ -9,30 +9,20 @@ use App\Models\Tutorado;
 class SelectorVista extends Component
 {
     public $vistaActual = 'tutores';
-    public $datos = [];
-
-    public function mount()
-    {
-        $this->actualizarDatos();
-    }
 
     public function cambiarVista($vista)
     {
         $this->vistaActual = $vista;
-        $this->actualizarDatos();
-    }
-
-    public function actualizarDatos()
-    {
-        if ($this->vistaActual === 'tutores') {
-            $this->datos = Tutor::with('grupo')->get();
-        } else {
-            $this->datos = Tutorado::with('grupo')->get();
-        }
     }
 
     public function render()
     {
-        return view('livewire.selector-vista');
+        $datos = $this->vistaActual === 'tutores'
+            ? Tutor::with('grupo')->get()
+            : Tutorado::with('grupo')->get();
+
+        return view('livewire.selector-vista', [
+            'datos' => $datos,
+        ]);
     }
 }

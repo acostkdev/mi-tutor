@@ -3,26 +3,25 @@
 
     <!-- Bandera visual -->
     <div class="absolute top-0 right-0 bg-green-400 text-white text-[10px] px-2 py-1 rounded-bl-lg">
-        {{ ucfirst($vista) }} {{-- Mostrará "Tutores" o "Tutorados" --}}
+        {{ ucfirst($tipo) }} {{-- Mostrará "Tutores" o "Tutorados" --}}
     </div>
 
     <div class="grid grid-cols-2 gap-x-8 gap-y-2 flex-1 mt-2">
         <div>
             <strong class="text-base font-medium">Nombre del Responsable:</strong>
-            {{ $dato->nombres }} {{ $dato->apellidoPaterno }} {{ $dato->apellidoMaterno }}
+            {{ $responsable }}
         </div>
 
-        @if ($vista === 'tutores')
-            <div><strong class="text-base font-medium">Carrera:</strong> {{ $dato->especialidad }}</div>
-            <div><strong class="text-base font-medium">Estado:</strong> {{ $dato->estado }}</div>
+        @if ($tipo === 'tutores')
+            <div><strong class="text-base font-medium">Carrera:</strong> {{ $carrera }}</div>
+            <div><strong class="text-base font-medium">Estado:</strong> {{ $estado }}</div>
         @else
-            <div><strong class="text-base font-medium">Edad:</strong> {{ $dato->edad ?? 'N/D' }}</div>
-            <div><strong class="text-base font-medium">Semestre:</strong> {{ $dato->semestre ?? 'N/D' }}</div>
+            <div><strong class="text-base font-medium">Edad:</strong> {{ $edad ?? 'N/D' }}</div>
+            <div><strong class="text-base font-medium">Semestre:</strong> {{ $semestre ?? 'N/D' }}</div>
         @endif
 
         <div>
-            <strong class="text-base font-medium">Grupo:</strong>
-            {{ $dato->grupo->letra ?? 'N/A' }}
+            <strong class="text-base font-medium">Grupo:</strong> {{ $grupo }}
         </div>
     </div>
 
