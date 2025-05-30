@@ -14,7 +14,7 @@
                 El Análisis FODA (Fortalezas, Oportunidades, Debilidades y Amenazas) es una herramienta de autoconocimiento que ayuda a evaluar la situación personal de un estudiante. Se utiliza para identificar puntos fuertes y áreas de mejora.
             </p>
             <div class="flex justify-between">
-                <button class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-3 py-1 rounded text-sm">Volver a realizar</button>
+                <button onclick="window.location='{{ route('analisisfodae') }}'" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-3 py-1 rounded text-sm">Volver a realizar</button>
                 <button class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-3 py-1 rounded text-sm">Resultados</button>
             </div>
         </div>
@@ -41,7 +41,7 @@
                 La Comprensión Lectora es la habilidad de leer, interpretar y analizar un texto para entender su significado. Permite captar ideas principales y reflexionar sobre el contenido.
             </p>
             <div class="flex justify-end">
-                <button class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-3 py-1 rounded text-sm">Iniciar actividad</button>
+                <button onclick="window.location='{{ route('comprensionlectorae') }}'" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-3 py-1 rounded text-sm">Iniciar actividad</button>
             </div>
         </div>
 

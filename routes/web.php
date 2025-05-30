@@ -40,9 +40,21 @@ Route::get('/cuaderno-actividades', function () {
     return view('dashboard-cuaderno-actividades');
 })->name('cuaderno.actividades');
 
+Route::get('/analisisfodae', function () {
+    return view('dashboard-analisis-foda');
+})->name('analisisfodae');
+
+Route::get('/comprensionlectorae', function () {
+    return view('dashboard-comprension-lectora');
+})->name('comprensionlectorae');
+
 Route::get('/lineavida', function () {
     return view('dashboard-lineavida');
 })->name('lineavida');
+
+Route::get('/citas-tutorados', function () {
+    return view('dashboard-citas-tutorados');
+})->name('citas.tutorados');
 
 //Ruta para el ejemplo de la tarjeta KEVIN
 Route::get('/aviso-examen', function () {
