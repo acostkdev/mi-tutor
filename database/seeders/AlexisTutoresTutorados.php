@@ -23,7 +23,7 @@ class AlexisTutoresTutorados extends Seeder
             User::create([
                 'curp' => 'XXXX00000' . $i,
                 'contrasena' => Hash::make('12345678') ,
-                'rol' => 'P'
+                'rol' => 'Profesor'
             ]);
 
             Tutor::create([
@@ -38,7 +38,7 @@ class AlexisTutoresTutorados extends Seeder
                 'especialidad' => 'Example',
                 'titulo' => 'Example',
                 'telefono' => '44555'.$i,
-                'estadoCivil' => 'Casad@',
+                'estadoCivil' => 'Soltero/a',
                 'email' => fake()->email(),
                 'municipio' => 'Example',
                 'estado' => 'Example',
@@ -57,7 +57,7 @@ class AlexisTutoresTutorados extends Seeder
             User::create([
                 'curp' => 'XXXX00000' . $i,
                 'contrasena' => Hash::make('12345678') ,
-                'rol' => 'E'
+                'rol' => 'Estudiante'
             ]);
 
             Tutorado::create([
@@ -72,7 +72,7 @@ class AlexisTutoresTutorados extends Seeder
                 'carrera' => 'Example',
                 'razonesCarrera' => 'Example',
                 'telefono' => '44555'.$i,
-                'estadoCivil' => 'Casad@',
+                'estadoCivil' => 'Soltero/a',
                 'email' => fake()->email(),
                 'municipio' => 'Example',
                 'estado' => 'Example',
