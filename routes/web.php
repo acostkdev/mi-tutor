@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Livewire\LoginForm;
+use App\Http\Middleware\RemoveUserIdFromSession;
 
 Route::get('/', function () {
     return view('welcome');
@@ -19,9 +21,7 @@ Route::get('/modal', function () {
     return view('components.modal');
 });
 
-Route::get('/test', function () {
-    return view('test');
-});
+
 Route::prefix('/tutor')->name('tutor.')->group(function () {
 
     Route::get('/', function () {
@@ -31,10 +31,11 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
     Route::prefix('/asistencia')->name('asistencia.')->group(function () {
         Route::get('/', function(){
             return view('tutor-asistencia-seleccion');
-        })->name('index');
-        Route::get('/grupo', function(){//en vez de grupo, llevará {grupo} para que sea dinámico, llega por url
-            return view('tutor-asistencia-index');
-        })->name('result');
+        })->name('seleccion');
+        Route::get('/grupo', function () {
+    $grupoId = request('grupo');
+    return view('tutor-asistencia-index', compact('grupoId'));
+})->name('index');
     });
 
     Route::prefix('/reportes')->name('reportes.')->group(function () {
@@ -51,7 +52,8 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
             return view('tutor-tutorados-seleccion');
         })->name('index');
         Route::get('/grupo', function () {
-            return view('tutor-tutorados-result');
+            $grupoId = request('grupo');
+            return view('tutor-tutorados-result', compact('grupoId'));
         })->name('result');
         Route::get('/tutorado', function () {
             return view('tutor-tutorado-index');

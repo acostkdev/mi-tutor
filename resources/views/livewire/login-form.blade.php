@@ -8,13 +8,17 @@
     <div class="mb-4">
         <input wire:model="curp" type="text" placeholder="curp"
             class="w-full border border-gray-300 px-3 py-2 rounded shadow-sm focus:outline-none focus:ring focus:border-blue-300">
-        @error('curp') <span class="text-sm text-red-600">{{ $message }}</span> @enderror
+        @error('curp') 
+            <span class="text-sm text-red-600">{{ $message }}</span> 
+        @enderror
     </div>
 
     <div class="mb-4">
         <input wire:model="contrasena" type="password" placeholder="contraseña"
             class="w-full border border-gray-300 px-3 py-2 rounded shadow-sm focus:outline-none focus:ring focus:border-blue-300">
-        @error('contrasena') <span class="text-sm text-red-600">{{ $message }}</span> @enderror
+        @error('contrasena') 
+            <span class="text-sm text-red-600">{{ $message }}</span> 
+        @enderror
     </div>
 
     <div class="flex flex-col space-y-2">
@@ -23,3 +27,4 @@
         </button>
     </div>
 </form>
+

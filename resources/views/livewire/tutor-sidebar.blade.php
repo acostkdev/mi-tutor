@@ -54,7 +54,7 @@
             'md:flex md:flex-col',
         ])>
             {{-- Inicio --}}
-            <a href="#" wire:click.prevent="setActiveSection('inicio')" @class([
+            <a href="{{ route('tutor.index') }}" onclick="@this.setActiveSection('inicio')" @class([
                 'flex items-center p-3 rounded-full shadow-md transition duration-200 ease-in-out',
                 'bg-red-400 text-white' => $activeSection === 'inicio',
                 'text-gray-600 hover:bg-gray-100 hover:text-gray-800 rounded-md' =>
@@ -76,7 +76,7 @@
             </a>
 
             {{-- Tutorados --}}
-            <a href="#" wire:click.prevent="setActiveSection('tutorados')" @class([
+            <a href="{{ route('tutor.tutorados.index') }}" onclick="@this.setActiveSection('tutorados')" @class([
                 'flex items-center p-3 rounded-md transition duration-200 ease-in-out',
                 'bg-red-400 text-white shadow-md rounded-full' =>
                     $activeSection === 'tutorados',
@@ -94,7 +94,7 @@
             </a>
 
             {{-- Actividades --}}
-            <a href="#" wire:click.prevent="setActiveSection('actividades')" @class([
+            <a href="{{ route('tutor.actividades.index') }}" onclick="@this.setActiveSection('actividades')" @class([
                 'flex items-center p-3 rounded-md transition duration-200 ease-in-out',
                 'bg-red-400 text-white shadow-md rounded-full' =>
                     $activeSection === 'actividades',
@@ -112,7 +112,7 @@
             </a>
 
             {{-- Asistencia --}}
-            <a href="#" wire:click.prevent="setActiveSection('asistencia')" @class([
+            <a href="{{ route('tutor.asistencia.seleccion') }}" onclick="@this.setActiveSection('asistencia')" @class([
                 'flex items-center p-3 rounded-md transition duration-200 ease-in-out',
                 'bg-red-400 text-white shadow-md rounded-full' =>
                     $activeSection === 'asistencia',
@@ -130,7 +130,7 @@
             </a>
 
             {{-- Reportes --}}
-            <a href="#" wire:click.prevent="setActiveSection('reportes')" @class([
+            <a href="{{ route('tutor.reportes.index') }}" onclick="@this.setActiveSection('reportes')" @class([
                 'flex items-center p-3 rounded-md transition duration-200 ease-in-out',
                 'bg-red-400 text-white shadow-md rounded-full' =>
                     $activeSection === 'reportes',
@@ -159,7 +159,7 @@
         'md:flex',
     ])>
         {{-- Cerrar Sesión --}}
-        <a href="#" @class([
+        <a href="{{ route('logout') }}" @class([
             'flex items-center p-3 rounded-md text-gray-600 hover:bg-gray-100 hover:text-gray-800 transition duration-200 ease-in-out',
             'justify-center' => !$isOpen,
             'justify-start space-x-3' => $isOpen,

@@ -3,31 +3,49 @@
 namespace App\Livewire;
 
 use Livewire\Component;
-use Illuminate\Support\Facades\Auth;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 
 class LoginForm extends Component
 {
     public $curp;
     public $contrasena;
+    public $loginExitoso = false;
+
     protected $rules = [
-        'curp' => 'required|exists:users,curp', // La validación para 'curp'
-        'contrasena' => 'required',
+        'curp' => 'required|exists:users,curp',
+        'contrasena' => 'required|min:8',
     ];
 
     public function login()
     {
         $this->validate();
 
+        $user = User::where('curp', $this->curp)->first();
 
-        if (Auth::attempt(['curp' => $this->curp, 'password' => $this->contrasena])) {
-            session()->flash('message', 'Login successful');
-            return redirect()->route('dashboard');  // Redirige después del login exitoso
-        } else {
+        if (!$user) {
             throw ValidationException::withMessages([
-                'curp' => ['The provided credentials are incorrect.'],
+                'curp' => ['La CURP ingresada no está registrada.'],
             ]);
         }
+
+        if (!Hash::check($this->contrasena, $user->contrasena)) {
+            throw ValidationException::withMessages([
+                'contrasena' => ['La contraseña es incorrecta.'],
+            ]);
+        }
+
+        // ⚠️ Simula inicio de sesión: guarda la CURP en sesión
+        session(['curp' => $user->curp, 'rol' => $user->rol]);
+
+        // Redirige según rol
+        return match ($user->rol) {
+            'Profesor'   => redirect()->route('tutor.index'),
+            'Admin',
+            'Estudiante' => redirect()->route('dashboard'),
+            default      => redirect('/'),
+        };
     }
 
     public function render()
@@ -35,3 +53,4 @@ class LoginForm extends Component
         return view('livewire.login-form');
     }
 }
+
