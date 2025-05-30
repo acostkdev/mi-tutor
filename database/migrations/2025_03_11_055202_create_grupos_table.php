@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('grupos', function (Blueprint $table) {
             $table->id('idGrupo');
             $table->unsignedBigInteger('idCuentaTutor');
-            $table->char('letra');
+            $table->string('letra',15);
             $table->timestamps();
 
             $table->foreign('idCuentaTutor')->references('idCuentaTutor')->on('tutores')->onDelete('cascade');

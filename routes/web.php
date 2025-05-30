@@ -51,3 +51,6 @@ Route::get('/test', function () {
 Route::get('/test-component', function () {
     return view('test-component-view');
 });
+
+//RUTA PARA VER LA LISTA DE TUTORES Y TUTORADOS
+Route::view('lista-tutores-tutorados','lista-tutorados-tutores')->name('lista-tutores-tutorados');
