@@ -1,6 +1,6 @@
 <div class="bg-white rounded-lg shadow-md max-w-md mx-auto w-full sm:max-w-lg md:max-w-xl lg:max-w-2xl">
     <div class="bg-[#FA8072] text-white p-2 rounded-t-lg text-center text-md">
-        <h1 class="font-bold">Bienvenido {{ $name }}</h1>
+        <h1 class="font-bold">Bienvenido/a {{ $name }}</h1>
     </div>
     <div class="flex mb-2 p-2 items-center justify-center gap-1">
         <p class="text-sm sm:text-base">Seleccione la opción que requiera de acuerdo a sus actividades en:</p>
