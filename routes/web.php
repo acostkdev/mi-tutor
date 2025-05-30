@@ -1,12 +1,28 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\EstudianteController;
+use App\Livewire\MiInformacionE;
+use App\Livewire\MiInformacionEEditar;
 use App\Livewire\LoginForm;
 use App\Http\Middleware\RemoveUserIdFromSession;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+// Para desarrollo sin autenticación:
+Route::get('/dashboardE', function () {
+    return view('dashboard-inicio-estudiante');
+})->name('dashboardE'); // Quita el middleware auth para pruebas
+
+Route::get('/mi-informacionE', function () {
+    return view('dashboard-mi-informacionE');
+})->name('mi-informacionE'); // Quita el middleware auth para pruebas
+
+Route::get('/mi-informacionEe', function () {
+    return view('dashboard-mi-informacionE-editar');
+})->name('mi-informacionEe');
 
 //Ruta para el ejemplo de la tarjeta KEVIN
 Route::get('/aviso-examen', function () {
@@ -21,6 +37,38 @@ Route::get('/modal', function () {
     return view('components.modal');
 });
 
+// KuriZd rutas
+Route::get('/selector', function () {
+    return view('tutor-tutoradosadmin-seleccion');
+});
+
+Route::get('/home', function () {
+    return view('pages.home');
+})->name('home');
+Route::get('/profile', function () {
+    return view('pages.profile');
+})->name('profile');
+Route::get('/citas', function () {
+    return view('pages.citas');
+})->name('citas');
+
+
+//RUTA PARA VER LA LISTA DE TUTORES Y TUTORADOS
+Route::view('lista-tutores-tutorados','lista-tutorados-tutores')->name('lista-tutores-tutorados');
+
+Route::get('/test', function () {
+    return 'Hola desde Livewire';
+});
+
+
+Route::get('/test', function () {
+    return 'Hola desde Livewire';
+});
+
+
+Route::get('/test-component', function () {
+    return view('test-component-view');
+});
 
 Route::prefix('/tutor')->name('tutor.')->group(function () {
 

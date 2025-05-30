@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>@yield('title', 'Panel')</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @livewireStyles
+</head>
+
+<body class="bg-gray-50 overflow-auto" x-data="{ expanded: false }"
+    x-init="expanded = JSON.parse(localStorage.getItem('sidebar_expanded')) ?? false"
+    @click.outside="localStorage.setItem('sidebar_expanded', JSON.stringify(expanded))">
+
+    <div class="flex h-screen w-full">
+        {{-- Sidebar --}}
+        <div class="h-full fixed left-0 transition-all duration-300 flex flex-col bg-white shadow-md border-r justify-between items-center z-50"
+            :class="expanded ? 'w-48' : 'w-16'">
+
+            {{-- Toggle --}}
+            <div class="w-full flex justify-center mt-3">
+                <button
+                    @click="expanded = !expanded; localStorage.setItem('sidebar_expanded', JSON.stringify(expanded))"
+                    class="text-xl flex items-center gap-2 py-3 focus:outline-none transition-all duration-300"
+                    :class="expanded ? 'px-2' : 'justify-center'">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 transform transition-transform duration-700"
+                        :class="expanded ? 'rotate-180' : 'rotate-0'" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <img src="{{ asset('images/AdmLogo.png') }}" alt="Logo" class="h-10 ml-1" x-show="expanded">
+                </button>
+            </div>
+
+            {{-- Navegación --}}
+            <nav class="flex flex-col items-center gap-3 w-full flex-1 mt-4">
+                <a href="{{ route('home') }}" class="w-full flex justify-center">
+                    <button class="flex items-center gap-3 px-4 py-2 text-lg rounded-md transition hover:bg-gray-100">
+                        <svg class="h-7 w-7 text-gray-700" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3 9.75L12 3l9 6.75V20.25A1.5 1.5 0 0119.5 21H4.5A1.5 1.5 0 013 20.25V9.75z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 21V12h6v9" />
+                        </svg>
+                        <span x-show="expanded" class="text-xl mr-16">Inicio</span>
+                    </button>
+                </a>
+
+                <a href="{{ route('profile') }}" class="w-full flex justify-center">
+                    <button class="flex items-center gap-3 px-4 py-2 text-lg rounded-md transition hover:bg-gray-100">
+                        <svg class="h-8 w-8 text-gray-700" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0zM4.318 20.318a9 9 0 0115.364 0" />
+                        </svg>
+                        <span x-show="expanded" class="text-xl mr-16">Perfil</span>
+                    </button>
+                </a>
+
+                <a href="{{ route('citas') }}" class="w-full flex justify-center">
+                    <button class="flex items-center gap-3 px-4 py-2 text-lg rounded-md transition hover:bg-gray-100">
+                        <svg class="h-8 w-8 text-gray-700" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M6 2.25V4.5M18 2.25V4.5M3.75 8.25h16.5M4.5 6.75h15a1.5 1.5 0 011.5 1.5v11.25A2.25 2.25 0 0118.75 21H5.25A2.25 2.25 0 013 19.5V8.25a1.5 1.5 0 011.5-1.5z" />
+                        </svg>
+                        <span x-show="expanded" class="text-xl mr-16">Citas</span>
+                    </button>
+                </a>
+            </nav>
+
+            {{-- Logout --}}
+            <div class="mb-4 w-full flex justify-center">
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button class="flex items-center gap-3 px-4 py-2 text-lg rounded-md transition hover:bg-gray-100">
+                        <svg class="h-8 w-8 text-gray-700" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6A2.25 2.25 0 005.25 5.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M18.75 12h-9" />
+                        </svg>
+                        <span x-show="expanded" class="text-xl mr-16">Salir</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        {{-- Contenido --}}
+        <div class="flex-1 flex flex-col h-full transition-all duration-300 relative z-40" :class="expanded ? 'ml-48' : 'ml-16'">
+
+            {{-- Topbar --}}
+            <nav class="sticky top-0 p-4 flex justify-between items-center bg-white shadow-md z-30 h-16">
+                <div x-show="!expanded" x-transition class="hidden md:flex items-center">
+                    <img src="{{ asset('images/AdmLogo.png') }}" alt="Logo" class="h-10">
+                </div>
+
+                <div
+                    class="flex items-center gap-2 bg-green-100 px-4 py-1.5 rounded-full hover:bg-green-200 transition cursor-pointer">
+                    <div class="w-7 h-7 bg-green-300 rounded-full overflow-hidden">
+                        <img src="{{ Auth::user()->fotoPerfil ?? 'https://acortar.link/OrXp6D' }}"
+                            class="object-cover w-full h-full" alt="Perfil">
+                    </div>
+                    <span class="text-lg font-semibold text-gray-800">
+                        {{ Auth::user()->nombreCompleto ?? 'Usuario' }}
+                    </span>
+                </div>
+            </nav>
+
+            {{-- Contenido dinámico --}}
+            <main class="p-4">
+                @yield('content')
+            </main>
+        </div>
+    </div>
+
+    @livewireScripts
+</body>
+
+</html>
