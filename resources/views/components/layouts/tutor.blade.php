@@ -1,16 +1,27 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
-    <meta charset="UTF-8">
-    <title>MiTutor | Tutor</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>{{ config('app.name', 'Laravel') }}</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+
+    <!-- Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    <!-- Styles -->
     @livewireStyles
 </head>
 
-<body class="flex h-screen w-full">
-    @livewire('tutor-sidebar')
-    <div class="flex w-full flex-col lg:flex-row justify-center items-center gap-4 ms-20 mt-20 pt-20">
+<body>
+    <div class="font-sans text-gray-900 antialiased">
+        @livewire('tutor-sidebar')
         @livewire('tutor-navbar')
         {{ $slot }}
     </div>

@@ -13,8 +13,8 @@ class TutorTutoradosConsultaCard extends Component
     public function guardar()
     {
         if ($this->grupo) {
-            return redirect()->route('tutor.tutorados.index', ['grupo' => $this->grupo]);
-        }
+        return redirect()->route('tutor.tutorados.result', ['grupo' => $this->grupo]);
+    }
     }
 
     public function render()

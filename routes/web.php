@@ -23,9 +23,11 @@ Route::get('/modal', function () {
 
 
 Route::prefix('/tutor')->name('tutor.')->group(function () {
+
     Route::get('/', function () {
         return view('tutor-index');
     })->name('index');
+
     Route::prefix('/asistencia')->name('asistencia.')->group(function () {
         Route::get('/', function(){
             return view('tutor-asistencia-seleccion');
@@ -35,19 +37,32 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
     return view('tutor-asistencia-index', compact('grupoId'));
 })->name('index');
     });
+
     Route::prefix('/reportes')->name('reportes.')->group(function () {
         Route::get('/', function(){
             return view('tutor-reportes-seleccion');
         })->name('index');
+        Route::get('/reporte', function () { //en vez de grupo, llevará {grupo} para que sea dinámico, llega por url
+            return view('tutor-reporte-result');
+        })->name('result');
     });
+
     Route::prefix('/tutorados')->name('tutorados.')->group(function () {
         Route::get('/', function () {
             return view('tutor-tutorados-seleccion');
         })->name('index');
+        Route::get('/grupo', function () {
+            $grupoId = request('grupo');
+            return view('tutor-tutorados-result', compact('grupoId'));
+        })->name('result');
     });
+
     Route::prefix('/actividades')->name('actividades.')->group(function () {
         Route::get('/', function () {
             return view('tutor-actividades-seleccion');
         })->name('index');
+        Route::get('/resultado', function () { //en vez de grupo, llevará {grupo} para que sea dinámico, llega por url
+            return view('tutor-actividades');
+        })->name('result');
     });
 });
