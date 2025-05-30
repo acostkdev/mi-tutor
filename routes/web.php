@@ -37,6 +37,21 @@ Route::get('/modal', function () {
     return view('components.modal');
 });
 
+// KuriZd rutas
+Route::get('/selector', function () {
+    return view('tutor-tutoradosadmin-seleccion');
+});
+
+Route::get('/home', function () {
+    return view('pages.home');
+})->name('home');
+Route::get('/profile', function () {
+    return view('pages.profile');
+})->name('profile');
+Route::get('/citas', function () {
+    return view('pages.citas');
+})->name('citas');
+
 
 //RUTA PARA VER LA LISTA DE TUTORES Y TUTORADOS
 Route::view('lista-tutores-tutorados','lista-tutorados-tutores')->name('lista-tutores-tutorados');
@@ -62,17 +77,17 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
     })->name('index');
 
     Route::prefix('/asistencia')->name('asistencia.')->group(function () {
-        Route::get('/', function(){
+        Route::get('/', function () {
             return view('tutor-asistencia-seleccion');
         })->name('seleccion');
         Route::get('/grupo', function () {
-    $grupoId = request('grupo');
-    return view('tutor-asistencia-index', compact('grupoId'));
-})->name('index');
+            $grupoId = request('grupo');
+            return view('tutor-asistencia-index', compact('grupoId'));
+        })->name('index');
     });
 
     Route::prefix('/reportes')->name('reportes.')->group(function () {
-        Route::get('/', function(){
+        Route::get('/', function () {
             return view('tutor-reportes-seleccion');
         })->name('index');
         Route::get('/reporte', function () { //en vez de grupo, llevará {grupo} para que sea dinámico, llega por url
