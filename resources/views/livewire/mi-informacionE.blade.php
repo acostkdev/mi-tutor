@@ -95,7 +95,7 @@
 
                     <div class="w-full md:w-1/3 flex justify-center items-start">
                         <div class="w-32 h-32 overflow-hidden rounded-full">
-                            <img src="https://via.placeholder.com/150" alt="Foto de perfil" class="w-full h-full object-cover">
+                            <img src="{{ asset('images/Chad.jpg') }}" alt="Foto de perfil" class="w-full h-full object-cover">
                         </div>
                     </div>
                 </div>
