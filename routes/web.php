@@ -25,6 +25,10 @@ Route::get('/mi-informacionEe', function () {
     return view('dashboard-mi-informacionE-editar');
 })->name('mi-informacionEe');
 
+Route::get('/examenv', function () {
+    return view('dashboard-examenv');
+})->name('examenv');
+
 //Ruta para el ejemplo de la tarjeta KEVIN
 Route::get('/aviso-examen', function () {
     return view('aviso-examen-example');

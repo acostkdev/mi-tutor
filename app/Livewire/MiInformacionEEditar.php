@@ -34,9 +34,13 @@ class MiInformacionEEditar extends Component
 
     public function mount()
     {
-        $curpEstatica = "CURP1234567890123";
+        $curpEstatica = "ROCS031223HMNMRLA6";
 
-        $tutorado = Tutorado::where('curp', $curpEstatica)->firstOrFail();
+        $tutorado = Tutorado::where('curp', $curpEstatica)->first();
+
+        if (!$tutorado) {
+            abort(403, 'No se encontró el tutorado con la CURP proporcionada');
+        }
 
         $this->nombres = $tutorado->nombres;
         $this->apellidoPaterno = $tutorado->apellidoPaterno;
@@ -51,9 +55,9 @@ class MiInformacionEEditar extends Component
         $this->calleYnumero = $tutorado->calleYnumero;
         $this->codigoPostal = $tutorado->codigoPostal;
         $this->colonia = $tutorado->colonia;
-        $this->foto = $tutorado->foto; // el campo que ya tienes en la BD
-
+        $this->foto = $tutorado->foto ?? null;
     }
+
 
     public function actualizarInformacion()
 {
@@ -77,13 +81,13 @@ class MiInformacionEEditar extends Component
         'calleYnumero' => $this->calleYnumero,
         'codigoPostal' => $this->codigoPostal,
         'colonia' => $this->colonia
-        
+
     ]);
     if ($this->nuevaFoto) {
         $nombreArchivo = $this->nuevaFoto->store('fotos', 'public');
         $tutorado->foto = $nombreArchivo;
     }
-    
+
 
     session()->flash('mensaje', '¡Datos actualizados correctamente!');
 }
@@ -91,7 +95,7 @@ class MiInformacionEEditar extends Component
 
     public function render()
     {
-        return view('livewire.mi-informacionE-editar')
-               ->layout('layouts.template'); // Usa tu layout existente
+        return view('livewire.mi-informacionE-editar');
+
     }
 }

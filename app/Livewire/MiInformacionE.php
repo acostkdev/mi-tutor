@@ -19,7 +19,7 @@ class MiInformacionE extends Component
     public $generalNeeds = ''; // Para necesidadEspecial
 
     public $tutorado;
-    public $curp = 'CURP1234567890123'; // Por ahora es fijo
+    public $curp = 'ROCS031223HMNMRLA6';
 
     public function mount()
     {
@@ -70,7 +70,7 @@ class MiInformacionE extends Component
 
             // Actualizamos 'necesidadEspecial' con la respuesta de la condición especial
             $this->tutorado->necesidadEspecial = $this->hasSpecialCondition === 'Sí' ? $this->specialConditionDetails : null;
-            
+
             // Guardamos en la base de datos
             $this->tutorado->save();
 
