@@ -1,4 +1,4 @@
-<div class="bg-gray-100 min-h-screen p-6">
+<div class="min-h-screen p-6">
     <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
 
         <!-- Left Side - Special Needs Form -->

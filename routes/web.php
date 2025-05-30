@@ -36,6 +36,14 @@ Route::get('/examenv-resultados', function () {
     return view('dashboard-examenv-resultados');
 })->name('examenv.resultados');
 
+Route::get('/cuaderno-actividades', function () {
+    return view('dashboard-cuaderno-actividades');
+})->name('cuaderno.actividades');
+
+Route::get('/lineavida', function () {
+    return view('dashboard-lineavida');
+})->name('lineavida');
+
 //Ruta para el ejemplo de la tarjeta KEVIN
 Route::get('/aviso-examen', function () {
     return view('aviso-examen-example');

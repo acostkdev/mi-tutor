@@ -97,7 +97,7 @@
                         </a>
 
                         <!-- Cuaderno Actividades -->
-                        <a href="#" class="flex items-center gap-3 px-4 py-2 font-medium text-sm text-black hover:bg-[#dcdcdc]"
+                        <a href="{{ route('cuaderno.actividades')}}" class="flex items-center gap-3 px-4 py-2 font-medium text-sm transition-all duration-200 {{ request()->routeIs('cuaderno.actividades', 'lineavida') ? 'bg-[#86A0FE] text-white' : 'text-black hover:bg-[#dcdcdc]' }}"
                         :class="open ? 'rounded-full' : 'justify-center rounded-full w-10 h-10 p-0'">
                             <div class="p-2">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
