@@ -70,6 +70,9 @@ Route::get('/test-component', function () {
     return view('test-component-view');
 });
 
+
+
+
 Route::prefix('/tutor')->name('tutor.')->group(function () {
 
     Route::get('/', function () {
