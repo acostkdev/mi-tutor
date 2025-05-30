@@ -30,7 +30,7 @@
                 </select>
             </div>
 
-            
+
 
             @if (Laravel\Jetstream\Jetstream::hasTermsAndPrivacyPolicyFeature())
                 <div class="mt-4">
