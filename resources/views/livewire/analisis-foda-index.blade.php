@@ -9,6 +9,35 @@
                 <span class="text-gray-600">{{ $currentSectionIndex + 1 }} / {{ $totalSections }}</span>
             </div>
 
+            {{-- Párrafo informativo dinámico según la sección actual --}}
+            <div class="mb-6 text-gray-700 text-sm">
+                @if ($currentSectionName === 'Fortalezas')
+                    <p class="italic">
+                        En esta sección, identifica las **Fortalezas** de tu proyecto o empresa. Piensa en aquellos
+                        atributos internos y positivos que te dan una ventaja competitiva o que haces excepcionalmente
+                        bien.
+                    </p>
+                @elseif ($currentSectionName === 'Oportunidades')
+                    <p class="italic">
+                        Ahora, explora las **Oportunidades**. Son factores externos y positivos que podrías aprovechar
+                        para impulsar tu proyecto. Considera tendencias del mercado, nuevas tecnologías, o cambios en el
+                        entorno que beneficien.
+                    </p>
+                @elseif ($currentSectionName === 'Debilidades')
+                    <p class="italic">
+                        Es momento de analizar tus **Debilidades**. Son los atributos internos y negativos de tu
+                        proyecto o empresa que limitan tu capacidad. Reflexiona sobre lo que podrías mejorar o las áreas
+                        donde eres vulnerable.
+                    </p>
+                @elseif ($currentSectionName === 'Amenazas')
+                    <p class="italic">
+                        Finalmente, identifica las **Amenazas**. Estos son factores externos que podrían perjudicar el
+                        desempeño de tu proyecto. Piensa en obstáculos, riesgos del entorno o la competencia que están
+                        fuera de tu control.
+                    </p>
+                @endif
+            </div>
+
             {{-- Contenedor de Preguntas CON SCROLL: Cuando el contenido desborda, aparece una barra de desplazamiento --}}
             {{-- Le damos una altura máxima (max-h-96, que es 24rem o 384px) y overflow-y-auto para el scroll vertical --}}
             <div class="space-y-8 max-h-96 overflow-y-auto pr-4">
@@ -77,10 +106,10 @@
             @endif
         </div>
     @else
+        {{-- Aquí está el contenido que se muestra cuando fodaCompleted es true (el resumen) --}}
         <div class="flex flex-col items-center justify-center p-4 min-h-screen">
 
             {{-- Círculo Central para Mobile (visible solo en pantallas pequeñas) --}}
-            {{-- Centrado con mx-auto y mb-8 para separación --}}
             <div
                 class="block md:hidden w-64 h-64 bg-teal-600 rounded-full flex flex-col items-center justify-center shadow-xl mb-8 mx-auto">
                 <div class="grid grid-cols-2 gap-0 w-full h-full text-white text-center font-bold text-4xl">
@@ -104,7 +133,6 @@
             </div>
 
             {{-- Contenedor principal del diagrama FODA --}}
-            {{-- En mobile: flex-col y centrado de items. En desktop: grid. --}}
             <div
                 class="flex flex-col items-center md:grid md:grid-cols-2 gap-x-8 gap-y-6 max-w-6xl w-full mx-auto relative p-4">
 
@@ -112,7 +140,6 @@
                 <div
                     class="p-4 rounded-lg shadow-md bg-white text-left h-48 overflow-y-auto w-full max-w-sm md:w-auto mb-4 md:mb-0 md:col-span-1 md:mr-36">
                     <h3 class="font-bold text-gray-800 mb-2">Fortalezas</h3>
-                    {{-- Modificación aquí para verificar si hay respuestas para Fortalezas --}}
                     @php
                         $fortalezasPresentes =
                             isset($answers['Fortalezas']) && count(array_filter($answers['Fortalezas'])) > 0;
@@ -141,7 +168,6 @@
                 <div
                     class="p-4 rounded-lg shadow-md bg-white text-left h-48 overflow-y-auto w-full max-w-sm md:w-auto mb-4 md:mb-0 md:col-span-1 md:ml-36">
                     <h3 class="font-bold text-gray-800 mb-2">Amenazas</h3>
-                    {{-- Modificación aquí para verificar si hay respuestas para Amenazas --}}
                     @php
                         $amenazasPresentes =
                             isset($answers['Amenazas']) && count(array_filter($answers['Amenazas'])) > 0;
@@ -167,7 +193,6 @@
                 </div>
 
                 {{-- Círculo Central FODA para Desktop (visible solo en pantallas medianas y grandes) --}}
-                {{-- Posicionamos el círculo en el centro absoluto del grid padre --}}
                 <div
                     class="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-64 h-64 md:w-80 md:h-80 bg-teal-600 rounded-full flex flex-col items-center justify-center shadow-xl">
                     <div class="grid grid-cols-2 gap-0 w-full h-full text-white text-center font-bold text-4xl">
@@ -194,7 +219,6 @@
                 <div
                     class="p-4 rounded-lg shadow-md bg-white text-left h-48 overflow-y-auto w-full max-w-sm md:w-auto mb-4 md:mb-0 md:col-span-1 md:mr-36">
                     <h3 class="font-bold text-gray-800 mb-2">Oportunidades</h3>
-                    {{-- Modificación aquí para verificar si hay respuestas para Oportunidades --}}
                     @php
                         $oportunidadesPresentes =
                             isset($answers['Oportunidades']) && count(array_filter($answers['Oportunidades'])) > 0;
@@ -223,7 +247,6 @@
                 <div
                     class="p-4 rounded-lg shadow-md bg-white text-left h-48 overflow-y-auto w-full max-w-sm md:w-auto md:col-span-1 md:ml-36">
                     <h3 class="font-bold text-gray-800 mb-2">Debilidades</h3>
-                    {{-- Modificación aquí para verificar si hay respuestas para Debilidades --}}
                     @php
                         $debilidadesPresentes =
                             isset($answers['Debilidades']) && count(array_filter($answers['Debilidades'])) > 0;
