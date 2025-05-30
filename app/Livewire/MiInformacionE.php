@@ -16,10 +16,12 @@ class MiInformacionE extends Component
     public $PsychologicalSituation = null;
     public $PsychologicalSituationDetails = '';
 
+    public $specialConditionDetails = ''; // 🔧 Agregado
+
     public $generalNeeds = ''; // Para necesidadEspecial
 
     public $tutorado;
-    public $curp = 'ROCS031223HMNMRLA6';
+    public $curp = 'GALA850615HMCRPN08';
 
     public function mount()
     {
@@ -64,16 +66,11 @@ class MiInformacionE extends Component
     public function saveSpecialNeeds()
     {
         if ($this->tutorado) {
-            // Aquí actualizamos la columna 'necesidadEspecial' directamente con el valor de la condición especial
             $this->tutorado->discapacidadFisica = $this->hasDisability === 'Sí' ? $this->disabilityDetails : null;
             $this->tutorado->enfemerdad = $this->hasIllness === 'Sí' ? $this->illnessDetails : null;
-
-            // Actualizamos 'necesidadEspecial' con la respuesta de la condición especial
             $this->tutorado->necesidadEspecial = $this->hasSpecialCondition === 'Sí' ? $this->specialConditionDetails : null;
-
             $this->tutorado->situacionPsicologica = $this->PsychologicalSituation === 'Sí' ? $this->PsychologicalSituationDetails : null;
 
-            // Guardamos en la base de datos
             $this->tutorado->save();
 
             session()->flash('message', 'Información de necesidades especiales guardada correctamente.');
@@ -82,7 +79,6 @@ class MiInformacionE extends Component
 
     public function render()
     {
-        return view('livewire.mi-informacionE')
-            ->layout('layouts.template-estudiante');
+        return view('livewire.mi-informacionE');
     }
 }

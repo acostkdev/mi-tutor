@@ -18,7 +18,10 @@
             </p>
             <p class="text-gray-800 font-medium mb-6">Este examen consta de 25 preguntas</p>
             <div class="text-right">
-                <button class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 py-2 rounded">Iniciar</button>
+                <button onclick="window.location='{{ route('examenv.preguntas') }}'"
+                    class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-4 py-2 rounded">
+                    Iniciar
+                </button>
             </div>
         </div>
 
@@ -31,11 +34,11 @@
                 Si usted ya realizó el examen de vocación, aquí podrá ver sus resultados y se muestran posibles áreas de interés.
             </p>
             <div class="text-right">
-                <button class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 py-1 text-sm rounded">
+                <button onclick="window.location='{{ route('examenv.resultados') }}'"
+                    class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 py-1 text-sm rounded">
                     Consultar
                 </button>
             </div>
         </div>
-
     </div>
 </div>

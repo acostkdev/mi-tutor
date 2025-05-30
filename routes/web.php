@@ -28,6 +28,14 @@ Route::get('/examenv', function () {
     return view('dashboard-examenv');
 })->name('examenv');
 
+Route::get('/examenv-preguntas', function () {
+    return view('dashboard-examenv-preguntas');
+})->name('examenv.preguntas');
+
+Route::get('/examenv-resultados', function () {
+    return view('dashboard-examenv-resultados');
+})->name('examenv.resultados');
+
 //Ruta para el ejemplo de la tarjeta KEVIN
 Route::get('/aviso-examen', function () {
     return view('aviso-examen-example');

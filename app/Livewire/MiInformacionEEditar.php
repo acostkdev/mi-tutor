@@ -11,7 +11,7 @@ class MiInformacionEEditar extends Component
 {
     use WithFileUploads;
 
-    public $fotoPerfil, $nuevaFoto;
+    public $foto, $nuevaFoto;
     public $nombres, $apellidoPaterno, $apellidoMaterno, $fechaNacimiento;
     public $genero, $telefono, $estadoCivil, $email, $municipio;
     public $estado, $calleYnumero, $codigoPostal, $colonia;
@@ -30,12 +30,12 @@ class MiInformacionEEditar extends Component
         'calleYnumero' => 'required|string|max:70',
         'codigoPostal' => 'required|string|max:5',
         'colonia' => 'nullable|string|max:50',
-        'fotoPerfil' => 'nullable|string|max:255',
+        'foto' => 'nullable|string|max:255',
     ];
 
     public function mount()
     {
-        $curpEstatica = "ROCS031223HMNMRLA6";
+        $curpEstatica = "GALA850615HMCRPN08";
 
         $tutorado = Tutorado::where('curp', $curpEstatica)->first();
 
