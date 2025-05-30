@@ -2,26 +2,26 @@
 
 namespace App\Livewire;
 
+use App\Models\Asistencia;
+use App\Models\Tutorado;
 use Livewire\Component;
-
-
+use Carbon\Carbon;
 
 class TutorTutoradosView extends Component
 {
-    //Ahi le adaptas, asi le puse nomas para calar
-    public $nombre = "Jesus Kevin Aguirre Acosta";
-    public $carrera = "Ingeniería en Sistemas Computacionales";
-    public $porcActividades = 85;
-    public $porcAsistencias = 85;
-    public $necesidad = 'NO';
-    public $search = ''; // <-- Propiedad pública para el input de búsqueda
-
-    // Puedes añadir más filtros aquí si los necesitas
+    public $search = '';
     public $filterByCareer = '';
     public $filterByStatus = '';
+    public $grupo;
+    public $fecha;
 
 
-    // Método para resetear la paginación cuando cambia la búsqueda o los filtros
+    public function mount($grupo = null)
+    {
+        $this->grupo = $grupo;
+        $this->fecha = now()->startOfWeek()->toDateString();
+    }
+
     public function updatingSearch()
     {
         $this->resetPage();
@@ -36,8 +36,68 @@ class TutorTutoradosView extends Component
     {
         $this->resetPage();
     }
-    public function render()
-    {
-        return view('livewire.tutor-tutorados-view');
-    }
+
+/*public function asistenciasSemana($fecha)
+{
+    $inicio = Carbon::parse($fecha)->startOfWeek();
+    $fin = $inicio->copy()->endOfWeek();
+
+    return Asistencia::where('idCuentaTutorado', $this->idCuentaTutorado)
+        ->whereBetween('asistencia', [$inicio, $fin])
+        ->count();
+}*/
+
+public function render()
+{
+    $tutor = \App\Models\Tutor::where('curp', session('curp'))->first();
+    $grupos = $tutor
+        ? \App\Models\Grupo::where('idCuentaTutor', $tutor->idCuentaTutor)->get()
+        : collect();
+
+    $fechaInicio = Carbon::parse($this->fecha)->startOfWeek();
+    $fechaFin = $fechaInicio->copy()->endOfWeek();
+
+    $tutorados = Tutorado::with('grupo')
+    ->where('idGrupo', $this->grupo)
+    ->where(function ($query) {
+        $query->where('nombres', 'like', "%{$this->search}%")
+            ->orWhere('apellidoPaterno', 'like', "%{$this->search}%")
+            ->orWhere('apellidoMaterno', 'like', "%{$this->search}%");
+    })
+    ->get()
+    ->map(function ($tutorado) use ($fechaInicio, $fechaFin) {
+        $nombreCompleto = $tutorado->nombres . ' ' . $tutorado->apellidoPaterno . ' ' . $tutorado->apellidoMaterno;
+        $carrera = $tutorado->carrera;
+        $necesidad = $tutorado->necesidadEspecial ? 'SI' : 'NO';
+
+        $asistenciasSemana = \App\Models\Asistencia::where('idCuentaTutorado', $tutorado->idCuentaTutorado)
+            ->whereBetween('asistencia', [$fechaInicio, $fechaFin])
+            ->count();
+
+        $asistenciasTotales = \App\Models\Asistencia::where('idCuentaTutorado', $tutorado->idCuentaTutorado)->count();
+
+        $porcentaje = round(($asistenciasTotales / 24) * 100, 2);
+
+        return (object) [
+            'nombres' => $tutorado->nombres,
+            'apellidoPaterno' => $tutorado->apellidoPaterno,
+            'apellidoMaterno' => $tutorado->apellidoMaterno,
+            'carrera' => $carrera,
+            'necesidadEspecial' => $tutorado->necesidadEspecial,
+            'asistenciasSemana' => $asistenciasSemana,
+            'asistenciasTotales' => $asistenciasTotales,
+            'porcentaje' => $porcentaje,
+        ];
+    });
+
+
+    return view('livewire.tutor-tutorados-view', [
+        'tutorados' => $tutorados,
+        'grupos' => $grupos,
+    ]);
 }
+
+}
+
+
+

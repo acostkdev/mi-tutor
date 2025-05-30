@@ -13,33 +13,33 @@ return new class extends Migration
     {
         Schema::create('tutorados', function (Blueprint $table) {
             $table->id('idCuentaTutorado');
-            $table->string('nombres',30);
-            $table->string('apellidoPaterno',20);
-            $table->string('apellidoMaterno',20);
+            $table->string('nombres');
+            $table->string('apellidoPaterno');
+            $table->string('apellidoMaterno');
             $table->date('fechaNacimiento');
             $table->string('curp',18); //CURP FORANEA
-            $table->string('genero',12);
+            $table->enum('genero',['M','F']);
             $table->unsignedBigInteger('idGrupo'); //LLAVE FORANEA DE GRUPOS
-            $table->string('canalizacion',45);
-            $table->string('carrera',50);
-            $table->text('razonesCarrera');
-            $table->string('telefono',11);
-            $table->string('estadoCivil',10);
-            $table->string('email',50);
-            $table->string('municipio',30);
-            $table->string('estado',30);
-            $table->string('calleYnumero',70);
-            $table->string('codigoPostal',5);
-            $table->string('discapacidadFisica',70);
-            $table->string('enfemerdad',70);
-            $table->string('situacionPsicologica',70);
-            $table->text('necesidadEspecial');
-            $table->text('fotoPerfil');
+            $table->string('canalizacion')->nullable();
+            $table->string('carrera');
+            $table->text('razonesCarrera')->nullable();
+            $table->string('telefono');
+            $table->enum('estadoCivil',['Soltero/a','Casado/a','Viudo/a']);
+            $table->string('email');
+            $table->string('municipio');
+            $table->string('estado');
+            $table->string('calleYnumero');
+            $table->string('codigoPostal');
+            $table->string('discapacidadFisica')->nullable();
+            $table->string('enfemerdad')->nullable();
+            $table->string('situacionPsicologica')->nullable();
+            $table->text('necesidadEspecial')->nullable();
+            $table->text('fotoPerfil')->nullable();
             $table->timestamps();
 
             $table->foreign('curp')->references('curp')->on('users')->onDelete('cascade');
             $table->foreign('idGrupo')->references('idGrupo')->on('grupos')->onDelete('cascade');
-            
+
         });
     }
 

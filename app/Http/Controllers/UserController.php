@@ -84,6 +84,7 @@ class UserController extends Controller
 
         return response()->json([
             'message' => 'Inicio de sesion exitoso',
+            'user' => $user,
         ]);
     }
 
