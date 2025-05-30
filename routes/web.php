@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\EstudianteController; // Agregar esta línea}use App\Livewire\MiInformacionE;
+use App\Http\Controllers\EstudianteController;
 use App\Livewire\MiInformacionE;
 use App\Livewire\MiInformacionEEditar;
 
@@ -55,3 +55,4 @@ Route::get('/test', function () {
 Route::get('/test-component', function () {
     return view('test-component-view');
 });
+
