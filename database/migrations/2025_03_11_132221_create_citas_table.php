@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id('idCita');
             $table->dateTime('fechaCita');
             $table->unsignedBigInteger('idCuentaTutorado');
+            $table->string('descripcion');
             $table->enum('canalizacion',['Psicologia','Enfermeria']);
             $table->text('resultados')->nullable();
             $table->timestamps();

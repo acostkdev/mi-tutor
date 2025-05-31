@@ -8,17 +8,13 @@
                     <div
                         class="flex-shrink-0 w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-2 border-gray-200">
                         {{-- Aquí iría la imagen del alumno --}}
-                        <img src="https://img.freepik.com/foto-gratis/retrato-hombre-blanco-aislado_53876-40306.jpg?semt=ais_hybrid&w=740"
-                            alt="Foto de {{ $alumno->nombre }}" class="w-full h-full object-cover">
+                        <img src="{{ $alumno->foto_perfil }}" alt="Foto de {{ $alumno->nombre }}" class="w-full h-full object-cover">
                     </div>
 
                     <div class="flex-grow text-center md:text-left">
                         <div class="bg-[#FFEEEC] text-[#F5A89F] p-2 rounded-full w-max mx-auto sm:mx-0 mb-4 sm:mb-2">
                             <span class="font-semibold text-lg">Información General</span>
                         </div>
-                        <span class="block text-sm font-medium text-gray-600 mb-2">
-                            MATRICULA: <span class="font-bold text-red-500">{{ $alumno->matricula ?? 'N/A' }}</span>
-                        </span>
                         <div class="text-sm text-gray-700 space-y-1">
                             <p><strong>Nombre:</strong> {{ $alumno->nombre }}</p>
                             <p><strong>Apellido paterno:</strong> {{ $alumno->apellido_paterno }}</p>
@@ -48,53 +44,45 @@
                             <div>
                                 <p><strong>Discapacidad:</strong></p>
                                 <div class="flex flex-nowrap overflow-x-auto py-1 space-x-2">
-                                    <span
-                                        class="flex-shrink-0 bg-yellow-200 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Pie
-                                        plano</span>
-                                    <span
-                                        class="flex-shrink-0 bg-yellow-200 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded-full">En
-                                        revisión</span>
-                                    <span
-                                        class="flex-shrink-0 bg-yellow-200 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Discapacidad
-                                        visual leve</span>
-                                    <span
-                                        class="flex-shrink-0 bg-yellow-200 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Movilidad
-                                        reducida permanente</span>
-                                    <span
-                                        class="flex-shrink-0 bg-yellow-200 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Deterioro
-                                        cognitivo moderado</span>
+                                    @if ($alumno->discapacidad !== 'NO')
+                                        <span class="flex-shrink-0 bg-yellow-200 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                                            {{ $alumno->discapacidad }}
+                                        </span>
+                                    @else
+                                        <span class="flex-shrink-0 bg-yellow-100 text-yellow-600 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                                            No aplica
+                                        </span>
+                                    @endif
                                 </div>
                             </div>
 
                             <div>
                                 <p><strong>Enfermedad:</strong></p>
                                 <div class="flex flex-nowrap overflow-x-auto py-1 space-x-2">
-                                    <span
-                                        class="flex-shrink-0 bg-gray-200 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">No
-                                        aplica</span>
+                                    @if ($alumno->enfermedad !== 'NO')
+                                        <span class="flex-shrink-0 bg-red-300 text-stone-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                                            {{ $alumno->enfermedad }}
+                                        </span>
+                                    @else
+                                        <span class="flex-shrink-0 bg-stone-200 text-stone-600 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                                            No aplica
+                                        </span>
+                                    @endif
                                 </div>
                             </div>
 
                             <div>
                                 <p><strong>Condición especial:</strong></p>
                                 <div class="flex flex-nowrap overflow-x-auto py-1 space-x-2">
-                                    <span
-                                        class="flex-shrink-0 bg-blue-200 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Adicción
-                                        a las lootboxes</span>
-                                    <span
-                                        class="flex-shrink-0 bg-blue-200 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Adicción
-                                        a las lootboxes</span>
-                                    <span
-                                        class="flex-shrink-0 bg-blue-200 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Adicción</span>
-                                    <span
-                                        class="flex-shrink-0 bg-blue-200 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Familia
-                                        monoparental numerosa</span>
-                                    <span
-                                        class="flex-shrink-0 bg-blue-200 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Victima
-                                        de violencia de género</span>
-                                    <span
-                                        class="flex-shrink-0 bg-blue-200 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Desempleo
-                                        de larga duración</span>
+                                    @if (!empty($alumno->condicion_especial) && $alumno->condicion_especial !== 'NO')
+                                        <span class="flex-shrink-0 bg-blue-200 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                                            {{ $alumno->condicion_especial }}
+                                        </span>
+                                    @else
+                                        <span class="flex-shrink-0 bg-blue-100 text-blue-600 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                                            No aplica
+                                        </span>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -109,59 +97,23 @@
                     <div class="bg-[#FFEEEC] text-[#F5A89F] p-2 rounded-full w-max mx-auto sm:mx-0 mb-4 sm:mb-2">
                         <span class="font-semibold text-lg text-[#F5A89F]">Estado de atención</span>
                     </div>
-                    <div class="space-y-3 mt-3">
+                    @forelse ($citas as $cita)
                         <div class="flex items-center p-3 border border-gray-200 rounded-md">
                             <div class="flex flex-wrap items-center gap-2 flex-grow">
-                                <span
-                                    class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Adicción
-                                    a las lootboxes</span>
-                                <span
-                                    class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">C.
-                                    Especial</span>
-                                <span
-                                    class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">En
-                                    atención</span>
-                                <span
-                                    class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Psicología</span>
-                                <span class="text-gray-800 text-sm font-medium ml-2">Cita el día 27 de febrero</span>
-                                <span class="text-gray-800 text-sm font-medium">8:00 am</span>
+                                <span class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                                    {{ $cita->canalizacion ?? 'Tipo no especificado' }}
+                                </span>
+                                <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                                    {{ $cita->resultados ?? 'Sin resultados' }}
+                                </span>
+                                <span class="text-gray-800 text-sm font-medium ml-2">
+                                    {{ \Carbon\Carbon::parse($cita->fechaCita)->format('d \d\e F \a \l\a\s h:i A') }}
+                                </span>
                             </div>
                         </div>
-
-                        <div class="flex items-center p-3 border border-gray-200 rounded-md">
-                            <div class="flex flex-wrap items-center gap-2 flex-grow">
-                                <span
-                                    class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Pie
-                                    plano</span>
-                                <span
-                                    class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Discapacidad</span>
-                                <span
-                                    class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded-full">En
-                                    revisión</span>
-                                <span
-                                    class="bg-yellow-100 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Enfermería</span>
-                                <span class="text-gray-800 text-sm font-medium ml-2">Cita el día 2 de marzo</span>
-                                <span class="text-gray-800 text-sm font-medium">8:00 am</span>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center p-3 border border-gray-200 rounded-md">
-                            <div class="flex flex-wrap items-center gap-2 flex-grow">
-                                <span
-                                    class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Pie
-                                    plano</span>
-                                <span
-                                    class="bg-gray-100 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Discapacidad</span>
-                                <span
-                                    class="bg-gray-200 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Por
-                                    definir</span>
-                                <span
-                                    class="bg-gray-200 text-gray-800 text-xs font-medium px-2.5 py-0.5 rounded-full">Enfermería</span>
-                                <span class="text-gray-800 text-sm font-medium ml-2">Pendiente</span>
-                                <span class="text-gray-800 text-sm font-medium">-</span>
-                            </div>
-                        </div>
-                    </div>
+                    @empty
+                        <p class="text-gray-500 text-center py-4">No hay citas registradas para este alumno.</p>
+                    @endforelse
 
                     <div class="flex justify-end mt-4">
                         <button wire:click="openModal()"
@@ -193,7 +145,7 @@
                         <input type="text" id="problema" placeholder="Ingrese el problema a atender"
                             wire:model="problema"
                             class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm
-                                  focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                                focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
                     </div>
 
                     <div>
@@ -201,7 +153,7 @@
                             class="block text-sm font-medium text-gray-700 mb-1">Departamento</label>
                         <select id="departamento" wire:model="departamento"
                             class="mt-1 block w-full px-3 py-2 border border-gray-300 bg-white rounded-md shadow-sm
-                                   focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                                focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
                             <option value="" disabled selected>Departamento</option>
                             <option value="psicologia">Psicología</option>
                             <option value="enfermeria">Enfermería</option>
