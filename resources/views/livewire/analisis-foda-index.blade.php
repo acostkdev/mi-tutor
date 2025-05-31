@@ -1,46 +1,52 @@
-<div class="h-fit w-fit">
+<div class="h-fit w-fit flex items-center justify-center">
+
+    {{-- Comprobamos si el análisis FODA está completo --}}
     @if (!$fodaCompleted)
-        <div class="bg-white p-6 rounded-lg shadow-lg max-w-lg mx-auto my-8">
+        <div class="bg-white p-6 rounded-lg shadow-lg max-w-lg mx-auto my-4">
             {{-- Encabezado del Card: Muestra el título de la sección y el progreso --}}
-            <div class="flex justify-between items-center border-b pb-4 mb-6">
+            <div class="flex justify-between items-center border-b pb-4 mb-2">
                 <div class="bg-[#FFEEEC] text-[#F5A89F] p-2 rounded-full w-max mx-auto sm:mx-0 mb-4 sm:mb-2">
                     <span class="font-semibold text-lg">Análisis FODA ({{ $currentSectionName }})</span>
                 </div>
                 <span class="text-gray-600">{{ $currentSectionIndex + 1 }} / {{ $totalSections }}</span>
             </div>
 
-            {{-- Párrafo informativo dinámico según la sección actual --}}
-            <div class="mb-6 text-gray-700 text-sm">
-                @if ($currentSectionName === 'Fortalezas')
-                    <p class="italic">
-                        En esta sección, identifica las **Fortalezas** de tu proyecto o empresa. Piensa en aquellos
-                        atributos internos y positivos que te dan una ventaja competitiva o que haces excepcionalmente
-                        bien.
-                    </p>
-                @elseif ($currentSectionName === 'Oportunidades')
-                    <p class="italic">
-                        Ahora, explora las **Oportunidades**. Son factores externos y positivos que podrías aprovechar
-                        para impulsar tu proyecto. Considera tendencias del mercado, nuevas tecnologías, o cambios en el
-                        entorno que beneficien.
-                    </p>
-                @elseif ($currentSectionName === 'Debilidades')
-                    <p class="italic">
-                        Es momento de analizar tus **Debilidades**. Son los atributos internos y negativos de tu
-                        proyecto o empresa que limitan tu capacidad. Reflexiona sobre lo que podrías mejorar o las áreas
-                        donde eres vulnerable.
-                    </p>
-                @elseif ($currentSectionName === 'Amenazas')
-                    <p class="italic">
-                        Finalmente, identifica las **Amenazas**. Estos son factores externos que podrían perjudicar el
-                        desempeño de tu proyecto. Piensa en obstáculos, riesgos del entorno o la competencia que están
-                        fuera de tu control.
-                    </p>
-                @endif
-            </div>
-
             {{-- Contenedor de Preguntas CON SCROLL: Cuando el contenido desborda, aparece una barra de desplazamiento --}}
             {{-- Le damos una altura máxima (max-h-96, que es 24rem o 384px) y overflow-y-auto para el scroll vertical --}}
             <div class="space-y-8 max-h-96 overflow-y-auto pr-4">
+                <div class="mb-6 text-gray-700 text-sm">
+                    @if ($currentSectionName === 'Fortalezas')
+                        <p class="italic">
+                            En esta sección, identifica las Fortalezas del tutorado. El tutorado piensa en aquellos
+                            atributos internos y positivos que le dan una ventaja competitiva o que hace
+                            excepcionalmente
+                            bien.
+                        </p>
+                    @elseif ($currentSectionName === 'Oportunidades')
+                        <p class="italic">
+                            Ahora, el tutorado explora las Oportunidades. Son factores externos y positivos que podrá
+                            aprovechar
+                            para impulsar su proyecto de vida. Consideran tendencias del mercado, nuevas tecnologías, o cambios
+                            en el
+                            entorno que lo beneficien.
+                        </p>
+                    @elseif ($currentSectionName === 'Debilidades')
+                        <p class="italic">
+                            Para que el tutorado analice sus Debilidades. Son los atributos internos y negativos de su persona
+                            o que limitan su capacidad. Reflexiona sobre lo que podría mejorar o las
+                            áreas
+                            donde es vulnerable.
+                        </p>
+                    @elseif ($currentSectionName === 'Amenazas')
+                        <p class="italic">
+                            Finalmente, identifica las Amenazas. Estos son factores externos que podrían perjudicar
+                            su
+                            desempeño. Piensa en obstáculos, riesgos del entorno o la competencia que
+                            están
+                            fuera de su control.
+                        </p>
+                    @endif
+                </div>
                 @foreach ($currentQuestions as $index => $qData)
                     <div>
                         <hr class="w-full bg-[#FFEEEC] h-2 rounded-t-md">
@@ -57,7 +63,7 @@
                                         id="question_{{ $currentSectionIndex }}_{{ $index }}_option_{{ Str::slug($option) }}"
                                         wire:model.live="answers.{{ $currentSectionName }}.{{ $index }}"
                                         value="{{ $option }}"
-                                        class="form-checkbox h-5 w-5 text-red-600 rounded focus:ring-red-500">
+                                        class="form-checkbox h-5 w-5 text-red-600 rounded focus:ring-red-500 cursor-not-allowed disabled">
                                     {{-- Etiqueta del checkbox, vinculada al ID del input para accesibilidad --}}
                                     <label
                                         for="question_{{ $currentSectionIndex }}_{{ $index }}_option_{{ Str::slug($option) }}"
@@ -107,7 +113,7 @@
         </div>
     @else
         {{-- Aquí está el contenido que se muestra cuando fodaCompleted es true (el resumen) --}}
-        <div class="flex flex-col items-center justify-center p-4 min-h-screen">
+        <div class="flex flex-col items-center justify-center px-4 h-full">
 
             {{-- Círculo Central para Mobile (visible solo en pantallas pequeñas) --}}
             <div
@@ -160,7 +166,7 @@
                             @endforeach
                         </ul>
                     @else
-                        <p class="text-gray-500 text-sm">Sin resultados.</p>
+                        <p class="text-gray-500 text-sm">Aquí se desplegarán las fortalezas del tutorado.</p>
                     @endif
                 </div>
 
@@ -188,7 +194,7 @@
                             @endforeach
                         </ul>
                     @else
-                        <p class="text-gray-500 text-sm">Sin resultados.</p>
+                        <p class="text-gray-500 text-sm">Aquí se desplegarán las amenazas existentes al tutorado.</p>
                     @endif
                 </div>
 
@@ -239,7 +245,7 @@
                             @endforeach
                         </ul>
                     @else
-                        <p class="text-gray-500 text-sm">Sin resultados.</p>
+                        <p class="text-gray-500 text-sm">Aquí se desplegarán las oportunidades del tutorado.</p>
                     @endif
                 </div>
 
@@ -267,7 +273,7 @@
                             @endforeach
                         </ul>
                     @else
-                        <p class="text-gray-500 text-sm">Sin resultados.</p>
+                        <p class="text-gray-500 text-sm">Aquí se desplegarán las debilidades del tutorado.</p>
                     @endif
                 </div>
             </div>
