@@ -79,9 +79,9 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
         return view('tutor-index');
     })->name('index');
 
-    Route::get('/edit-info', function () {
-        return view('tutor-edit-info');
-    })->name('index');
+    Route::get('/edit-info/{curp}', function ($curp) {
+    return view('tutor-edit-info', ['curp' => $curp]);
+})->name('info');
 
     Route::prefix('/asistencia')->name('asistencia.')->group(function () {
         Route::get('/', function () {
@@ -112,12 +112,12 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
         })->name('result');
 
         Route::prefix('/tutorado')->name('tutorado.')->group(function () {
-            Route::get('/', function () {
-                return view('tutor-tutorado-index');
-            })->name('result');
+            Route::get('/{idCuentaTutorado}', function ($idCuentaTutorado) {
+            return view('tutor-tutorado-index', compact('idCuentaTutorado'));
+        })->name('tutorado');
 
-            Route::get('/necesidad', function () {
-                return view('tutor-tutorado-necesidad');
+            Route::get('/necesidad/{idCuentaTutorado}', function ($idCuentaTutorado) {
+                return view('tutor-tutorado-necesidad', compact('idCuentaTutorado'));
             })->name('necesidad');
 
             Route::get('/actividad', function () {

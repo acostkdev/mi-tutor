@@ -18,7 +18,10 @@ class TutorNavbar extends Component
 
         if ($tutor) {
             $this->userName = $tutor->nombres . ' ' . $tutor->apellidoPaterno . ' ' . $tutor->apellidoMaterno;
-            $this->userAvatar = asset(str_replace('public/', 'storage/', $tutor->fotoPerfil));
+            $this->userAvatar = $tutor->fotoPerfil
+            ? asset('storage/' . $tutor->fotoPerfil)
+            : asset('images/tutor/default.webp');
+
         } else {
             $this->userName = 'Nombre no disponible';
             $this->userAvatar = asset('images/tutor/default.webp');

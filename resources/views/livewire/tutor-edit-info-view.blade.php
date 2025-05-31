@@ -56,9 +56,8 @@
                         <label class="block text-sm font-medium text-gray-700">Género</label>
                         <select wire:model.defer="genero" class="w-full mt-1 rounded-md border-gray-300 shadow-sm">
                             <option value="">Selecciona</option>
-                            <option>Masculino</option>
-                            <option>Femenino</option>
-                            <option>Otro</option>
+                            <option value="M">Masculino</option>
+                            <option value="F">Femenino</option>
                         </select>
                         @error('genero')
                             <span class="text-red-500 text-sm">{{ $message }}</span>
@@ -106,8 +105,9 @@
                         <label class="block text-sm font-medium text-gray-700">Estado civil</label>
                         <select wire:model.defer="estadoCivil" class="w-full mt-1 rounded-md border-gray-300 shadow-sm">
                             <option value="">Selecciona</option>
-                            <option>Soltero</option>
-                            <option>Casado</option>
+                            <option value="Soltero/a">Soltero/a</option>
+                            <option value="Casado/a">Casado/a</option>
+                            <option value="Viudo/a">Viudo/a</option>
                         </select>
                         @error('estadoCivil')
                             <span class="text-red-500 text-sm">{{ $message }}</span>
@@ -181,14 +181,12 @@
         @endif
         <!-- Botones de acción -->
         <div class="max-w-6xl mx-auto flex justify-end gap-3 pt-4">
-            <button type="button" onclick="" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-4 py-2 rounded">
+            <button type="button" onclick="window.location='{{ route('tutor.index') }}'" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-4 py-2 rounded">
                 Regresar
             </button>
 
-
             <div class="text-right">
-                <button wire:click="guardar"
-                    class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 w-full sm:w-auto">
+                <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 w-full sm:w-auto">
                     Guardar
                 </button>
             </div>

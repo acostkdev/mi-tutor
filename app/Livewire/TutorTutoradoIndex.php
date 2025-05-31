@@ -4,76 +4,49 @@ namespace App\Livewire;
 
 use Livewire\Component;
 use Carbon\Carbon;
-use Illuminate\Support\Collection; // Importa la clase Collection de Laravel
+use App\Models\Tutorado; // Importar modelo real
 
 class TutorTutoradoIndex extends Component
 {
     public $alumno;
+    public $idCuentaTutorado;
 
-    public function mount()
+    public function mount($idCuentaTutorado)
     {
-        // Creamos el objeto Alumno simulado
+        $this->idCuentaTutorado = $idCuentaTutorado;
+
+        $tutorado = Tutorado::where('idCuentaTutorado', $this->idCuentaTutorado)->firstOrFail();
+        $fotoPath = public_path('images/tutor/' . $tutorado->fotoPerfil);
+        $fotoPerfil = file_exists($fotoPath) ? $tutorado->fotoPerfil : 'default.webp';
+
         $this->alumno = (object) [
-            'id' => 1, // Es buena práctica tener un ID, especialmente si se usa para Livewire keys
-            'nombre' => 'Saul',
-            'apellido_paterno' => 'Romero',
-            'apellido_materno' => 'Cruz',
-            'fecha_nacimiento' => Carbon::parse('2003-12-23'),
-            'genero' => 'Masculino',
-            'curp' => 'ROCS031223HMMRLA1',
-            'matricula' => '01',
-            'tutor_asignado' => 'Aurelio Amaury Coria Ramirez',
-            'foto_perfil' => 'saul_romero.png', // O una URL de placeholder como 'https://via.placeholder.com/150'
-            'discapacidad' => 'NO',
-            'enfermedad' => 'NO',
-            'condicion_especial' => 'SI',
+            'id' => $tutorado->idCuentaTutorado,
+            'nombre' => $tutorado->nombres,
+            'apellido_paterno' => $tutorado->apellidoPaterno,
+            'apellido_materno' => $tutorado->apellidoMaterno,
+            'fecha_nacimiento' => Carbon::parse($tutorado->fechaNacimiento),
+            'genero' => $tutorado->genero,
+            'curp' => $tutorado->curp,
+            'tutor_asignado' => 'Aurelio Amaury Coria Ramirez', // Puedes actualizar si hay relación
+            'foto_perfil' => asset('images/tutor/' . $fotoPerfil),
+            'discapacidad' => $tutorado->discapacidadFisica ?? 'NO',
+            'enfermedad' => $tutorado->enfemerdad ?? 'NO',
+            'condicion_especial' => $tutorado->necesidadEspecial ? 'SI' : 'NO',
             'actividades' => collect([
-                (object)[
-                    'numero' => '01',
-                    'nombre' => 'Comprensión Lectora',
-                    'estado' => 'Completada', // Valores esperados: 'Completada', 'En curso', 'Sin comenzar'
-                ],
-                (object)[
-                    'numero' => '02',
-                    'nombre' => 'FODA',
-                    'estado' => 'En curso',
-                ],
-                (object)[
-                    'numero' => '03',
-                    'nombre' => 'Encuesta',
-                    'estado' => 'Sin comenzar',
-                ],
-                (object)[
-                    'numero' => '04',
-                    'nombre' => 'Examen de Diagnóstico',
-                    'estado' => 'Completada',
-                ],
-                (object)[
-                    'numero' => '05',
-                    'nombre' => 'Taller de Habilidades',
-                    'estado' => 'En curso',
-                ],
-                (object)[
-                    'numero' => '06',
-                    'nombre' => 'Reunión Individual',
-                    'estado' => 'Sin comenzar',
-                ],
-                (object)[
-                    'numero' => '07',
-                    'nombre' => 'Proyecto Integrador',
-                    'estado' => 'Completada',
-                ],
+                (object)['numero' => '01', 'nombre' => 'Comprensión Lectora', 'estado' => 'Completada'],
+                (object)['numero' => '02', 'nombre' => 'FODA', 'estado' => 'En curso'],
+                (object)['numero' => '03', 'nombre' => 'Encuesta', 'estado' => 'Sin comenzar'],
+                (object)['numero' => '04', 'nombre' => 'Examen de Diagnóstico', 'estado' => 'Completada'],
+                (object)['numero' => '05', 'nombre' => 'Taller de Habilidades', 'estado' => 'En curso'],
+                (object)['numero' => '06', 'nombre' => 'Reunión Individual', 'estado' => 'Sin comenzar'],
+                (object)['numero' => '07', 'nombre' => 'Proyecto Integrador', 'estado' => 'Completada'],
             ]),
         ];
-
-        // Adjuntamos las actividades directamente al objeto $this->alumno
-        // Esto simula cómo una relación de Eloquent cargaría las actividades en el modelo.
     }
 
     public function render()
     {
-        // La vista 'livewire.tutor-tutorado-index' tendrá acceso a $this->alumno
-        // y a través de él, a $this->alumno->actividades.
         return view('livewire.tutor-tutorado-index');
     }
 }
+

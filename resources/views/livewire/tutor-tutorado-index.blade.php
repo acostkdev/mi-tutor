@@ -7,17 +7,13 @@
                 <div
                     class="flex-shrink-0 w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-2 border-gray-200">
                     {{-- Aquí iría la imagen del alumno --}}
-                    <img src="https://img.freepik.com/foto-gratis/retrato-hombre-blanco-aislado_53876-40306.jpg?semt=ais_hybrid&w=740"
-                        alt="Foto de {{ $alumno->nombre }}" class="w-full h-full object-cover">
+                    <img src="{{ $alumno->foto_perfil }}" alt="Foto de {{ $alumno->nombre }}" class="w-full h-full object-cover">
                 </div>
 
                 <div class="flex-grow text-center md:text-left">
                     <div class="bg-[#FFEEEC] text-[#F5A89F] p-2 rounded-full w-max mx-auto sm:mx-0 mb-4 sm:mb-2">
                         <span class="font-semibold text-lg">Información General</span>
                     </div>
-                    <span class="block text-sm font-medium text-gray-600 mb-2">
-                        MATRICULA: <span class="font-bold text-red-500">{{ $alumno->matricula ?? 'N/A' }}</span>
-                    </span>
                     <div class="text-sm text-gray-700 space-y-1">
                         <p><strong>Nombre:</strong> {{ $alumno->nombre }}</p>
                         <p><strong>Apellido paterno:</strong> {{ $alumno->apellido_paterno }}</p>
@@ -54,17 +50,16 @@
                     </p>
                 </div>
                 <div class="mt-4 text-right">
-                    <button wire:click=""
-                        class="w-full md:w-28 sm:w-auto px-5 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300
-                                       transition duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-gray-400
-                                       focus:ring-opacity-75 text-sm">
+                    <a href="{{ route('tutor.tutorados.tutorado.necesidad', ['idCuentaTutorado' => $alumno->id]) }}"class="px-5 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-75 text-center inline-block">
                         Consultar
-                    </button>
+                    </a>
                 </div>
             </div>
         </div>
 
-        <div class="col-span-full">
+        {{-- La tarjeta de actividades siempre ocupará todo el ancho en móviles y md+.
+                En la imagen original, está debajo de ambas columnas. --}}
+        <div class="col-span-full"> {{-- Ocupa las dos columnas en md+, y todo el ancho en móvil --}}
             <div class="bg-white p-4 rounded-lg shadow-md mb-4">
                 <div class="bg-[#FFEEEC] text-[#F5A89F] p-2 rounded-full w-max mx-auto sm:mx-0 mb-4 sm:mb-2">
                     <span class="font-semibold text-lg">Actividades</span>

@@ -24,8 +24,7 @@
             'block' => $isDropdownOpen, // Visible si $isDropdownOpen es true
             'transition-all duration-300 ease-in-out',
         ]) style="top: 100%;">
-            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center"
-                wire:click.prevent="logout">
+            <a href="{{ route('tutor.info', ['curp' => session('curp')]) }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 flex items-center">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-gray-600" fill="currentColor"
                     viewBox="0 0 24 24">
                     <path

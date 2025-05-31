@@ -79,15 +79,16 @@ public function render()
         $porcentaje = round(($asistenciasTotales / 24) * 100, 2);
 
         return (object) [
-            'nombres' => $tutorado->nombres,
-            'apellidoPaterno' => $tutorado->apellidoPaterno,
-            'apellidoMaterno' => $tutorado->apellidoMaterno,
-            'carrera' => $carrera,
-            'necesidadEspecial' => $tutorado->necesidadEspecial,
-            'asistenciasSemana' => $asistenciasSemana,
-            'asistenciasTotales' => $asistenciasTotales,
-            'porcentaje' => $porcentaje,
-        ];
+        'idCuentaTutorado' => $tutorado->idCuentaTutorado, // <--- añade esta línea
+        'nombres' => $tutorado->nombres,
+        'apellidoPaterno' => $tutorado->apellidoPaterno,
+        'apellidoMaterno' => $tutorado->apellidoMaterno,
+        'carrera' => $carrera,
+        'necesidadEspecial' => $tutorado->necesidadEspecial,
+        'asistenciasSemana' => $asistenciasSemana,
+        'asistenciasTotales' => $asistenciasTotales,
+        'porcentaje' => $porcentaje,
+    ];
     });
 
 

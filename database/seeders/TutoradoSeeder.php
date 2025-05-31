@@ -33,10 +33,10 @@ class TutoradoSeeder extends Seeder
                 'calleYnumero' => 'Calle 1 #123',
                 'codigoPostal' => '09870',
                 'discapacidadFisica' => null,
-                'enfemerdad' => null,
+                'enfemerdad' => 'Diabetes',
                 'situacionPsicologica' => null,
-                'necesidadEspecial' => null,
-                'fotoPerfil' => null,
+                'necesidadEspecial' => 'Jugador de fornite',
+                'fotoPerfil' => 'Perfil2.png',
             ],
             [
                 'nombres' => 'María Fernanda',
