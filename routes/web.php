@@ -54,7 +54,7 @@ Route::get('/citas', function () {
 
 
 //RUTA PARA VER LA LISTA DE TUTORES Y TUTORADOS
-Route::view('lista-tutores-tutorados','lista-tutorados-tutores')->name('lista-tutores-tutorados');
+Route::view('lista-tutores-tutorados', 'lista-tutorados-tutores')->name('lista-tutores-tutorados');
 
 Route::get('/test', function () {
     return 'Hola desde Livewire';
@@ -70,11 +70,18 @@ Route::get('/test-component', function () {
     return view('test-component-view');
 });
 
+
+
+
 Route::prefix('/tutor')->name('tutor.')->group(function () {
 
     Route::get('/', function () {
         return view('tutor-index');
     })->name('index');
+
+    Route::get('/edit-info', function () {
+        return view('tutor-edit-info');
+    })->name('info');
 
     Route::prefix('/asistencia')->name('asistencia.')->group(function () {
         Route::get('/', function () {
@@ -103,17 +110,48 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
             $grupoId = request('grupo');
             return view('tutor-tutorados-result', compact('grupoId'));
         })->name('result');
-        Route::get('/tutorado', function () {
-            return view('tutor-tutorado-index');
-        })->name('tutorado');
+
+        Route::prefix('/tutorado')->name('tutorado.')->group(function () {
+            Route::get('/', function () {
+                return view('tutor-tutorado-index');
+            })->name('tutorado');
+
+            Route::get('/necesidad', function () {
+                return view('tutor-tutorado-necesidad');
+            })->name('necesidad');
+        });
     });
 
     Route::prefix('/actividades')->name('actividades.')->group(function () {
         Route::get('/', function () {
             return view('tutor-actividades-seleccion');
         })->name('index');
-        Route::get('/resultado', function () { //en vez de grupo, llevará {grupo} para que sea dinámico, llega por url
-            return view('tutor-actividades');
-        })->name('result');
+
+        Route::prefix('/banco')->name('banco.')->group(function () {
+            Route::get('/', function () {
+                return view('tutor-actividades');
+            })->name('index');
+
+            Route::prefix('/actividad')->name('actividad.')->group(function () {
+                Route::get('/foda', function () {
+                    return view('tutor-actividades.foda');
+                })->name('foda');
+
+                Route::get('/examenv-preguntas', function () {
+                    return view('tutor-examenv-preguntas');
+                })->name('examenv.preguntas');
+
+                Route::get('/examenv-resultados', function () {
+                    return view('tutor-examenv-resultados');
+                })->name('examenv.resultados');
+
+                Route::get('/comprensionL', function () {
+                    return view('tutor-actividades.comprensionL');
+                })->name('comprensionL');
+                Route::get('/linea-vida', function () {
+                    return view('tutor-linea-vida');
+                })->name('linea-vida');
+            });
+        });
     });
 });

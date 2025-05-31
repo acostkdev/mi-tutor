@@ -1,4 +1,4 @@
-<div class="mx-auto px-4 py-8 bg-red-200 w-full flex items-center justify-center">
+<div class="mx-auto px-4 py-8 w-full flex items-center justify-center">
     {{-- Contenedor principal de las tarjetas, usando grid para layout responsivo --}}
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-[80%]">
         {{-- Primera columna (o fila completa en móvil) --}}
@@ -12,9 +12,9 @@
                 </div>
 
                 <div class="flex-grow text-center md:text-left">
-                    <h3 class="text-xl font-semibold text-gray-800 mb-2 px-3 py-1 bg-red-50 rounded-md inline-block">
-                        Información General
-                    </h3>
+                    <div class="bg-[#FFEEEC] text-[#F5A89F] p-2 rounded-full w-max mx-auto sm:mx-0 mb-4 sm:mb-2">
+                        <span class="font-semibold text-lg">Información General</span>
+                    </div>
                     <span class="block text-sm font-medium text-gray-600 mb-2">
                         MATRICULA: <span class="font-bold text-red-500">{{ $alumno->matricula ?? 'N/A' }}</span>
                     </span>
@@ -38,9 +38,10 @@
         {{-- Segunda columna (o debajo en móvil) --}}
         <div class="md:col-span-1">
             <div class="bg-white p-4 rounded-lg shadow-md mb-4">
-                <h3 class="text-xl font-semibold text-gray-800 mb-2 px-3 py-1 bg-red-50 rounded-md inline-block">
-                    Necesidad especial
-                </h3>
+                <div class="bg-[#FFEEEC] text-[#F5A89F] p-2 rounded-full w-max mx-auto sm:mx-0 mb-4 sm:mb-2">
+                    <span class="font-semibold text-lg">Necesidad especial</span>
+                </div>
+
                 <div class="text-sm text-gray-700 space-y-1 mt-2">
                     <p><strong>Discapacidad:</strong> <span
                             class="{{ strtoupper($alumno->discapacidad ?? 'NO') === 'SI' ? 'text-red-600 font-semibold' : 'text-green-600' }}">{{ strtoupper($alumno->discapacidad ?? 'NO') }}
@@ -67,9 +68,9 @@
                  En la imagen original, está debajo de ambas columnas. --}}
         <div class="col-span-full"> {{-- Ocupa las dos columnas en md+, y todo el ancho en móvil --}}
             <div class="bg-white p-4 rounded-lg shadow-md mb-4">
-                <h3 class="text-xl font-semibold text-gray-800 mb-2 px-3 py-1 bg-red-50 rounded-md inline-block">
-                    Actividades
-                </h3>
+                <div class="bg-[#FFEEEC] text-[#F5A89F] p-2 rounded-full w-max mx-auto sm:mx-0 mb-4 sm:mb-2">
+                        <span class="font-semibold text-lg">Actividades</span>
+                    </div>
                 <div class="space-y-3 mt-3">
                     @forelse ($alumno->actividades as $actividad)
                         <div class="flex items-center p-3 border border-gray-200 rounded-md">
