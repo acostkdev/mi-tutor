@@ -1,4 +1,4 @@
-<div class="mx-auto px-4 py-8 w-full flex items-center justify-center">
+<div class="mx-auto px-4 py-8 w-full h-full flex items-center justify-center">
     {{-- Contenedor principal de las tarjetas, usando grid para layout responsivo --}}
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 w-[80%]">
         {{-- Primera columna (o fila completa en móvil) --}}
@@ -54,29 +54,34 @@
                     </p>
                 </div>
                 <div class="mt-4 text-right">
-                    <button wire:click="consultar"
-                        class="px-5 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300
-                                   transition duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-gray-400
-                                   focus:ring-opacity-75">
+                    <button wire:click=""
+                        class="w-full md:w-28 sm:w-auto px-5 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300
+                                       transition duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-gray-400
+                                       focus:ring-opacity-75 text-sm">
                         Consultar
                     </button>
                 </div>
             </div>
         </div>
 
-        {{-- La tarjeta de actividades siempre ocupará todo el ancho en móviles y md+.
-                 En la imagen original, está debajo de ambas columnas. --}}
-        <div class="col-span-full"> {{-- Ocupa las dos columnas en md+, y todo el ancho en móvil --}}
+        <div class="col-span-full">
             <div class="bg-white p-4 rounded-lg shadow-md mb-4">
                 <div class="bg-[#FFEEEC] text-[#F5A89F] p-2 rounded-full w-max mx-auto sm:mx-0 mb-4 sm:mb-2">
-                        <span class="font-semibold text-lg">Actividades</span>
-                    </div>
-                <div class="space-y-3 mt-3">
+                    <span class="font-semibold text-lg">Actividades</span>
+                </div>
+                {{-- Contenedor con altura máxima y scroll --}}
+                <div class="space-y-3 mt-3 max-h-40 overflow-y-auto">
                     @forelse ($alumno->actividades as $actividad)
-                        <div class="flex items-center p-3 border border-gray-200 rounded-md">
-                            <span class="font-bold text-gray-700 mr-4 flex-shrink-0">{{ $actividad->numero }}</span>
-                            <span class="text-gray-800 flex-grow">{{ $actividad->nombre }}</span>
-                            <div class="flex-shrink-0 ml-4">
+                        <div
+                            class="flex flex-col sm:flex-row items-start sm:items-center p-3 border border-gray-200 rounded-md">
+                            <div class="flex items-center flex-grow mb-2 sm:mb-0">
+                                <span
+                                    class="font-bold text-gray-700 mr-4 flex-shrink-0">{{ $actividad->numero }}</span>
+                                <span class="text-gray-800 flex-grow">{{ $actividad->nombre }}</span>
+                            </div>
+
+                            <div
+                                class="flex flex-col sm:flex-row items-start sm:items-center ml-0 sm:ml-4 flex-shrink-0 w-full sm:w-auto">
                                 @php
                                     // Determina el color y texto del estado de la actividad
                                     $estadoColorClass = 'bg-gray-100 text-gray-800'; // Default
@@ -103,15 +108,22 @@
                                     }
                                 @endphp
                                 <span
-                                    class="inline-flex items-center px-2 py-1 rounded-full text-xs font-semibold {{ $estadoColorClass }}">
+                                    class="inline-flex items-center px-2 py-1 rounded-full text-xs font-semibold {{ $estadoColorClass }} mb-2 sm:mb-0 sm:mr-2">
                                     <span class="{{ $circleClass }} mr-1"></span>
                                     {{ $estadoText }}
                                 </span>
+
+                                {{-- "Ver" Button --}}
+                                <button wire:click=""
+                                    class="w-full md:w-28 sm:w-auto px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300
+                                       transition duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-gray-400
+                                       focus:ring-opacity-75 text-sm">
+                                    Ver
+                                </button>
                             </div>
                         </div>
                     @empty
-                        <p class="text-gray-500 text-center py-4">No hay actividades registradas para este alumno.
-                        </p>
+                        <p class="text-gray-500 text-center py-4">No hay actividades registradas para este alumno.</p>
                     @endforelse
                 </div>
             </div>

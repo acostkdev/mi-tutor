@@ -119,6 +119,10 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
             Route::get('/necesidad', function () {
                 return view('tutor-tutorado-necesidad');
             })->name('necesidad');
+
+            Route::get('/actividad', function () {
+                return view('tutor-tutorado-index');
+            })->name('result');
         });
     });
 
@@ -137,17 +141,14 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
                     return view('tutor-actividades.foda');
                 })->name('foda');
 
-                Route::get('/examenv-preguntas', function () {
-                    return view('tutor-examenv-preguntas');
-                })->name('examenv.preguntas');
-
-                Route::get('/examenv-resultados', function () {
-                    return view('tutor-examenv-resultados');
-                })->name('examenv.resultados');
+                Route::get('/examenv', function () {
+                    return view('tutor-examenv');
+                })->name('examenv');
 
                 Route::get('/comprensionL', function () {
                     return view('tutor-actividades.comprensionL');
                 })->name('comprensionL');
+
                 Route::get('/linea-vida', function () {
                     return view('tutor-linea-vida');
                 })->name('linea-vida');
