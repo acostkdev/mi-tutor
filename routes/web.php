@@ -54,7 +54,7 @@ Route::get('/citas', function () {
 
 
 //RUTA PARA VER LA LISTA DE TUTORES Y TUTORADOS
-Route::view('lista-tutores-tutorados','lista-tutorados-tutores')->name('lista-tutores-tutorados');
+Route::view('lista-tutores-tutorados', 'lista-tutorados-tutores')->name('lista-tutores-tutorados');
 
 Route::get('/test', function () {
     return 'Hola desde Livewire';
@@ -136,18 +136,22 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
                 Route::get('/foda', function () {
                     return view('tutor-actividades.foda');
                 })->name('foda');
-                Route::get('/vocacion', function () {
-                    return view('tutor-actividades.vocacion');
-                })->name('vocacion');
+
+                Route::get('/examenv-preguntas', function () {
+                    return view('tutor-examenv-preguntas');
+                })->name('examenv.preguntas');
+
+                Route::get('/examenv-resultados', function () {
+                    return view('tutor-examenv-resultados');
+                })->name('examenv.resultados');
+
                 Route::get('/comprensionL', function () {
                     return view('tutor-actividades.comprensionL');
                 })->name('comprensionL');
-                Route::get('/lineaVida', function () {
-                    return view('tutor-actividades.lineaVida');
-                })->name('lineaVida');
+                Route::get('/linea-vida', function () {
+                    return view('tutor-linea-vida');
+                })->name('linea-vida');
             });
-
         });
-
     });
 });
