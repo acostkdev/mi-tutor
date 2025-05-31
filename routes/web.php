@@ -105,7 +105,7 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
         })->name('result');
         Route::get('/tutorado', function () {
             return view('tutor-tutorado-index');
-        })->name('result');
+        })->name('tutorado');
     });
 
     Route::prefix('/actividades')->name('actividades.')->group(function () {
