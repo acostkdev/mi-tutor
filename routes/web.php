@@ -40,7 +40,7 @@ Route::get('/modal', function () {
 // KuriZd rutas
 Route::get('/selector', function () {
     return view('tutor-tutoradosadmin-seleccion');
-});
+})->name('selector');
 
 Route::view('/admin-editar-perfil/{curp}','admin-editar-perfil')->name('admin-editar-perfil');
 
