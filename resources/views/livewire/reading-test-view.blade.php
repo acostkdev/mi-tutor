@@ -1,4 +1,13 @@
 <div class="w-full"> {{-- Contenedor principal que asegura el ancho completo --}}
+    @if ($reviewing)
+        <div class="flex items-center justify-center">
+            <div
+                class="flex w-fit items-center space-x-2 bg-[#86A0FE] text-white px-4 mt-10 py-2 rounded-full shadow-md flex-grow-0">
+                <img src="https://via.placeholder.com/32x32" alt="Foto de perfil" class="h-8 w-8 rounded-full">
+                <span class="font-semibold text-sm">Saul Romero Cruz</span>
+            </div>
+        </div>
+    @endif
     <div
         class="bg-white p-6 rounded-lg shadow-lg w-full max-w-3xl mx-auto my-8
                 md:h-[550px] md:overflow-hidden md:flex md:flex-col">
