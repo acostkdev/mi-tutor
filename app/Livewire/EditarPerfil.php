@@ -18,10 +18,11 @@ class EditarPerfil extends Component
     public $user;
     public $data;
     public $grupos;
-    public $enfermedad;
+    public $enfermedad = 'Si';
     public $discapcidad = 'Si';
     public $psicologica = 'Si';
-    protected $listeners = ['enfermedadCambiada' => 'actualizarEnfermedad'];
+    public $necesidadEsp = 'Si';
+
 
     public function mount($curp)  {
 
@@ -36,8 +37,17 @@ class EditarPerfil extends Component
 
                 case 'Estudiante':
                     $this->user = Tutorado::where('curp' , Crypt::decrypt($curp))->with('grupo')->first();
-                    if(isNull($this->user->enfemerdad)){
+                    if($this->user->enfemerdad === null){
                         $this->enfermedad = 'No';
+                    }
+                    if($this->user->discapacidadFisica === null){
+                        $this->discapcidad = 'No';
+                    }
+                    if($this->user->situacionPsicologica === null){
+                        $this->psicologica = 'No';
+                    }
+                    if($this->user->necesidadEspecial === null){
+                        $this->necesidadEsp = 'No';
                     }
                     break;
 
@@ -56,20 +66,28 @@ class EditarPerfil extends Component
 
     }
 
-    public function actualizarEnfermedad($valor)
-    {
-        dd('cambio' , $valor);
-    }
-
 
     public function guardar(){
-        dd($this->data);
+        //dd($this->data);
 
-        //$this->user->update($this->data);
+        $this->user->update($this->data);
         dd('guardado');
     }
     public function render()
     {
+        if($this->enfermedad === 'No'){
+            $this->data['enfemerdad'] = null;
+        }
+        if($this->discapcidad === 'No'){
+            $this->data['discapacidadFisica'] = null;
+        }
+        if($this->psicologica === 'No'){
+            $this->data['situacionPsicologica'] = null;
+        }
+        if($this->necesidadEsp === 'No'){
+            $this->data['necesidadEspecial'] = null;
+        }
+
         return view('livewire.editar-perfil');
     }
 }

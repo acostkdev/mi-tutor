@@ -169,52 +169,88 @@
                 <div class="flex flex-col justify-center">
                     <label class="ml-1 text-md font-medium">¿Enfermedad Cronica?</label>
                     <select  wire:model.live="enfermedad"
-                            class="py-1 px-3 rounded-lg border-gray-400 text-md font-normal"
-                            x-on:change="$nextTick(() => { Livewire.emit('enfermedadCambiada', $event.target.value) })">
+                            class="py-1 px-3 rounded-lg border-gray-400 text-md font-normal">
                         <option value="Si">Si</option>
                         <option value="No">No</option>
                     </select>
 
-                    <label class="ml-1 mt-2 text-md font-medium">Descripcion</label>
-                    <textarea rows="5" wire:model="data.enfemerdad" class="py-1 disable px-3 rounded-lg border-gray-400 resize-none text-md font-normal"></textarea>
+                    @if($enfermedad === 'Si')
+
+                        <label class="ml-1 mt-2 text-md font-medium">Descripcion</label>
+                        <textarea rows="5" wire:model="data.enfemerdad" class="py-1 disable px-3 rounded-lg border-gray-400 resize-none text-md font-normal"></textarea>
+
+                    @elseif($enfermedad === 'No')
+
+                        <label class="ml-1 mt-2 text-md font-medium">Descripcion</label>
+                        <textarea rows="5" class="py-1 disable px-3 rounded-lg bg-gray-200 border-gray-400 resize-none text-md font-normal" disabled></textarea>
+
+                    @endif
 
                 </div>
 
                 <div class="flex flex-col justify-center">
                     <label class="ml-1 text-md font-medium">¿Discapacidad?</label>
-                    <select class="py-1 px-3 rounded-lg border-gray-400 text-md font-normal">
+                    <select wire:model.live="discapcidad" class="py-1 px-3 rounded-lg border-gray-400 text-md font-normal">
                         <option value="Si">Si</option>
                         <option value="No">No</option>
                     </select>
 
 
-                    <label class="ml-1 mt-2 text-md font-medium">Descripcion</label>
-                    <textarea rows="5"  class="py-1 px-3 rounded-lg border-gray-400 resize-none text-md font-normal">{{ $user->discapacidadFisica }}</textarea>
-                </div>
+                    @if($discapcidad === 'Si')
+
+                        <label class="ml-1 mt-2 text-md font-medium">Descripcion</label>
+                        <textarea rows="5" wire:model="data.discapacidadFisica" class="py-1 disable px-3 rounded-lg border-gray-400 resize-none text-md font-normal"></textarea>
+
+                    @elseif($discapcidad === 'No')
+
+                        <label class="ml-1 mt-2 text-md font-medium">Descripcion</label>
+                        <textarea rows="5" class="py-1 disable px-3 rounded-lg bg-gray-200 border-gray-400 resize-none text-md font-normal" disabled></textarea>
+
+                    @endif
+
+                  </div>
 
                 <div class="flex flex-col justify-center">
                     <label class="ml-1 text-md font-medium">¿Condicion Psicologica?</label>
-                    <select class="py-1 px-3 rounded-lg border-gray-400 text-md font-normal">
+                    <select wire:model.live="psicologica" class="py-1 px-3 rounded-lg border-gray-400 text-md font-normal">
                         <option value="Si">Si</option>
                         <option value="No">No</option>
                     </select>
 
+                    @if($psicologica === 'Si')
 
-                    <label class="ml-1 mt-2 text-md font-medium">Descripcion</label>
-                    <textarea rows="5"  class="py-1 px-3 rounded-lg border-gray-400 resize-none text-md font-normal">{{ $user->situacionPsicologica }}</textarea>
+                        <label class="ml-1 mt-2 text-md font-medium">Descripcion</label>
+                        <textarea rows="5" wire:model="data.situacionPsicologica" class="py-1 disable px-3 rounded-lg border-gray-400 resize-none text-md font-normal"></textarea>
+
+                    @elseif($psicologica === 'No')
+
+                        <label class="ml-1 mt-2 text-md font-medium">Descripcion</label>
+                        <textarea rows="5" class="py-1 disable px-3 rounded-lg bg-gray-200 border-gray-400 resize-none text-md font-normal" disabled></textarea>
+
+                    @endif
+
                 </div>
 
 
                 <div class="flex flex-col justify-center col-span-3">
                     <label class="ml-1 text-md font-medium">Necesidad Especial</label>
-                    <select class="w-fit py-1 px-3 pr-20 rounded-lg border-gray-400 text-md font-normal">
+                    <select wire:model.live="necesidadEsp" class="w-fit py-1 px-3 pr-20 rounded-lg border-gray-400 text-md font-normal">
                         <option value="Si">Si</option>
                         <option value="No">No</option>
                     </select>
 
+                    @if($necesidadEsp === 'Si')
 
-                    <label class="ml-1 mt-2 text-md font-medium">Descripcion</label>
-                    <textarea rows="5"  class="py-1 px-3 rounded-lg border-gray-400 resize-none text-md font-normal">{{ $user->situacionPsicologica }}</textarea>
+                        <label class="ml-1 mt-2 text-md font-medium">Descripcion</label>
+                        <textarea rows="5" wire:model="data.necesidadEspecial" class="py-1 disable px-3 rounded-lg border-gray-400 resize-none text-md font-normal"></textarea>
+
+                    @elseif($necesidadEsp === 'No')
+
+                        <label class="ml-1 mt-2 text-md font-medium">Descripcion</label>
+                        <textarea rows="5" class="py-1 disable px-3 rounded-lg bg-gray-200 border-gray-400 resize-none text-md font-normal" disabled></textarea>
+
+                    @endif
+
                 </div>
             </div>
         </div>
