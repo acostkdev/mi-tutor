@@ -25,7 +25,7 @@ class DatabaseSeeder extends Seeder
             'contrasena' => 'XXX',
             'rol' => 'A'
         ]);*/
-        
+
         $this->call([
         UserSeeder::class,
         TutorSeeder::class,
@@ -33,6 +33,7 @@ class DatabaseSeeder extends Seeder
         TutoradoSeeder::class,
         CitaSeeder::class,
         CicloEscolarSeeder::class,
+        EstudianteSeeder::class,
     ]);
     }
 }

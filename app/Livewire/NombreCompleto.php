@@ -3,7 +3,6 @@
 namespace App\Livewire;
 
 use Livewire\Component;
-use Illuminate\Support\Facades\Auth;
 use App\Models\Tutorado;
 
 class NombreCompleto extends Component
@@ -12,7 +11,7 @@ class NombreCompleto extends Component
 
     public function mount() 
     {
-        $tutorado = Tutorado::first();
+        $tutorado = Tutorado::where('curp', session('curp'))->first();
 
         if ($tutorado) {
             $this->nombre_completo = $tutorado->nombres . ' ' . $tutorado->apellidoPaterno . ' ' . $tutorado->apellidoMaterno;
@@ -20,7 +19,6 @@ class NombreCompleto extends Component
             $this->nombre_completo = 'Usuario desconocido';
         }
     }
-
 
     public function render()
     {

@@ -24,6 +24,38 @@ Route::get('/mi-informacionEe', function () {
     return view('dashboard-mi-informacionE-editar');
 })->name('mi-informacionEe');
 
+Route::get('/examenv', function () {
+    return view('dashboard-examenv');
+})->name('examenv');
+
+Route::get('/examenv-preguntas', function () {
+    return view('dashboard-examenv-preguntas');
+})->name('examenv.preguntas');
+
+Route::get('/examenv-resultados', function () {
+    return view('dashboard-examenv-resultados');
+})->name('examenv.resultados');
+
+Route::get('/cuaderno-actividades', function () {
+    return view('dashboard-cuaderno-actividades');
+})->name('cuaderno.actividades');
+
+Route::get('/analisisfodae', function () {
+    return view('dashboard-analisis-foda');
+})->name('analisisfodae');
+
+Route::get('/comprensionlectorae', function () {
+    return view('dashboard-comprension-lectora');
+})->name('comprensionlectorae');
+
+Route::get('/lineavida', function () {
+    return view('dashboard-lineavida');
+})->name('lineavida');
+
+Route::get('/citas-tutorados', function () {
+    return view('dashboard-citas-tutorados');
+})->name('citas.tutorados');
+
 //Ruta para el ejemplo de la tarjeta KEVIN
 Route::get('/aviso-examen', function () {
     return view('aviso-examen-example');

@@ -13,8 +13,11 @@ class FotoPerfil extends Component
     public function mount()
     {
         // Solo para pruebas: traer el primer tutorado de la BD
-        $tutorado = \App\Models\Tutorado::first();
-        $this->fotoPerfil = $tutorado?->fotoPerfil;
+$tutorado = Tutorado::where('curp', session('curp'))->first();
+    if ($tutorado) {
+        $this->nombre = $tutorado->nombres;
+        // ...
+    }        $this->fotoPerfil = $tutorado?->fotoPerfil;
     }
 
 
