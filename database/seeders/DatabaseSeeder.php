@@ -9,6 +9,7 @@ use Database\Seeders\GrupoSeeder;
 use Database\Seeders\TutorSeeder;
 use Database\Seeders\UserSeeder;
 use Database\Seeders\TutoradoSeeder;
+use Database\Seeders\ActividadesGeneralSeeder;
 
 class DatabaseSeeder extends Seeder
 {
@@ -34,6 +35,7 @@ class DatabaseSeeder extends Seeder
         CitaSeeder::class,
         CicloEscolarSeeder::class,
         EstudianteSeeder::class,
+        ActividadesGeneralSeeder::class,
     ]);
     }
 }

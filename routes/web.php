@@ -74,7 +74,7 @@ Route::get('/selector', function () {
     return view('tutor-tutoradosadmin-seleccion');
 })->name('selector');
 
-Route::view('/admin-editar-perfil/{curp}','admin-editar-perfil')->name('admin-editar-perfil');
+Route::view('/admin-editar-perfil/{curp}', 'admin-editar-perfil')->name('admin-editar-perfil');
 
 Route::get('/home', function () {
     return view('pages.home');
@@ -114,8 +114,8 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
     })->name('index');
 
     Route::get('/edit-info/{curp}', function ($curp) {
-    return view('tutor-edit-info', ['curp' => $curp]);
-})->name('info');
+        return view('tutor-edit-info', ['curp' => $curp]);
+    })->name('info');
 
     Route::prefix('/asistencia')->name('asistencia.')->group(function () {
         Route::get('/', function () {
@@ -126,15 +126,14 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
             return view('tutor-asistencia-index', compact('grupoId'));
         })->name('index');
     });
-        Route::prefix('/reportes')->name('reportes.')->group(function () {
+    Route::prefix('/reportes')->name('reportes.')->group(function () {
         Route::get('/', function () {
             return view('tutor-reportes-seleccion');
         })->name('index');
 
         Route::get('/reporte/{grupoId}/{cicloId}', function ($grupoId, $cicloId) {
-        return view('tutor-reporte-result', compact('grupoId', 'cicloId'));
+            return view('tutor-reporte-result', compact('grupoId', 'cicloId'));
         })->name('result');
-
     });
 
     Route::prefix('/tutorados')->name('tutorados.')->group(function () {
@@ -148,8 +147,8 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
 
         Route::prefix('/tutorado')->name('tutorado.')->group(function () {
             Route::get('/{idCuentaTutorado}', function ($idCuentaTutorado) {
-            return view('tutor-tutorado-index', compact('idCuentaTutorado'));
-        })->name('tutorado');
+                return view('tutor-tutorado-index', compact('idCuentaTutorado'));
+            })->name('tutorado');
 
             Route::get('/necesidad/{idCuentaTutorado}', function ($idCuentaTutorado) {
                 return view('tutor-tutorado-necesidad', compact('idCuentaTutorado'));
