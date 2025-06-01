@@ -140,25 +140,22 @@
                 </div>
 
                 <div class="space-y-4">
-                    <div>
-                        <label for="problema" class="block text-sm font-medium text-gray-700 mb-1">Problema:</label>
-                        <input type="text" id="problema" placeholder="Ingrese el problema a atender"
-                            wire:model="problema"
+                        <div>
+                        <label for="fechaCita" class="block text-sm font-medium text-gray-700 mb-1">Fecha de la cita:</label>
+                        <input type="datetime-local" id="fechaCita" wire:model="fechaCita"
                             class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm
                                 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
                     </div>
 
                     <div>
-                        <label for="departamento"
-                            class="block text-sm font-medium text-gray-700 mb-1">Departamento</label>
-                        <select id="departamento" wire:model="departamento"
+                        <label for="canalizacion"
+                            class="block text-sm font-medium text-gray-700 mb-1">Canalización</label>
+                        <select id="canalizacion" wire:model="canalizacion"
                             class="mt-1 block w-full px-3 py-2 border border-gray-300 bg-white rounded-md shadow-sm
                                 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
-                            <option value="" disabled selected>Departamento</option>
-                            <option value="psicologia">Psicología</option>
-                            <option value="enfermeria">Enfermería</option>
-                            <option value="trabajo_social">Trabajo Social</option>
-                            <option value="administracion">Administración</option>
+                            <option value="" disabled>Seleccione una canalización</option>
+                            <option value="Psicologia">Psicologia</option>
+                            <option value="Enfermeria">Enfermeria</option>
                         </select>
                     </div>
 
@@ -167,15 +164,28 @@
                             Descripción</label>
                         <textarea id="descripcion" rows="4" placeholder="Agregar Descripción" wire:model="descripcion"
                             class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm
-                                     focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm resize-y"></textarea>
+                                    focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm resize-y"></textarea>
+                    </div>
+
+                    <div>
+                        <label for="resultados" class="block text-sm font-medium text-gray-700 mb-1">Estado</label>
+                        <select id="resultados" wire:model="resultados"
+                            class="mt-1 block w-full px-3 py-2 border border-gray-300 bg-white rounded-md shadow-sm
+                                focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                            <option value="" disabled selected>Seleccione un resultado</option>
+                            <option value="En atención">En atención</option>
+                            <option value="En revisión">En revisión</option>
+                            <option value="Pendiente">Pendiente</option>
+                            <option value="Concluida">Concluida</option>
+                        </select>
                     </div>
                 </div>
 
                 <div class="flex justify-end mt-6">
                     <button wire:click="saveAttention()"
                         class="px-5 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400
-                           transition duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-gray-400
-                           focus:ring-opacity-75">
+                        transition duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-gray-400
+                        focus:ring-opacity-75">
                         Aceptar
                     </button>
                 </div>

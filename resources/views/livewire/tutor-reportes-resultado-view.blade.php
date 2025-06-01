@@ -29,10 +29,10 @@
             </div>
 
             <div class="text-right">
-                <button wire:click="guardar"
-                    class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 w-full sm:w-auto">
+                <a href="{{ route('tutor.index') }}"
+                    class="bg-blue-500 text-white px-4 py-2 mb-6 rounded-md hover:bg-blue-600 w-full sm:w-auto inline-block text-center">
                     Volver
-                </button>
+                </a>
             </div>
         </div>
     </div>

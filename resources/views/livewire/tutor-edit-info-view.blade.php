@@ -65,11 +65,11 @@
                     </div>
                     <div class="flex justify-center items-start mt-6">
                         <div class="text-center">
-                            @if ($foto)
-                                <img src="{{ asset('storage/' . $foto) }}"
+                            @if ($nuevaFoto)
+                                <img src="{{ $nuevaFoto->temporaryUrl() }}"
                                     class="w-32 h-32 rounded-full object-cover mx-auto mb-2">
                             @else
-                                <img src="{{ asset('img/avatar.png') }}"
+                                <img src="{{ $foto }}"
                                     class="w-32 h-32 rounded-full object-cover mx-auto mb-2">
                             @endif
 
@@ -78,7 +78,6 @@
                                 <span class="text-red-500 text-sm">{{ $message }}</span>
                             @enderror
                         </div>
-
                     </div>
                 </div>
             </div>
@@ -192,5 +191,4 @@
             </div>
         </div>
     </form>
-
 </div>
