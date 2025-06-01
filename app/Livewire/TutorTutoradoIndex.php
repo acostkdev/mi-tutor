@@ -4,7 +4,8 @@ namespace App\Livewire;
 
 use Livewire\Component;
 use Carbon\Carbon;
-use App\Models\Tutorado; // Importar modelo real
+use App\Models\Tutorado;
+use App\Models\Tutor;
 
 class TutorTutoradoIndex extends Component
 {
@@ -12,26 +13,34 @@ class TutorTutoradoIndex extends Component
     public $idCuentaTutorado;
 
     public function mount($idCuentaTutorado)
-    {
-        $this->idCuentaTutorado = $idCuentaTutorado;
+{
+    $this->idCuentaTutorado = $idCuentaTutorado;
 
-        $tutorado = Tutorado::where('idCuentaTutorado', $this->idCuentaTutorado)->firstOrFail();
-        $fotoPath = public_path('images/tutor/' . $tutorado->fotoPerfil);
-        $fotoPerfil = file_exists($fotoPath) ? $tutorado->fotoPerfil : 'default.webp';
+    // Carga también el grupo y el tutor del grupo
+    $tutorado = Tutorado::with('grupo.tutor')->where('idCuentaTutorado', $this->idCuentaTutorado)->firstOrFail();
 
-        $this->alumno = (object) [
-            'id' => $tutorado->idCuentaTutorado,
-            'nombre' => $tutorado->nombres,
-            'apellido_paterno' => $tutorado->apellidoPaterno,
-            'apellido_materno' => $tutorado->apellidoMaterno,
-            'fecha_nacimiento' => Carbon::parse($tutorado->fechaNacimiento),
-            'genero' => $tutorado->genero,
-            'curp' => $tutorado->curp,
-            'tutor_asignado' => 'Aurelio Amaury Coria Ramirez', // Puedes actualizar si hay relación
-            'foto_perfil' => asset('images/tutor/' . $fotoPerfil),
-            'discapacidad' => $tutorado->discapacidadFisica ?? 'NO',
-            'enfermedad' => $tutorado->enfemerdad ?? 'NO',
-            'condicion_especial' => $tutorado->necesidadEspecial ? 'SI' : 'NO',
+    $fotoPath = public_path('images/tutor/' . $tutorado->fotoPerfil);
+    $fotoPerfil = file_exists($fotoPath) ? $tutorado->fotoPerfil : 'default.webp';
+
+    $nombreTutor = optional($tutorado->grupo->tutor)->nombres
+        ? $tutorado->grupo->tutor->nombres . ' ' .
+        $tutorado->grupo->tutor->apellidoPaterno . ' ' .
+        $tutorado->grupo->tutor->apellidoMaterno
+        : 'Sin tutor asignado';
+
+    $this->alumno = (object) [
+        'id' => $tutorado->idCuentaTutorado,
+        'nombre' => $tutorado->nombres,
+        'apellido_paterno' => $tutorado->apellidoPaterno,
+        'apellido_materno' => $tutorado->apellidoMaterno,
+        'fecha_nacimiento' => \Carbon\Carbon::parse($tutorado->fechaNacimiento),
+        'genero' => $tutorado->genero,
+        'curp' => $tutorado->curp,
+        'tutor_asignado' => $nombreTutor,
+        'foto_perfil' => asset('images/tutor/' . $fotoPerfil),
+        'discapacidad' => $tutorado->discapacidadFisica ?? 'NO',
+        'enfermedad' => $tutorado->enfemerdad ?? 'NO',
+        'condicion_especial' => $tutorado->necesidadEspecial ? 'SI' : 'NO',
             'actividades' => collect([
                 (object)['numero' => '01', 'nombre' => 'Comprensión Lectora', 'estado' => 'Completada'],
                 (object)['numero' => '02', 'nombre' => 'FODA', 'estado' => 'En curso'],
@@ -49,4 +58,3 @@ class TutorTutoradoIndex extends Component
         return view('livewire.tutor-tutorado-index');
     }
 }
-

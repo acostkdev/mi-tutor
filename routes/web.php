@@ -92,14 +92,15 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
             return view('tutor-asistencia-index', compact('grupoId'));
         })->name('index');
     });
-
-    Route::prefix('/reportes')->name('reportes.')->group(function () {
+        Route::prefix('/reportes')->name('reportes.')->group(function () {
         Route::get('/', function () {
             return view('tutor-reportes-seleccion');
         })->name('index');
-        Route::get('/reporte', function () { //en vez de grupo, llevará {grupo} para que sea dinámico, llega por url
-            return view('tutor-reporte-result');
+
+        Route::get('/reporte/{grupoId}/{cicloId}', function ($grupoId, $cicloId) {
+        return view('tutor-reporte-result', compact('grupoId', 'cicloId'));
         })->name('result');
+
     });
 
     Route::prefix('/tutorados')->name('tutorados.')->group(function () {

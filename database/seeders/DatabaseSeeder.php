@@ -32,6 +32,7 @@ class DatabaseSeeder extends Seeder
         GrupoSeeder::class,
         TutoradoSeeder::class,
         CitaSeeder::class,
+        CicloEscolarSeeder::class,
     ]);
     }
 }
