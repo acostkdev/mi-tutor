@@ -7,7 +7,7 @@ use Livewire\Component;
 class Examenv extends Component
 {
     public $currentStep = 1;
-    public $reviewing = true; // Bandera para controlar la vista de revisión del FODA
+    public $reviewing = false; // Bandera para controlar la vista de revisión del FODA
 
     public function nextStep()
     {
