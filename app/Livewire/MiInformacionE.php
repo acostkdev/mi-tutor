@@ -16,6 +16,7 @@ class MiInformacionE extends Component
     public $PsychologicalSituation = null;
     public $PsychologicalSituationDetails = '';
 
+    public $hasSpecialCondition = null;
     public $specialConditionDetails = ''; // 🔧 Agregado
 
     public $generalNeeds = ''; // Para necesidadEspecial
@@ -25,7 +26,13 @@ class MiInformacionE extends Component
 
     public function mount()
     {
-        $this->tutorado = Tutorado::where('curp', $this->curp)->first();
+          $curp = session('curp');
+
+    if ($curp) {
+        $this->tutorado = Tutorado::where('curp', $curp)->first();
+    } else {
+        $this->tutorado = null;
+    }
 
         if ($this->tutorado) {
             $this->hasDisability = $this->tutorado->discapacidadFisica ? 'Sí' : 'No';

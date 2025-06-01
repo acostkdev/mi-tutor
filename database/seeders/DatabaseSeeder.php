@@ -31,6 +31,7 @@ class DatabaseSeeder extends Seeder
         TutorSeeder::class,
         GrupoSeeder::class,
         TutoradoSeeder::class,
+        EstudianteSeeder::class,
     ]);
     }
 }
