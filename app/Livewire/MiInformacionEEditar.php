@@ -11,7 +11,7 @@ class MiInformacionEEditar extends Component
 {
     use WithFileUploads;
 
-    public $fotoPerfil, $nuevaFoto;
+    public $foto, $nuevaFoto;
     public $nombres, $apellidoPaterno, $apellidoMaterno, $fechaNacimiento;
     public $genero, $telefono, $estadoCivil, $email, $municipio;
     public $estado, $calleYnumero, $codigoPostal, $colonia;
@@ -30,15 +30,26 @@ class MiInformacionEEditar extends Component
         'calleYnumero' => 'required|string|max:70',
         'codigoPostal' => 'required|string|max:5',
         'colonia' => 'nullable|string|max:50',
-        'fotoPerfil' => 'nullable|string|max:255',
+        'foto' => 'nullable|string|max:255',
     ];
 
     public function mount()
     {
-        $curpEstatica = "CURP1234567890123";
+         // 🔑 Obtener la CURP desde la sesión del usuario logueado
+    $curp = session('curp');
 
-        $tutorado = Tutorado::where('curp', $curpEstatica)->firstOrFail();
+    // ⚠️ Validar que la CURP esté en sesión
+    if (!$curp) {
+        abort(403, 'No hay CURP en la sesión. Por favor inicia sesión.');
+    }
 
+    // 📌 Buscar el tutorado asociado a la CURP
+    $tutorado = Tutorado::where('curp', $curp)->first();
+
+
+
+    // Si quieres, puedes asignar el tutorado a una propiedad pública
+    $this->tutorado = $tutorado;
         $this->nombres = $tutorado->nombres;
         $this->apellidoPaterno = $tutorado->apellidoPaterno;
         $this->apellidoMaterno = $tutorado->apellidoMaterno;
@@ -52,17 +63,24 @@ class MiInformacionEEditar extends Component
         $this->calleYnumero = $tutorado->calleYnumero;
         $this->codigoPostal = $tutorado->codigoPostal;
         $this->colonia = $tutorado->colonia;
-        $this->fotoPerfil = $tutorado->fotoPerfil; // el campo que ya tienes en la BD
-
+        $this->foto = $tutorado->fotoPerfil ?? null;
     }
+
 
     public function actualizarInformacion()
 {
     $this->validate();
 
-    $curpEstatica = "CURP1234567890123";
+       // 🔑 Obtener la CURP desde la sesión del usuario logueado
+    $curp = session('curp');
 
-    $tutorado = Tutorado::where('curp', $curpEstatica)->firstOrFail();
+    // ⚠️ Validar que la CURP esté en sesión
+    if (!$curp) {
+        abort(403, 'No hay CURP en la sesión. Por favor inicia sesión.');
+    }
+
+    // 📌 Buscar el tutorado asociado a la CURP
+    $tutorado = Tutorado::where('curp', $curp)->first();
 
     $tutorado->update([
         'nombres' => $this->nombres,
@@ -78,16 +96,21 @@ class MiInformacionEEditar extends Component
         'calleYnumero' => $this->calleYnumero,
         'codigoPostal' => $this->codigoPostal,
         'colonia' => $this->colonia,
-        'fotoPerfil' => $this->fotoPerfil
-        
-    ]);
-        if ($this->nuevaFoto) {
-        $nombreArchivo = $this->nuevaFoto->store('fotos', 'public');
-        $tutorado->fotoPerfil = $nombreArchivo;
-         $tutorado->save(); 
+        'fotoPerfil' => $this->foto 
 
-    }
-        
+    ]);
+      if ($this->nuevaFoto) {
+    $rutaFoto = $this->nuevaFoto->store('fotos', 'public');
+    $this->foto = $rutaFoto;
+
+    // 🔥 ACTUALIZAR la columna 'fotoPerfil' en la base de datos
+    $tutorado->update([
+        'fotoPerfil' => $rutaFoto,
+    ]);
+}
+
+
+
 
     session()->flash('mensaje', '¡Datos actualizados correctamente!');
 }
@@ -95,7 +118,7 @@ class MiInformacionEEditar extends Component
 
     public function render()
     {
-        return view('livewire.mi-informacionE-editar')
-               ->layout('layouts.template'); // Usa tu layout existente
+        return view('livewire.mi-informacionE-editar');
+
     }
 }

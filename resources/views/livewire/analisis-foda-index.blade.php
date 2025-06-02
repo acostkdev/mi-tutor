@@ -1,6 +1,10 @@
-<div class="h-fit w-fit flex items-center justify-center">
-
-    {{-- Comprobamos si el análisis FODA está completo --}}
+<div class="h-fit w-fit flex flex-col items-center justify-center">
+    @if ($reviewing)
+        <div class="flex items-center space-x-2 bg-[#86A0FE] text-white px-4 mt-10 py-2 rounded-full shadow-md">
+            <img src="https://via.placeholder.com/32x32" alt="Foto de perfil" class="h-8 w-8 rounded-full">
+            <span class="font-semibold text-sm">Saul Romero Cruz</span>
+        </div>
+    @endif
     @if (!$fodaCompleted)
         <div class="bg-white p-6 rounded-lg shadow-lg max-w-lg mx-auto my-4">
             {{-- Encabezado del Card: Muestra el título de la sección y el progreso --}}
@@ -26,13 +30,15 @@
                         <p class="italic">
                             Ahora, el tutorado explora las Oportunidades. Son factores externos y positivos que podrá
                             aprovechar
-                            para impulsar su proyecto de vida. Consideran tendencias del mercado, nuevas tecnologías, o cambios
+                            para impulsar su proyecto de vida. Consideran tendencias del mercado, nuevas tecnologías, o
+                            cambios
                             en el
                             entorno que lo beneficien.
                         </p>
                     @elseif ($currentSectionName === 'Debilidades')
                         <p class="italic">
-                            Para que el tutorado analice sus Debilidades. Son los atributos internos y negativos de su persona
+                            Para que el tutorado analice sus Debilidades. Son los atributos internos y negativos de su
+                            persona
                             o que limitan su capacidad. Reflexiona sobre lo que podría mejorar o las
                             áreas
                             donde es vulnerable.

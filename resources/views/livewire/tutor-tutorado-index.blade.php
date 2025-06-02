@@ -7,7 +7,8 @@
                 <div
                     class="flex-shrink-0 w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-2 border-gray-200">
                     {{-- Aquí iría la imagen del alumno --}}
-                    <img src="{{ $alumno->foto_perfil }}" alt="Foto de {{ $alumno->nombre }}" class="w-full h-full object-cover">
+                    <img src="{{ $alumno->foto_perfil }}" alt="Foto de {{ $alumno->nombre }}"
+                        class="w-full h-full object-cover">
                 </div>
 
                 <div class="flex-grow text-center md:text-left">
@@ -50,7 +51,8 @@
                     </p>
                 </div>
                 <div class="mt-4 text-right">
-                    <a href="{{ route('tutor.tutorados.tutorado.necesidad', ['idCuentaTutorado' => $alumno->id]) }}"class="px-5 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-75 text-center inline-block">
+                    <a
+                        href="{{ route('tutor.tutorados.tutorado.necesidad', ['idCuentaTutorado' => $alumno->id]) }}"class="px-5 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-75 text-center inline-block">
                         Consultar
                     </a>
                 </div>
@@ -77,44 +79,44 @@
 
                             <div
                                 class="flex flex-col sm:flex-row items-start sm:items-center ml-0 sm:ml-4 flex-shrink-0 w-full sm:w-auto">
-                                @php
-                                    // Determina el color y texto del estado de la actividad
-                                    $estadoColorClass = 'bg-gray-100 text-gray-800'; // Default
-                                    $estadoText = $actividad->estado ?? 'Sin estado';
-                                    $circleClass = 'w-3 h-3 rounded-full';
-
-                                    switch (strtoupper($actividad->estado)) {
-                                        case 'COMPLETADA':
-                                            $estadoColorClass = 'bg-green-100 text-green-800';
-                                            $circleClass .= ' bg-green-500';
-                                            break;
-                                        case 'EN CURSO':
-                                            $estadoColorClass = 'bg-yellow-100 text-yellow-800';
-                                            $circleClass .= ' bg-yellow-500';
-                                            break;
-                                        case 'SIN COMENZAR':
-                                            $estadoColorClass = 'bg-gray-100 text-gray-800';
-                                            $circleClass .= ' bg-gray-500';
-                                            break;
-                                        default:
-                                            $estadoColorClass = 'bg-gray-100 text-gray-800';
-                                            $circleClass .= ' bg-gray-500';
-                                            break;
-                                    }
-                                @endphp
-                                <span
-                                    class="inline-flex items-center px-2 py-1 rounded-full text-xs font-semibold {{ $estadoColorClass }} mb-2 sm:mb-0 sm:mr-2">
-                                    <span class="{{ $circleClass }} mr-1"></span>
-                                    {{ $estadoText }}
-                                </span>
-
-                                {{-- "Ver" Button --}}
-                                <button wire:click=""
-                                    class="w-full md:w-28 sm:w-auto px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300
-                                       transition duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-gray-400
-                                       focus:ring-opacity-75 text-sm">
-                                    Ver
-                                </button>
+                                @if (strtoupper($actividad->estado) == 'NO')
+                                    <span
+                                        class="inline-flex items-center px-2 py-1  rounded-full text-xs font-semibold bg-yellow-100 text-yellow-800 mb-2 sm:mb-0 sm:mr-2">
+                                        <span class="bg-yellow-500 mr-1"></span>
+                                        {{$actividad->estado}}
+                                    </span>
+                                @else
+                                    @switch($actividad->numero)
+                                        @case('01')
+                                        <span
+                                            class="inline-flex items-center px-2 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-600 mb-2 sm:mb-0 sm:mr-2">
+                                            <span class="bg-blue-300 mr-1 h-2 w-2 rounded-full"></span>
+                                            Nivel de comprensión | {{$actividad->nivelComprensionLectora}}
+                                        </span>
+                                            @break
+                                        @case('02')
+                                        <span
+                                            class="inline-flex items-center px-2 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-600 mb-2 sm:mb-0 sm:mr-2">
+                                            <span class="bg-blue-300 mr-1 h-2 w-2 rounded-full"></span>
+                                            FODA finalizado
+                                        </span>
+                                            @break
+                                        @case('03')
+                                        <span
+                                            class="inline-flex items-center px-2 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-600 mb-2 sm:mb-0 sm:mr-2">
+                                            <span class="bg-blue-300 mr-1 h-2 w-2 rounded-full"></span>
+                                            Línea de Vida finalizada
+                                        </span>
+                                            @break
+                                        @case('04')
+                                        <span
+                                            class="inline-flex items-center px-2 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-600 mb-2 sm:mb-0 sm:mr-2">
+                                            <span class="bg-blue-300 mr-1 h-2 w-2 rounded-full"></span>
+                                            Examen vocacional finalizado
+                                        </span>
+                                            @break
+                                    @endswitch
+                                @endif
                             </div>
                         </div>
                     @empty

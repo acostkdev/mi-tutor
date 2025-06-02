@@ -1,9 +1,8 @@
 <div>
     <!-- ENCABEZADO -->
     <div class="bg-white rounded-lg shadow-md p-6">
-        <div class="bg-[#FFEEEC] text-[#F5A89F] p-2 rounded-full w-max mx-auto sm:mx-0 mb-4 sm:mb-2">
-            <span class="font-semibold text-lg">Examen Vocacional</span>
-        </div>
+        <h2 class="text-blue-400 text-lg font-semibold mb-4">Examen vocacional</h2>
+
         <!-- Indicador de progreso -->
         <div class="text-right text-gray-500 mb-4">
             {{ $currentStep }} / 4
@@ -169,8 +168,7 @@
 
                 <!-- Pregunta 14 -->
                 <div>
-                    <p class="font-medium mb-1">14. ¿Prefieres un trabajo con horarios fijos o uno con más flexibilidad?
-                    </p>
+                    <p class="font-medium mb-1">14. ¿Prefieres un trabajo con horarios fijos o uno con más flexibilidad?</p>
                     <select class="w-full border-gray-300 rounded-md shadow-sm">
                         <option>--Seleccione una opción--</option>
                         <option>Horarios fijos</option>
@@ -247,32 +245,31 @@
                     </select>
                 </div>
             </div>
+
+
         @endif
 
         <!-- Botones -->
         <div class="flex justify-end gap-2 mt-6">
             @if ($currentStep == 1)
-                <button onclick="" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-4 py-2 rounded">
+                <button onclick="window.location='{{ route('examenv') }}'" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-4 py-2 rounded">
                     Salir
                 </button>
-                <button wire:click="nextStep"
-                    class="px-6 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition duration-200 ease-in-out">
+                <button wire:click="nextStep" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
                     Siguiente
                 </button>
             @elseif ($currentStep > 1 && $currentStep < 4)
                 <button wire:click="prevStep" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-4 py-2 rounded">
                     Regresar
                 </button>
-                <button wire:click="nextStep"
-                    class="px-6 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition duration-200 ease-in-out">
+                <button wire:click="nextStep" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded">
                     Siguiente
                 </button>
             @elseif ($currentStep === 4)
                 <button wire:click="prevStep" class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-4 py-2 rounded">
                     Regresar
                 </button>
-                <button wire:click="terminarExamen"
-                    class="px-6 py-2 bg-[#F5A89F] text-white rounded-md hover:bg-red-600 transition duration-200 ease-in-out">
+                <button wire:click="finishExam" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded">
                     Terminar
                 </button>
             @endif

@@ -1,4 +1,13 @@
 <div>
+    @if ($reviewing)
+        <div class="flex items-center justify-center">
+            <div
+                class="flex w-fit items-center space-x-2 bg-[#86A0FE] text-white px-4 mt-10 py-2 rounded-full shadow-md flex-grow-0">
+                <img src="https://via.placeholder.com/32x32" alt="Foto de perfil" class="h-8 w-8 rounded-full">
+                <span class="font-semibold text-sm">Saul Romero Cruz</span>
+            </div>
+        </div>
+    @endif
     @if ($contestando)
         <div>
             <!-- ENCABEZADO -->
@@ -16,7 +25,8 @@
                     <div class="space-y-4">
                         <!-- Pregunta 1 -->
                         <div>
-                            <p class="font-medium mb-1">1. ¿Qué tipo de actividades disfrutas más en tu tiempo libre?</p>
+                            <p class="font-medium mb-1">1. ¿Qué tipo de actividades disfrutas más en tu tiempo libre?
+                            </p>
                             <select class="w-full border-gray-300 rounded-md shadow-sm">
                                 <option>--Seleccione una opción--</option>
                                 <option>Deporte</option>

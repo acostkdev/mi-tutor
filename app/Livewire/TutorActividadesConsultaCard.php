@@ -2,45 +2,35 @@
 
 namespace App\Livewire;
 
-use Livewire\Component;
-use App\Models\Grupo;
 use App\Models\CicloEscolar;
-use App\Models\Actividad;
+use App\Models\Grupo;
 use App\Models\Tutor;
+use Livewire\Component;
+
+
 
 class TutorActividadesConsultaCard extends Component
 {
     public $grupo;
-    public $ciclo;
-    public $grupos = [];
-    public $ciclos = [];
-    public $actividades = [];
+    public $c;
+    public $grupos;
+    public $ciclos;
+
+    public function guardar()
+    {
+        if ($this->grupo && $this->c) {
+            dd($this->grupo);
+            return redirect()->route('tutor.actividades.banco.index', ['grupoId' => $this->grupo]);
+        }
+    }
 
     public function mount()
     {
         $curp = session('curp');
-        $tutorId = Tutor::where('curp', $curp)->value('idCuentaTutor');
-
-        $this->grupos = Grupo::where('idCuentaTutor', $tutorId)->get();
-        $this->ciclos = CicloEscolar::where('idCuentaTutor', $tutorId)->get();
+        $tutor = Tutor::where('curp', $curp)->first();
+        $this->grupos = $tutor ? Grupo::where('idCuentaTutor', $tutor->idCuentaTutor)->get() : collect();
+        $this->ciclos = $tutor ? CicloEscolar::where('idCuentaTutor', $tutor->idCuentaTutor)->get() : collect();
     }
-
-    public function consultarActividades()
-    {
-        $this->actividades = Actividad::where('idGrupo', $this->grupo)
-            ->where('idCicloEscolar', $this->ciclo)
-            ->orderBy('fecha', 'asc')
-            ->get();
-    }
-
-    public function guardar()
-{
-    return redirect()->route('tutor.actividades', [
-        'grupoId' => $this->grupo,
-        'cicloId' => $this->ciclo,
-    ]);
-}
-
 
     public function render()
     {

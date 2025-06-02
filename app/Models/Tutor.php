@@ -35,6 +35,6 @@ class Tutor extends Model
     }
 
     public function grupo() {
-        return $this->belongsTo(Grupo::class,'idCuentaTutor','idCuentaTutor');
+        return $this->hasMany(Grupo::class,'idCuentaTutor','idCuentaTutor');
     }
 }

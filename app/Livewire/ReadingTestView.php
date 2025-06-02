@@ -6,6 +6,7 @@ use Livewire\Component;
 
 class ReadingTestView extends Component
 {
+    public $reviewing = false;
     public $readingTab = 'introduction';
     public $readingQuizAnswers = [];
     public $readingQuizQuestions = [

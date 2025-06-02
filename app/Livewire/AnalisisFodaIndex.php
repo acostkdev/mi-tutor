@@ -11,7 +11,8 @@ use Livewire\Component;
 
 class AnalisisFodaIndex extends Component
 {
-     public $fodaCompleted = false; // Bandera para controlar la vista final del FODA
+    public $reviewing = false; // Bandera para controlar la vista de revisión del FODA
+    public $fodaCompleted = false; // Bandera para controlar la vista final del FODA
     // Define las secciones del análisis FODA en el orden en que aparecerán
     public $sections = ['Fortalezas', 'Oportunidades', 'Debilidades', 'Amenazas'];
 

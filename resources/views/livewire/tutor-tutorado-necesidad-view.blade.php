@@ -8,7 +8,8 @@
                     <div
                         class="flex-shrink-0 w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden border-2 border-gray-200">
                         {{-- Aquí iría la imagen del alumno --}}
-                        <img src="{{ $alumno->foto_perfil }}" alt="Foto de {{ $alumno->nombre }}" class="w-full h-full object-cover">
+                        <img src="{{ $alumno->foto_perfil }}" alt="Foto de {{ $alumno->nombre }}"
+                            class="w-full h-full object-cover">
                     </div>
 
                     <div class="flex-grow text-center md:text-left">
@@ -45,11 +46,13 @@
                                 <p><strong>Discapacidad:</strong></p>
                                 <div class="flex flex-nowrap overflow-x-auto py-1 space-x-2">
                                     @if ($alumno->discapacidad !== 'NO')
-                                        <span class="flex-shrink-0 bg-yellow-200 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                                        <span
+                                            class="flex-shrink-0 bg-yellow-200 text-yellow-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
                                             {{ $alumno->discapacidad }}
                                         </span>
                                     @else
-                                        <span class="flex-shrink-0 bg-yellow-100 text-yellow-600 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                                        <span
+                                            class="flex-shrink-0 bg-yellow-100 text-yellow-600 text-xs font-medium px-2.5 py-0.5 rounded-full">
                                             No aplica
                                         </span>
                                     @endif
@@ -60,11 +63,13 @@
                                 <p><strong>Enfermedad:</strong></p>
                                 <div class="flex flex-nowrap overflow-x-auto py-1 space-x-2">
                                     @if ($alumno->enfermedad !== 'NO')
-                                        <span class="flex-shrink-0 bg-red-300 text-stone-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                                        <span
+                                            class="flex-shrink-0 bg-red-300 text-stone-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
                                             {{ $alumno->enfermedad }}
                                         </span>
                                     @else
-                                        <span class="flex-shrink-0 bg-stone-200 text-stone-600 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                                        <span
+                                            class="flex-shrink-0 bg-stone-200 text-stone-600 text-xs font-medium px-2.5 py-0.5 rounded-full">
                                             No aplica
                                         </span>
                                     @endif
@@ -75,11 +80,13 @@
                                 <p><strong>Condición especial:</strong></p>
                                 <div class="flex flex-nowrap overflow-x-auto py-1 space-x-2">
                                     @if (!empty($alumno->condicion_especial) && $alumno->condicion_especial !== 'NO')
-                                        <span class="flex-shrink-0 bg-blue-200 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                                        <span
+                                            class="flex-shrink-0 bg-blue-200 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
                                             {{ $alumno->condicion_especial }}
                                         </span>
                                     @else
-                                        <span class="flex-shrink-0 bg-blue-100 text-blue-600 text-xs font-medium px-2.5 py-0.5 rounded-full">
+                                        <span
+                                            class="flex-shrink-0 bg-blue-100 text-blue-600 text-xs font-medium px-2.5 py-0.5 rounded-full">
                                             No aplica
                                         </span>
                                     @endif
@@ -139,56 +146,75 @@
                     </button>
                 </div>
 
-                <div class="space-y-4">
+                <form wire:submit.prevent="saveAttention">
+                    <div class="space-y-4">
                         <div>
-                        <label for="fechaCita" class="block text-sm font-medium text-gray-700 mb-1">Fecha de la cita:</label>
-                        <input type="datetime-local" id="fechaCita" wire:model="fechaCita"
-                            class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm
-                                focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                            <label for="fechaCita" class="block text-sm font-medium text-gray-700 mb-1">Fecha de la
+                                cita:</label>
+                            <input type="datetime-local" id="fechaCita" wire:model="fechaCita"
+                                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm
+                                focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                required>
+                            @error('fechaCita')
+                                <span class="text-red-500 text-sm">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                        <div>
+                            <label for="canalizacion"
+                                class="block text-sm font-medium text-gray-700 mb-1">Canalización</label>
+                            <select id="canalizacion" wire:model="canalizacion"
+                                class="mt-1 block w-full px-3 py-2 border border-gray-300 bg-white rounded-md shadow-sm
+                                focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                required>
+                                <option value=" disabled selected">Selecciona una opción</option>
+                                <option value="Psicologia">Psicologia</option>
+                                <option value="Enfermeria">Enfermeria</option>
+                            </select>
+                            @error('canalizacion')
+                                <span class="text-red-500 text-sm">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                        <div>
+                            <label for="descripcion" class="block text-sm font-medium text-gray-700 mb-1">Agregar
+                                Descripción</label>
+                            <textarea id="descripcion" rows="4" placeholder="Agregar Descripción" wire:model="descripcion"
+                                class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm
+                                focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm resize-y"
+                                required maxlength="500"></textarea>
+                            @error('descripcion')
+                                <span class="text-red-500 text-sm">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                        <div>
+                            <label for="resultados" class="block text-sm font-medium text-gray-700 mb-1">Estado</label>
+                            <select id="resultados" wire:model="resultados"
+                                class="mt-1 block w-full px-3 py-2 border border-gray-300 bg-white rounded-md shadow-sm
+                                focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                required>
+                                <option value="disabled selected">Selecciona una opción</option>
+                                <option value="En atención">En atención</option>
+                                <option value="En revisión">En revisión</option>
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="Concluida">Concluida</option>
+                            </select>
+                            @error('resultados')
+                                <span class="text-red-500 text-sm">{{ $message }}</span>
+                            @enderror
+                        </div>
                     </div>
 
-                    <div>
-                        <label for="canalizacion"
-                            class="block text-sm font-medium text-gray-700 mb-1">Canalización</label>
-                        <select id="canalizacion" wire:model="canalizacion"
-                            class="mt-1 block w-full px-3 py-2 border border-gray-300 bg-white rounded-md shadow-sm
-                                focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
-                            <option value="" disabled>Seleccione una canalización</option>
-                            <option value="Psicologia">Psicologia</option>
-                            <option value="Enfermeria">Enfermeria</option>
-                        </select>
+                    <div class="flex justify-end mt-6">
+                        <button type="submit"
+                            class="px-5 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600
+                    transition duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-500
+                    focus:ring-opacity-75">
+                            Aceptar
+                        </button>
                     </div>
-
-                    <div>
-                        <label for="descripcion" class="block text-sm font-medium text-gray-700 mb-1">Agregar
-                            Descripción</label>
-                        <textarea id="descripcion" rows="4" placeholder="Agregar Descripción" wire:model="descripcion"
-                            class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm
-                                    focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm resize-y"></textarea>
-                    </div>
-
-                    <div>
-                        <label for="resultados" class="block text-sm font-medium text-gray-700 mb-1">Estado</label>
-                        <select id="resultados" wire:model="resultados"
-                            class="mt-1 block w-full px-3 py-2 border border-gray-300 bg-white rounded-md shadow-sm
-                                focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
-                            <option value="" disabled selected>Seleccione un resultado</option>
-                            <option value="En atención">En atención</option>
-                            <option value="En revisión">En revisión</option>
-                            <option value="Pendiente">Pendiente</option>
-                            <option value="Concluida">Concluida</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="flex justify-end mt-6">
-                    <button wire:click="saveAttention()"
-                        class="px-5 py-2 bg-gray-300 text-gray-700 rounded-md hover:bg-gray-400
-                        transition duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-gray-400
-                        focus:ring-opacity-75">
-                        Aceptar
-                    </button>
-                </div>
+                </form>
             </div>
         </div>
     @endif

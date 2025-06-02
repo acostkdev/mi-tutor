@@ -11,10 +11,11 @@ class InfoCard extends Component
     public $estado;
     public $grupo;
     public $tipo;
+    public $vista = 'tutores';
 
     public function render()
     {
-        logger('Renderizando InfoCard'); // Para probar si se ejecuta
+        //logger('Renderizando InfoCard'); // Para probar si se ejecuta
         return view('livewire.info-card');
     }
 }
