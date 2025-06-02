@@ -153,6 +153,10 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
             Route::get('/necesidad/{idCuentaTutorado}', function ($idCuentaTutorado) {
                 return view('tutor-tutorado-necesidad', compact('idCuentaTutorado'));
             })->name('necesidad');
+
+            Route::get('/actividad', function () {
+                return view('tutor-tutorado-index');
+            })->name('result');
         });
     });
 
@@ -163,9 +167,7 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
 
         Route::prefix('/banco')->name('banco.')->group(function () {
             Route::get('/', function () {
-                $grupoId = request('grupoId');
-                dd($grupoId);
-                return view('tutor-actividades', compact('grupoId'));
+                return view('tutor-actividades');
             })->name('index');
 
             Route::prefix('/actividad')->name('actividad.')->group(function () {
