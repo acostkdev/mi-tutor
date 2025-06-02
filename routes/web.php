@@ -167,7 +167,8 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
 
         Route::prefix('/banco')->name('banco.')->group(function () {
             Route::get('/', function () {
-                return view('tutor-actividades');
+                $grupoId = request('grupoId');
+                return view('tutor-actividades', compact('grupoId'));
             })->name('index');
 
             Route::prefix('/actividad')->name('actividad.')->group(function () {

@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\ExamenVocacional;
+use App\Models\Lectura;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -34,8 +36,10 @@ class DatabaseSeeder extends Seeder
         TutoradoSeeder::class,
         CitaSeeder::class,
         CicloEscolarSeeder::class,
-        EstudianteSeeder::class,
-        ActividadesGeneralSeeder::class,
+        FodaSeeder::class,
+        VidaSeeder::class,
+        LecturaSeeder::class,
+        ExamenVocacionalSeeder::class,
     ]);
     }
 }
