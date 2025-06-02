@@ -20,7 +20,7 @@ class TutorSeeder extends Seeder
                 'apellidoPaterno' => 'García',
                 'apellidoMaterno' => 'Lopez',
                 'fechaNacimiento' => '1985-06-15',
-                'curp' => 'GALA850615HMCRPN10',
+                'curp' => 'GALA850615HMCRPN08',
                 'RFC' => 'GALA850615ABC',
                 'genero' => 'F',
                 'cedulaProfesional' => '1234567',

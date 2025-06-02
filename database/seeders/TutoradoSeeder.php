@@ -19,7 +19,7 @@ class TutoradoSeeder extends Seeder
                 'apellidoPaterno' => 'Hernández',
                 'apellidoMaterno' => 'Soto',
                 'fechaNacimiento' => '2003-05-12',
-                'curp' => 'GALA850615HMCRPN08',
+                'curp' => 'HESL030512HDFNRL09',
                 'genero' => 'M',
                 'idGrupo' => 1,
                 'canalizacion' => false,

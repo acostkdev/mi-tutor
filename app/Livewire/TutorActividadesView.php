@@ -35,7 +35,6 @@ class TutorActividadesView extends Component
         $this->grupoId = $grupoId;
 
         $tutorados = Tutorado::where('idGrupo', $this->grupoId)->get();
-        dd($grupoId);
         $cantFodas = 0;
         $cantLineas = 0;
         $cantLecturas = 0;

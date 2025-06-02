@@ -12,14 +12,13 @@ use Livewire\Component;
 class TutorActividadesConsultaCard extends Component
 {
     public $grupo;
-    public $c;
+    public $ciclo;
     public $grupos;
     public $ciclos;
 
     public function guardar()
     {
-        if ($this->grupo && $this->c) {
-            dd($this->grupo);
+        if ($this->grupo && $this->ciclo) {
             return redirect()->route('tutor.actividades.banco.index', ['grupoId' => $this->grupo]);
         }
     }
