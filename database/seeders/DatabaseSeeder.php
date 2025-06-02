@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-       // $this->call(AlexisTutoresTutorados::class);
+        // $this->call(AlexisTutoresTutorados::class);
         // User::factory(10)->create();
 
         /*User::factory()->create([
@@ -25,14 +25,15 @@ class DatabaseSeeder extends Seeder
             'contrasena' => 'XXX',
             'rol' => 'A'
         ]);*/
-        
+
         $this->call([
-        UserSeeder::class,
-        TutorSeeder::class,
-        GrupoSeeder::class,
-        TutoradoSeeder::class,
-        CitaSeeder::class,
-        CicloEscolarSeeder::class,
-    ]);
+            UserSeeder::class,
+            TutorSeeder::class,
+            GrupoSeeder::class,
+            TutoradoSeeder::class,
+            CitaSeeder::class,
+            CicloEscolarSeeder::class,
+            AsistenciaSeeder::class,
+        ]);
     }
 }
