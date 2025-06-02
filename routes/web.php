@@ -133,9 +133,9 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
         })->name('index');
 
         Route::prefix('/banco')->name('banco.')->group(function () {
-            Route::get('/', function () {
-                return view('tutor-actividades');
-            })->name('index');
+            Route::get('/{grupoId}/{cicloId}', function ($grupoId, $cicloId) {
+                    return view('tutor-actividades', compact('grupoId', 'cicloId'));
+                })->name('index');
 
             Route::prefix('/actividad')->name('actividad.')->group(function () {
                 Route::get('/foda', function () {
