@@ -7,6 +7,7 @@ use Tests\TestCase;
 use App\Models\User;
 use App\Livewire\LoginForm as LivewireLoginForm;
 use Livewire\Livewire;
+use Illuminate\Database\Eloquent;
 
 class LoginFormTest extends TestCase
 {

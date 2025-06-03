@@ -13,7 +13,9 @@ class Cita extends Model
         'fechaCita',
         'idCuentaTutorado',
         'tipo',
-        'resultados'
+        'canalizacion',
+        'resultados',
+        'descripcion'
     ];
 
     public function tutorado()  {

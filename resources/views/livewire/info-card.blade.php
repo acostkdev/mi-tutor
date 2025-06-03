@@ -3,18 +3,18 @@
 
     <!-- Bandera visual -->
     <div class="absolute top-0 right-0 bg-green-400 text-white text-[10px] px-2 py-1 rounded-bl-lg">
-        {{ ucfirst($tipo) }} {{-- Mostrará "Tutores" o "Tutorados" --}}
+        {{-- {{ ucfirst($vista) }} Mostrará "Tutores" o "Tutorados" --}}
     </div>
 
     <div class="grid grid-cols-2 gap-x-8 gap-y-2 flex-1 mt-2">
         <div>
             <strong class="text-base font-medium">Nombre del Responsable:</strong>
-            {{ $responsable }}
+            {{ $dato->nombres ?? 'N/D'}} {{ $dato->apellidoPaterno ?? 'N/D'}} {{ $dato->apellidoMaterno ?? 'N/D'}}
         </div>
 
-        @if ($tipo === 'tutores')
-            <div><strong class="text-base font-medium">Carrera:</strong> {{ $carrera }}</div>
-            <div><strong class="text-base font-medium">Estado:</strong> {{ $estado }}</div>
+        @if ($vista === 'tutores')
+            <div><strong class="text-base font-medium">Carrera:</strong> {{ $dato->especialidad ?? 'N/D' }}</div>
+            <div><strong class="text-base font-medium">Estado:</strong> {{ $dato->estado ?? 'N/D'}}</div>
         @else
             <div><strong class="text-base font-medium">Edad:</strong> {{ $edad ?? 'N/D' }}</div>
             <div><strong class="text-base font-medium">Semestre:</strong> {{ $semestre ?? 'N/D' }}</div>
