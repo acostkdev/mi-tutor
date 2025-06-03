@@ -50,6 +50,7 @@ class TutorTutoradoIndex extends Component
             'fecha_nacimiento' => \Carbon\Carbon::parse($tutorado->fechaNacimiento),
             'genero' => $tutorado->genero,
             'curp' => $tutorado->curp,
+            'idGrupo' => $tutorado->idGrupo,
             'tutor_asignado' => $nombreTutor,
             'foto_perfil' => asset('images/tutor/' . $fotoPerfil),
             'discapacidad' => $tutorado->discapacidadFisica ?? 'NO',
@@ -79,6 +80,29 @@ class TutorTutoradoIndex extends Component
                 ],
             ]),
         ];
+    }
+    public function consultarActividad($numeroActividad){
+        switch ($numeroActividad) {
+            case 1:
+                redirect()->route('tutor.actividades.banco.comprension',['idTutorado'=>$this->alumno->id,'grupoId'=>$this->alumno->idGrupo,'nAct'=>$numeroActividad]);
+                break;
+            case 2:
+                // Lógica para FODA
+                redirect()->route('tutor.actividades.banco.foda',['idTutorado'=>$this->alumno->id,'grupoId'=>$this->alumno->idGrupo,'nAct'=>$numeroActividad]);
+                break;
+            case 3:
+                // Lógica para Línea de Vida
+                redirect()->route('tutor.actividades.banco.vida',['idTutorado'=>$this->alumno->id,'grupoId'=>$this->alumno->idGrupo,'nAct'=>$numeroActividad]);
+                break;
+            case 4:
+                // Lógica para Examen Vocacional
+                redirect()->route('tutor.actividades.banco.examen',['idTutorado'=>$this->alumno->id,'grupoId'=>$this->alumno->idGrupo,'nAct'=>$numeroActividad]);
+                break;
+            default:
+                // Opción no válida
+                redirect()->route('login');
+                break;
+        }
     }
 
     public function render()

@@ -3,7 +3,11 @@
 namespace App\Livewire;
 
 use App\Models\Asistencia;
+use App\Models\ExamenVocacional;
+use App\Models\Foda;
+use App\Models\Lectura;
 use App\Models\Tutorado;
+use App\Models\Vida;
 use Livewire\Component;
 use Carbon\Carbon;
 
@@ -73,10 +77,28 @@ public function render()
         $asistenciasSemana = \App\Models\Asistencia::where('idCuentaTutorado', $tutorado->idCuentaTutorado)
             ->whereBetween('asistencia', [$fechaInicio, $fechaFin])
             ->count();
-
         $asistenciasTotales = \App\Models\Asistencia::where('idCuentaTutorado', $tutorado->idCuentaTutorado)->count();
+        $porcentajeAsistencia = round(($asistenciasTotales / 24) * 100, 2);
 
-        $porcentaje = round(($asistenciasTotales / 24) * 100, 2);
+        $actividadesTotales=4;
+        $porcentajeActividades = 0;
+        $actividadesHechas = 0;
+        if(Foda::where('idCuentaTutorado',$tutorado->idCuentaTutorado)->exists()){
+            $porcentajeActividades += 25;
+            $actividadesHechas++;
+        }
+        if(ExamenVocacional::where('idCuentaTutorado',$tutorado->idCuentaTutorado)->exists()){
+            $porcentajeActividades += 25;
+            $actividadesHechas++;
+        }
+        if(Vida::where('idCuentaTutorado',$tutorado->idCuentaTutorado)->exists()){
+            $porcentajeActividades += 25;
+            $actividadesHechas++;
+        }
+        if(Lectura::where('idCuentaTutorado',$tutorado->idCuentaTutorado)->exists()){
+            $porcentajeActividades += 25;
+            $actividadesHechas++;
+        }
 
         return (object) [
         'idCuentaTutorado' => $tutorado->idCuentaTutorado, // <--- añade esta línea
@@ -87,7 +109,9 @@ public function render()
         'necesidadEspecial' => $tutorado->necesidadEspecial,
         'asistenciasSemana' => $asistenciasSemana,
         'asistenciasTotales' => $asistenciasTotales,
-        'porcentaje' => $porcentaje,
+        'porcentajeAsistencia' => $porcentajeAsistencia,
+        'porcentajeActividades' => $porcentajeActividades,
+        'actividadesHechas' => $actividadesHechas,
     ];
     });
 
