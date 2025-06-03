@@ -11,10 +11,11 @@ use App\Models\CicloEscolar;
 
 class TutorActividadesConsultaCard extends Component
 {
-    public $grupo;
-    public $ciclo;
     public $grupos;
     public $ciclos;
+    public $grupo;
+    public $ciclo;
+
 
     public function guardar()
     {

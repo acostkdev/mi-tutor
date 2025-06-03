@@ -13,17 +13,17 @@
                 <select id="grupo" wire:model="grupo"
                     class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                     <option value="">Seleccione el grupo</option>
-                    <!--@ foreach ($grupos as $grupo)-->
-                        <!-- <option value=" $grupo->id ">$grupo->nombre</option> -->
-                    <!--@ endforeach-->
+                    @foreach ($grupos as $grupo)
+                        <option value="{{$grupo->idGrupo}} ">{{$grupo->letra}}</option>
+                    @endforeach
                 </select>
                 <label for="ciclo" class="block text-sm font-medium text-gray-700">Ciclo Escolar</label>
                 <select id="ciclo" wire:model="ciclo"
                     class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                     <option value="">Ciclo Escolar</option>
-                    <!--@ foreach ($grupos as $grupo)-->
-                        <!-- <option value=" $grupo->id ">$grupo->nombre</option> -->
-                    <!--@ endforeach-->
+                    @foreach ($ciclos as $ciclo)
+                        <option value="{{ $ciclo->idCicloEscolar }}">{{ $ciclo->ciclo }} - {{ $ciclo->year }}</option>
+                    @endforeach
                 </select>
             </div>
 

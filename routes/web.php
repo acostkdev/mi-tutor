@@ -171,23 +171,12 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
                 return view('tutor-actividades', compact('grupoId'));
             })->name('index');
 
-            Route::prefix('/actividad')->name('actividad.')->group(function () {
-                Route::get('/foda', function () {
-                    return view('tutor-actividades.foda');
-                })->name('foda');
+            Route::get('/mostrar', function () {
+                $grupoId = request('grupoId');
+                $nAct = request('numeroActividad');
+                return view('tutor-actividades-mostrar', compact('grupoId','nAct'));
+            })->name('mostrar');
 
-                Route::get('/examenv', function () {
-                    return view('tutor-examenv');
-                })->name('examenv');
-
-                Route::get('/comprensionL', function () {
-                    return view('tutor-actividades.comprensionL');
-                })->name('comprensionL');
-
-                Route::get('/linea-vida', function () {
-                    return view('tutor-linea-vida');
-                })->name('linea-vida');
-            });
         });
     });
 });
