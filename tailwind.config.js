@@ -1,4 +1,4 @@
-import defaultTheme from 'tailwindcss/defaultTheme';
+    import defaultTheme from 'tailwindcss/defaultTheme';
 import forms from '@tailwindcss/forms';
 import typography from '@tailwindcss/typography';
 
@@ -15,6 +15,11 @@ export default {
         extend: {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+            },
+            colors: {
+                'custom-blue': '#86A0FE',
+                'custom-purple': '#BEB1FE',
+                'custom-pink': '#F5A89F',
             },
         },
     },

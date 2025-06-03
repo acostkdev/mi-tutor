@@ -43,7 +43,7 @@ class LoginForm extends Component
         return match ($user->rol) {
             'Profesor'   => redirect()->route('tutor.index'),
             'Admin',
-            'Estudiante' => redirect()->route('dashboard'),
+            'Estudiante' => redirect()->route('dashboardE'),
             default      => redirect('/'),
         };
     }

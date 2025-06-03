@@ -13,10 +13,25 @@ class InicioEstudiante extends Component
     public $carrera;
     public $necesidad_especial;
     public $tutorado;
+
+
   public function mount()
 {
-    $tutorado = \App\Models\Tutorado::first(); // 👈 así jalas el primero de la tabla
 
+     $curp = session('curp');
+
+    if ($curp) {
+        $this->tutorado = Tutorado::where('curp', $curp)->first();
+    } else {
+        $this->tutorado = null;
+    }
+
+    
+$tutorado = Tutorado::where('curp', session('curp'))->first();
+    if ($tutorado) {
+        $this->nombre = $tutorado->nombres;
+        // ...
+    }
     if ($tutorado) {
         $this->tutorado = $tutorado;
         $this->nombre = $tutorado->nombres;

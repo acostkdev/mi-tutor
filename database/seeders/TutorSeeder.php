@@ -33,7 +33,7 @@ class TutorSeeder extends Seeder
                 'estado' => 'CDMX',
                 'calleYnumero' => 'Av. Universidad 123',
                 'codigoPostal' => '04360',
-                'fotoPerfil' => 'default.jpg'
+                'fotoPerfil' => '/images/tutor/Perfil1.webp'
             ],
             [
                 'idCuentaTutor' => 2,
