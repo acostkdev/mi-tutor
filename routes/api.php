@@ -8,6 +8,11 @@ use App\Http\Controllers\TutoradoController;
 use App\Http\Controllers\AsistenciaController;
 use App\Http\Controllers\CicloEscolarController;
 use App\Http\Controllers\CitaController;
+use App\Http\Controllers\FodaController;
+use App\Http\Controllers\VidaController;
+use App\Http\Controllers\ExamenVocacionalController;
+use App\Http\Controllers\LecturaController;
+
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -69,3 +74,33 @@ Route::apiResource('ciclos-escolares', CicloEscolarController::class);
 Route::apiResource('citas', CitaController::class);
 Route::get('/citas/tutorado/{id}', [CitaController::class, 'porTutorado']);
 Route::get('/citas/grupo/{idGrupo}', [CitaController::class, 'porGrupo']);
+
+// Rutas de actividades
+
+Route::get('/foda', [FodaController::class, 'index']);
+Route::post('/foda', [FodaController::class, 'store']);
+Route::get('/foda/{id}', [FodaController::class, 'show']);
+Route::put('/foda/{id}', [FodaController::class, 'update']);
+Route::delete('/foda/{id}', [FodaController::class, 'destroy']);
+Route::get('/foda/tutorado/{idCuentaTutorado}', [FodaController::class, 'porTutorado']);
+
+Route::get('/vida', [VidaController::class, 'index']);
+Route::post('/vida', [VidaController::class, 'store']);
+Route::get('/vida/{id}', [VidaController::class, 'show']);
+Route::get('/vida/tutorado/{idCuentaTutorado}', [VidaController::class, 'porTutorado']);
+Route::put('/vida/{id}', [VidaController::class, 'update']);
+Route::delete('/vida/{id}', [VidaController::class, 'destroy']);
+
+Route::get('/examenes-vocacionales', [ExamenVocacionalController::class, 'index']);
+Route::post('/examenes-vocacionales', [ExamenVocacionalController::class, 'store']);
+Route::get('/examenes-vocacionales/{id}', [ExamenVocacionalController::class, 'show']);
+Route::get('/examenes-vocacionales/tutorado/{idCuentaTutorado}', [ExamenVocacionalController::class, 'porTutorado']);
+Route::put('/examenes-vocacionales/{id}', [ExamenVocacionalController::class, 'update']);
+Route::delete('/examenes-vocacionales/{id}', [ExamenVocacionalController::class, 'destroy']);
+
+Route::get('/lectura', [LecturaController::class, 'index']);
+Route::post('/lectura', [LecturaController::class, 'store']);
+Route::get('/lectura/{id}', [LecturaController::class, 'show']);
+Route::get('/lectura/tutorado/{idCuentaTutorado}', [LecturaController::class, 'porTutorado']);
+Route::put('/lectura/{id}', [LecturaController::class, 'update']);
+Route::delete('/lectura/{id}', [LecturaController::class, 'destroy']);
