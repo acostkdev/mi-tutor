@@ -12,8 +12,9 @@ use App\Http\Controllers\FodaController;
 use App\Http\Controllers\VidaController;
 use App\Http\Controllers\ExamenVocacionalController;
 use App\Http\Controllers\LecturaController;
+use App\Http\Controllers\TutorController;
 
-
+use Illuminate\Validation\ValidationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Models\User;
@@ -22,6 +23,7 @@ use Illuminate\Support\Facades\Hash;
 //RUTA DE LA API DE USUARIOS
 Route::apiResource('users', UserController::class);
 
+//RUTA PARA LOGIN
 //RUTA PARA LOGIN
 Route::post('/loginUser', [UserController::class, 'login'])->name('users.login');
 
@@ -33,15 +35,30 @@ Route::get('/test', function () {
 
 // Ruta de autenticación para iniciar sesión y obtener un token
 Route::post('/login', function (Request $request) {
+    $request->validate([
+        'email' => 'required|email',
+        'password' => 'required',
+    ]);
+
     $user = User::where('email', $request->email)->first();
 
     if (!$user || !Hash::check($request->password, $user->password)) {
-        return response()->json(['message' => 'Credenciales incorrectas'], 401);
+        throw ValidationException::withMessages([
+            'email' => ['Las credenciales no son válidas.'],
+        ]);
     }
 
     return response()->json([
-        'token' => $user->createToken('mi-tutor-token')->plainTextToken
+        'token' => $user->createToken('mi-tutor-token')->plainTextToken,
+        'user' => [
+            'id' => $user->id,
+            'name' => $user->name,
+            'email' => $user->email,
+            'rol' => $user->rol,
+            'curp' => $user->curp // 👈 asegúrate que este campo existe
+        ]
     ]);
+
 });
 
 // Ruta protegida, solo accesible con token
@@ -52,6 +69,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Puedes agregar más rutas protegidas aquí (ejemplo: CRUDs de usuarios, posts, etc.)
 });
+
 
 
 // Rutas API KuriZd
@@ -104,3 +122,8 @@ Route::get('/lectura/{id}', [LecturaController::class, 'show']);
 Route::get('/lectura/tutorado/{idCuentaTutorado}', [LecturaController::class, 'porTutorado']);
 Route::put('/lectura/{id}', [LecturaController::class, 'update']);
 Route::delete('/lectura/{id}', [LecturaController::class, 'destroy']);
+
+Route::apiResource('tutores', TutorController::class);
+Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+    return $request->user()->load('tutor.grupo');
+});
