@@ -1,4 +1,9 @@
 <div class="w-full">
+    {{-- Label for "Actividad" --}}
+    <div class="text-center mt-32 mb-4"> {{-- Adjust padding as needed --}}
+        <span class="text-lg font-bold text-gray-800">{{$actividad}}</span>
+    </div>
+
     {{-- Listado de tutorados --}}
     <div class="flex flex-col items-center">
         @foreach ($tutoradosActividad as $tutorado)
@@ -26,7 +31,7 @@
                         </span>
                     </div>
 
-                    <button wire:click="verDetalles({{ $tutorado->idCuentaTutorado }})"
+                    <button type="button" wire:click="ir({{ $tutorado->idCuentaTutorado }})"
                         class="px-5 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-75 flex-shrink-0 w-full sm:w-auto">
                         Ver más
                     </button>

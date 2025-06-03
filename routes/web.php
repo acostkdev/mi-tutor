@@ -174,9 +174,38 @@ Route::prefix('/tutor')->name('tutor.')->group(function () {
             Route::get('/mostrar', function () {
                 $grupoId = request('grupoId');
                 $nAct = request('numeroActividad');
-                return view('tutor-actividades-mostrar', compact('grupoId','nAct'));
+                return view('tutor-actividades-mostrar', compact('grupoId', 'nAct'));
             })->name('mostrar');
 
+
+
+            Route::get('/comprension', function () {
+                $idTutorado = request('idTutorado');
+                $grupoId = request('grupoId');
+                $nAct = request('numeroActividad');
+                return view('tutor-actividades.comprension', compact('idTutorado', 'grupoId', 'nAct'));
+            })->name('comprension');
+
+            Route::get('/foda', function () {
+                $idTutorado = request('idTutorado');
+                $grupoId = request('grupoId');
+                $nAct = request('numeroActividad');
+                return view('tutor-actividades.foda', compact('idTutorado', 'grupoId', 'nAct'));
+            })->name('foda');
+
+            Route::get('/vida', function () {
+                $idTutorado = request('idTutorado');
+                $grupoId = request('grupoId');
+                $nAct = request('numeroActividad');
+                return view('tutor-actividades.vida', compact('idTutorado', 'grupoId', 'nAct'));
+            })->name('vida');
+
+            Route::get('/examen', function () {
+                $idTutorado = request('idTutorado');
+                $grupoId = request('grupoId');
+                $nAct = request('numeroActividad');
+                return view('tutor-examenv', compact('idTutorado', 'grupoId', 'nAct'));
+            })->name('examen');
         });
     });
 });
