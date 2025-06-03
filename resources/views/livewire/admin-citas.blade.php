@@ -234,7 +234,7 @@
     @if($addCita)
         <div class="fixed inset-0 z-50 overflow-y-auto">
             <!-- Fondo oscuro -->
-            <div class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"></div>
+            <div wire:click="closeModal()" class="fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"></div>
 
             <!-- Contenedor principal -->
             <div class="flex items-center justify-center min-h-screen p-4">
@@ -281,7 +281,7 @@
                             <div class="grid grid-cols-[20%_70%] gap-x-5">
                                 <div>
                                     <label class="block text-sm font-medium text-gray-700 mb-1">Grupo</label>
-                                    <select wire:model="dataModalNew.idGrupoNew" class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                    <select wire:model.live="dataModalNew.idGrupoNew" class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
 
                                         @foreach($dataModalNew['grupoNew'] as $grupo)
                                             <option value="{{ $grupo->idGrupo }}">{{ $grupo->letra }}</option>
@@ -292,9 +292,11 @@
                                 </div>
                                 <div>
                                     <label class="block text-sm font-medium text-gray-700 mb-1">Tutorado</label>
-                                    <select wire:model="" class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
-                                        <option value="pendiente">Pendiente</option>
-                                        <option value="confirmada">Confirmada</option>
+                                    <select wire:model="dataModalNew.idTutoradoNew" class="w-full border border-gray-300 rounded-md p-2 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                                        <option value="{{ null }}">---SELECCIONE TUTORADO---</option>
+                                        @foreach($dataModalNew['tutorados'] as $tutorado)
+                                            <option value="{{ $tutorado->idCuentaTutorado }}">{{ $tutorado->nombres }} {{ $tutorado->apellidoPaterno }} {{ $tutorado->apellidoMaterno }}</option>
+                                        @endforeach
                                     </select>
                                 </div>
                             </div>

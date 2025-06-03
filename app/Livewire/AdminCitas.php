@@ -163,8 +163,25 @@ class AdminCitas extends Component
         $this->addCita = true;
     }
     public function agregarCita(){
-        dd($this->dataModalNew);
+        if( $this->dataModalNew['fechaNew'] === null || $this->dataModalNew['horaNew'] === null || $this->dataModalNew['idTutoradoNew'] === null || $this->dataModalNew['idTutoradoNew'] === ""){
+            session()->flash('error', 'Datos Faltantes');
+            return;
+        }
 
+        if($this->dataModalNew['fechaNew'] <= $this->currentDate){
+            session()->flash('error', 'Fecha Pasada');
+            return;
+        }
+        $fechaCompletaNew = Carbon::createFromFormat('Y-m-d H:i', $this->dataModalNew['fechaNew']." ".$this->dataModalNew['horaNew'])->toDateTimeString();
+
+        Cita::create(['fechaCita' => $fechaCompletaNew,
+                                  'idCuentaTutorado' => $this->dataModalNew['idTutoradoNew'],
+                                  'canalizacion' =>  $this->dataModalNew['canalizacionNew']]);
+
+
+        $this->buildCalendar();
+        $this->closeModal();
+        session()->flash('succesStore', 'Cita Guardada');
     }
 
     public function nextMonth()
@@ -176,6 +193,9 @@ class AdminCitas extends Component
     {
         if($this->modalNecesidadEspecial === 'No'){
             $this->dataModal['necesidadEspecial'] = null;
+        }
+        if($this->addCita){
+            $this->dataModalNew['tutorados'] = Tutorado::where('idGrupo', $this->dataModalNew['idGrupoNew'])->get();
         }
         return view('livewire.admin-citas');
     }
