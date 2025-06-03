@@ -79,4 +79,15 @@ class TutorController extends Controller
         return response()->json($tutor->grupo); // Devuelve solo los grupos
     }
 
+    public function porCurp($curp)
+    {
+        $tutor = Tutor::where('curp', $curp)->first();
+
+        if (!$tutor) {
+            return response()->json(['error' => 'Tutor no encontrado'], 404);
+        }
+
+        return response()->json($tutor);
+    }
+
 }

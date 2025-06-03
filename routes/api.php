@@ -128,3 +128,4 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user()->load('tutor.grupo');
 });
 Route::get('/tutores/{curp}/grupos', [TutorController::class, 'gruposPorCurp']);
+Route::get('/tutores/curp/{curp}', [TutorController::class, 'porCurp']);
