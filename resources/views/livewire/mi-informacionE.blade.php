@@ -1,4 +1,4 @@
-<div class="bg-gray-100 min-h-screen p-6">
+<div class="min-h-screen p-6">
     <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
 
         <!-- Left Side - Special Needs Form -->
@@ -95,7 +95,7 @@
 
                     <div class="w-full md:w-1/3 flex justify-center items-start">
                         <div class="w-32 h-32 overflow-hidden rounded-full">
-                            <img src="{{ asset('storage/' . $tutorado->fotoPerfil) }}" alt="Foto de perfil" class="w-full h-full object-cover">
+                            <img src="{{ asset('storage/' . $tutorado->fotoPerfil) }}" alt="Foto de perfil">
                         </div>
                     </div>
                 </div>

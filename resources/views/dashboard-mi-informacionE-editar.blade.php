@@ -3,5 +3,6 @@
 @section('header-title', 'Editar información')
 
 @section('content')
-@livewire('mi-informacionE-editar')
+    @livewire('mi-informacionE-editar')
+    
 @endsection

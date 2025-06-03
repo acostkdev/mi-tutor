@@ -72,6 +72,10 @@ class ListaTutoresTutorados extends Component
         $this->usuario = null;
     }
 
+    public function editarPerfil($curp)  {
+        return redirect()->route('admin-editar-perfil',['curp' => $curp]);
+    }
+
     public function mount()
     {
         $this->tutores_all = Tutor::all();

@@ -21,7 +21,6 @@ export default {
                 'custom-purple': '#BEB1FE',
                 'custom-pink': '#F5A89F',
             },
-
         },
     },
 
