@@ -35,7 +35,7 @@
 
             {{-- Navegación --}}
             <nav class="flex flex-col items-center gap-3 w-full flex-1 mt-4">
-                <a href="{{ route('home') }}" class="w-full flex justify-center">
+                <a href="{{ route('admin-home-page') }}" class="w-full flex justify-center">
                     <button class="flex items-center gap-3 px-4 py-2 text-lg rounded-md transition hover:bg-gray-100">
                         <svg class="h-7 w-7 text-gray-700" xmlns="http://www.w3.org/2000/svg" fill="none"
                             viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -109,7 +109,7 @@
                 <div
                     class="flex items-center gap-2 bg-green-100 px-4 py-1.5 rounded-full hover:bg-green-200 transition cursor-pointer">
                     <div class="w-7 h-7 bg-green-300 rounded-full overflow-hidden">
-                        <img src="{{ Auth::user()->fotoPerfil ?? 'https://acortar.link/OrXp6D' }}"
+                        <img src="{{ asset('images/Chad.jpg') }}"
                             class="object-cover w-full h-full" alt="Perfil">
                     </div>
                     <span class="text-lg font-semibold text-gray-800">

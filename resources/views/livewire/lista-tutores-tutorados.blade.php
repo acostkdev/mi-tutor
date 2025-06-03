@@ -1,7 +1,7 @@
 <div class="m-10 flex flex-col w-[90%] relative">
 
-    <div class="flex">
-        <div class="w-[500px] p-1 text-xl font-medium bg-[#D9D9D9] flex relative rounded-lg justify-evenly items-center cursor-pointer shadow-xl">
+    <div class="flex justify-between">
+        <div class="w-[400px] p-1 text-xl font-medium bg-[#D9D9D9] flex relative rounded-lg justify-evenly items-center cursor-pointer shadow-xl">
             <button wire:click="setTutores(false)" class="z-20 w-[45%] py-3 flex items-center justify-center rounded-lg "
                     :class="{ 'bg-[#86DE91]': @json($tutores === false), 'hover:bg-[#ecfcee]': @json($tutores === true) }">
                         <img class="w-[26px] mr-2" src="{{ asset('icons/manzana.png') }}"/>Tutores
@@ -11,6 +11,8 @@
                         <img class="w-[26px] mr-2" src="{{ asset('icons/gorro-de-graduacion.png') }}"/>Tutorados
             </button>
         </div>
+        <input type="search" wire:model.live='search' placeholder="🔎 Buscar..." class="rounded border-2 mx-4 border-gray-300 w-1/3">
+
         <button wire:click="showModalGrupo" class="ml-10 px-5  shadow-[0px_1px_5px_#a3be8c] text-xl font-medium rounded-lg bg-[#86DE91]">
             Crear Grupo
         </button>

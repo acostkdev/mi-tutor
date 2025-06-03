@@ -44,9 +44,10 @@ Route::get('/lista-tutores-tutorados', function () {
 
 Route::view('/admin-editar-perfil/{curp}','admin-editar-perfil')->name('admin-editar-perfil');
 
-Route::get('/home', function () {
-    return view('pages.home');
-})->name('home');
+Route::get('/admin-home-page', function () {
+    return view('admin-home-page');
+})->name('admin-home-page');
+
 Route::get('/profile', function () {
     return view('pages.profile');
 })->name('profile');
