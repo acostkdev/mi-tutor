@@ -67,4 +67,16 @@ class TutorController extends Controller
         Tutor::destroy($id);
         return response()->json(['message' => 'Tutor eliminado']);
     }
+
+    public function gruposPorCurp($curp)
+    {
+        $tutor = \App\Models\Tutor::where('curp', $curp)->with('grupo')->first();
+
+        if (!$tutor) {
+            return response()->json(['error' => 'Tutor no encontrado'], 404);
+        }
+
+        return response()->json($tutor->grupo); // Devuelve solo los grupos
+    }
+
 }
