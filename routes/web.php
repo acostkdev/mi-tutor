@@ -38,9 +38,9 @@ Route::get('/modal', function () {
 });
 
 // KuriZd rutas
-Route::get('/selector', function () {
+Route::get('/lista-tutores-tutorados', function () {
     return view('tutor-tutoradosadmin-seleccion');
-})->name('selector');
+})->name('lista-tutores-tutorados');
 
 Route::view('/admin-editar-perfil/{curp}','admin-editar-perfil')->name('admin-editar-perfil');
 
@@ -50,13 +50,13 @@ Route::get('/home', function () {
 Route::get('/profile', function () {
     return view('pages.profile');
 })->name('profile');
-Route::get('/citas', function () {
-    return view('pages.citas');
-})->name('citas');
+Route::get('/admin-citas', function () {
+    return view('admin-citas-perfil');
+})->name('admin-citas');
 
 
 //RUTA PARA VER LA LISTA DE TUTORES Y TUTORADOS
-Route::view('lista-tutores-tutorados','lista-tutorados-tutores')->name('lista-tutores-tutorados');
+//Route::view('lista-tutores-tutorados','lista-tutorados-tutores')->name('lista-tutores-tutorados');
 
 Route::get('/test', function () {
     return 'Hola desde Livewire';
