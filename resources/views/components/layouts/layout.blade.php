@@ -60,12 +60,27 @@
 
                 <a href="{{ route('profile') }}" class="w-full flex justify-center">
                     <button class="flex items-center gap-3 px-4 py-2 text-lg rounded-md transition hover:bg-gray-100">
-                        <svg class="h-8 w-8 text-gray-700" xmlns="http://www.w3.org/2000/svg" fill="none"
-                            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M15 12a3 3 0 11-6 0 3 3 0 016 0zM4.318 20.318a9 9 0 0115.364 0" />
+                        <svg class="h-8 w-8 text-gray-700 group-hover:text-blue-600 cursor-pointer"
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor">
+
+                                <!-- Icono de usuario original -->
+                                <path stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+
+                                <!-- Pequeño "+" en esquina superior derecha -->
+                                <path stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="3"
+                                    d="M18 9v3m0 0v3m0-3h3m-3 0h-3"
+                                    class="text-green-500"
+                                    transform="translate(4, -4) scale(0.6)" />
                         </svg>
-                        <span x-show="expanded" class="text-xl mr-16">Perfil</span>
+                        <span x-show="expanded" class="text-xl mr-8">Registrar</span>
                     </button>
                 </a>
 

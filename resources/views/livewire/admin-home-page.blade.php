@@ -17,9 +17,14 @@
                 <div class="bg-[#D9D9D9] px-2 py-1 rounded-e mb-2 w-fit h-fit">
                     <h2 class=" text-sm w-fit">Datos generales:</h2>
                 </div>
-                <div class="p-4">
-                    <p class="text-xs sm:text-base">RFC: {{ $user->RFC }}</p>
+                <div class="p-4 grid grid-cols-2">
                     <p class="text-xs sm:text-base">CURP: {{ $user->curp }}</p>
+                    <p class="text-xs sm:text-base">RFC: {{ $user->RFC }}</p>
+                    <p class="text-xs sm:text-base">Fecha Nacimiento: {{ $user->fechaNacimiento }}</p>
+                    <p class="text-xs sm:text-base">Genero: {{ $user->genero }}</p>
+                    <p class="text-xs sm:text-base">Telefono: {{ $user->telefono }}</p>
+                    <p class="text-xs sm:text-base">Email: {{ $user->email }}</p>
+
                 </div>
 
             </div>
@@ -59,38 +64,43 @@
                     </div>
 
                     <div class="flex items-start space-x-3 mb-3">
-                        <!-- Actividades -->
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 flex-shrink-0 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                        </svg>
-                        <div>
-                            <h6 class="font-semibold text-gray-800">Actividades:</h6>
-                            <p class="text-gray-600 text-sm">Aquí está tu banco de actividades, consulta el avance de tus tutorados en cada actividad, averigua si ya todos tus tutorados terminaron alguna actividad</p>
-                        </div>
-                    </div>
+                                                    <!-- Agregar -->
+                            <svg class="h-8 w-8 text-gray-700 group-hover:text-blue-600 cursor-pointer"
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor">
 
-                    <div class="flex items-start space-x-3 mb-3">
-                        <!-- Asistencia -->
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="2">
-                            <rect x="3" y="2" width="18" height="28" rx="2" ry="2" stroke-width="2" />
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 17l3 3 5-5" />
-                        </svg>
+                                <!-- Icono de usuario original -->
+                                <path stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+
+                                <!-- Pequeño "+" en esquina superior derecha -->
+                                <path stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="3"
+                                    d="M18 9v3m0 0v3m0-3h3m-3 0h-3"
+                                    class="text-green-500"
+                                    transform="translate(4, -4) scale(0.6)" />
+                            </svg>
                         <div>
-                            <h6 class="font-semibold text-gray-800">Asistencia:</h6>
-                            <p class="text-gray-600 text-sm">Aquí podrás registrar la asistencia de tus tutorados a las sesiones de clase</p>
+                            <h6 class="font-semibold text-gray-800">Registrar:</h6>
+                            <p class="text-gray-600 text-sm">Aquí podrás registrar a un nuevo usuario en MiTutor</p>
                         </div>
                     </div>
 
                     <div class="flex items-start space-x-3">
-                        <!-- Reportes -->
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 flex-shrink-0 text-gray-800" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        <!-- Citas -->
+                        <svg class="h-8 w-8 text-gray-700" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M6 2.25V4.5M18 2.25V4.5M3.75 8.25h16.5M4.5 6.75h15a1.5 1.5 0 011.5 1.5v11.25A2.25 2.25 0 0118.75 21H5.25A2.25 2.25 0 013 19.5V8.25a1.5 1.5 0 011.5-1.5z" />
                         </svg>
                         <div>
-                            <h6 class="font-semibold text-gray-800">Reportes:</h6>
-                            <p class="text-gray-600 text-sm">Aquí ve el resumen de tu desempeño y tus actividades realizadas</p>
+                            <h6 class="font-semibold text-gray-800">Citas:</h6>
+                            <p class="text-gray-600 text-sm">Un registro completo para ver todas las citas de los tutorados</p>
                         </div>
                     </div>
                 </div>
@@ -99,14 +109,23 @@
 
 
         <!-- Información de Mirtutor -->
-        <section class="bg-white p-6 rounded-lg shadow-md">
-            <h2 class="text-xl font-semibold text-gray-800 mb-4">Información de Mirtutor</h2>
-            <div class="prose prose-gray max-w-none">
-                <p>En Mirtutor podría encontrar diferentes text para tu formación, entre las principales tenemos el examen de vocación, análisis FODA, línea de vida, examen de comprensión, lectura entre otros.</p>
-                <p>Tu tutor estará al pendiente de tus resultados en estos text. Si requieres atención especial lo puedes pedir en el invadido de "Mi información", y lleva el formulario (tu tutor te dará seguimiento).</p>
-                <p>Puedes consultar los resultados de los text en el cuaderno de actividades.</p>
+        <div class="bg-white rounded-lg shadow-md flex flex-col h-fit sm:flex-col w-full md:max-w-sm">
+            <div class="w-full h-[5px] sm:h-auto sm:w-[5px] bg-red-400 rounded-t-lg sm:rounded-tr-none sm:rounded-l-lg"></div>
+            <div class="p-4">
+                <div class="bg-green-100 text-green-600 p-2 rounded-full w-fit mb-4">
+                    <span class="font-semibold text-sm">Informacion de MiTutor</span>
+                </div>
+                <div class="flex items-start space-x-3 mb-3">
+                    <div>
+                        <p class="text-gray-600 text-lg">En MiTutor podrás como administrador podras realizar el seguimiento de los tutorados y tutores en una lista completa y checar su informacion, editarla y en caso de que un tutorado tenga una necesidad especial marcarla.</p>
+                        <br><p class="text-gray-600 text-lg">Eres la persona encargada de agregar cuentas de usuario y registrarlas, asegurate de que la informacion coincida con la del tutor o turoado</p>
+                        <br><p class="text-gray-600 text-lg">Podras ver las citas de todos los tutorados y validad si es que tiene una necesidad especial en caso de que los resultados de la cita asi lo requieran.</p>
+
+
+                    </div>
+                </div>
             </div>
-        </section>
+        </div>
 
 
     </div>
