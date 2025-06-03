@@ -3,5 +3,7 @@
 @section('title', 'Inicio')
 
 @section('content')
-    <div>Hola mundo</div>
+    <div>
+        @livewire('admin-home-page')
+    </div>
 @endsection
