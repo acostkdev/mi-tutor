@@ -3,28 +3,27 @@
 namespace App\Livewire;
 
 use Livewire\Component;
-// Si estás usando Str::slug en tu vista para los IDs de los checkboxes,
-// asegúrate de que Illuminate\Support\Str esté disponible.
-// Laravel lo incluye por defecto, pero si estás fuera de un contexto típico de Blade,
-// a veces es útil saberlo.
-// use Illuminate\Support\Str;
+use App\Models\Foda;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
+use App\Models\Tutorado;
+
 
 class AnalisisFodae extends Component
 {
-     public $fodaCompleted = false; // Bandera para controlar la vista final del FODA
+    public $fodaCompleted = false; // Bandera para controlar la vista final del FODA
+    public $idCuentaTutorado; // ID del tutorado (puede venir de la sesión o ser pasado como parámetro)
+    
     // Define las secciones del análisis FODA en el orden en que aparecerán
     public $sections = ['Fortalezas', 'Oportunidades', 'Debilidades', 'Amenazas'];
 
-    // Índice de la sección actual que se está mostrando (0 = Fortalezas, 1 = Oportunidades, etc.)
+    // Índice de la sección actual que se está mostrando
     public $currentSectionIndex = 0;
 
-    // Array para almacenar las respuestas del usuario.
-    // La estructura será: $answers['NombreDeSeccion'][indice_pregunta_en_esa_seccion] = ['opcion_seleccionada_1', 'opcion_seleccionada_2'];
+    // Array para almacenar las respuestas del usuario
     public $answers = [];
 
-    // Definición de las preguntas y sus posibles respuestas para selección múltiple.
-    // Cada sección contiene un array de preguntas, y cada pregunta es un array asociativo
-    // con la 'question' (la pregunta en sí) y 'options' (un array de posibles respuestas).
+    // Definición de las preguntas y sus posibles respuestas para selección múltiple
     public $questions = [
         'Fortalezas' => [
             [
@@ -277,35 +276,31 @@ class AnalisisFodae extends Component
     ];
 
     /**
-     * El método mount se ejecuta una vez cuando el componente es inicializado.
-     * Aquí inicializamos el array $answers para cada pregunta y sección,
-     * preparándolo para almacenar selecciones múltiples.
+     * El método mount se ejecuta una vez cuando el componente es inicializado
      */
-    public function mount()
+     public function mount()
     {
-        foreach ($this->questions as $sectionName => $qList) {
-            foreach ($qList as $index => $qData) {
-                // Inicializamos cada respuesta como un array vacío,
-                // ya que esperamos múltiples selecciones (checkboxes).
-                $this->answers[$sectionName][$index] = [];
-            }
-        }
+        $curp = session('curp');
+
+        if (!$curp) abort(403, 'No tienes una sesión activa.');
+
+        $tutorado = Tutorado::where('curp', $curp)->first();
+
+        if (!$tutorado) abort(403, 'No tienes un tutorado asociado.');
+
+        // Corregido: usar el campo correcto de la base de datos
+        $this->idCuentaTutorado = $tutorado->idCuentaTutorado ?? $tutorado->idCuenta;
     }
 
     /**
-     * El método render es llamado en cada actualización del ciclo de vida de Livewire.
-     * Es responsable de pasar los datos a la vista de Blade.
+     * El método render es llamado en cada actualización del ciclo de vida de Livewire
      */
     public function render()
     {
-        // Obtiene el nombre de la sección actual (ej. 'Fortalezas')
         $currentSectionName = $this->sections[$this->currentSectionIndex];
-        // Obtiene las preguntas específicas para la sección actual
         $currentQuestions = $this->questions[$currentSectionName];
-        // Calcula el número total de secciones para la paginación (ej. 4)
         $totalSections = count($this->sections);
 
-        // Retorna la vista del componente, pasándole las variables necesarias
         return view('livewire.analisis-fodae', [
             'currentSectionName' => $currentSectionName,
             'currentQuestions' => $currentQuestions,
@@ -314,8 +309,7 @@ class AnalisisFodae extends Component
     }
 
     /**
-     * Método para avanzar a la siguiente sección del análisis FODA.
-     * Incrementa el índice de la sección actual, si no es la última.
+     * Avanzar a la siguiente sección
      */
     public function nextPage()
     {
@@ -325,8 +319,7 @@ class AnalisisFodae extends Component
     }
 
     /**
-     * Método para regresar a la sección anterior del análisis FODA.
-     * Decrementa el índice de la sección actual, si no es la primera.
+     * Regresar a la sección anterior
      */
     public function previousPage()
     {
@@ -336,20 +329,143 @@ class AnalisisFodae extends Component
     }
 
     /**
-     * Método final para procesar y/o guardar las respuestas del análisis FODA.
-     * Este método se llama cuando el usuario hace clic en "Enviar" en la última sección.
+     * Método para procesar y guardar las respuestas del análisis FODA
      */
     public function terminarFoda()
     {
-        $this->fodaCompleted = true;
+        try {
+            // Guardar las respuestas en la base de datos
+            $this->guardarFoda();
+            
+            // Mostrar mensaje de éxito
+            session()->flash('info', 'Análisis FODA guardado exitosamente.');
+            
+            // Cambiar a la vista de resultados
+            $this->fodaCompleted = true;
+            
+            // Agregar dispatch para debugging
+            $this->dispatch('foda-completado');
+            
+        } catch (\Exception $e) {
+            // Log del error para debugging
+            Log::error('Error al guardar FODA: ' . $e->getMessage());
+            
+            // Mostrar mensaje de error al usuario
+            session()->flash('error', 'Hubo un error al guardar el análisis. Por favor, inténtalo nuevamente.');
+            
+            // Debugging adicional
+            dd('Error:', $e->getMessage(), 'Respuestas:', $this->answers);
+        }
     }
 
+    /**
+     * Método separado para salir/redirigir
+     */
+    public function salirDelFoda()
+    {
+        return redirect()->route('cuaderno.actividades');
+    }
+
+    /**
+     * Guardar las respuestas en la base de datos
+     */
+    private function guardarFoda()
+{
+    // Procesar las respuestas para cada sección
+    $fortalezas = $this->procesarRespuestas('Fortalezas');
+    $oportunidades = $this->procesarRespuestas('Oportunidades');
+    $debilidades = $this->procesarRespuestas('Debilidades');
+    $amenazas = $this->procesarRespuestas('Amenazas');
+
+    // Buscar si ya existe un registro para este tutorado
+    $fodaExistente = Foda::where('idCuentaTutorado', $this->idCuentaTutorado)->first();
+
+    if ($fodaExistente) {
+        // Actualizar el registro existente
+        $fodaExistente->update([
+            'fortaleza' => $fortalezas,
+            'oportunidad' => $oportunidades,
+            'debilidad' => $debilidades,
+            'amenazas' => $amenazas,
+        ]);
+    } else {
+        // Crear un nuevo registro si no existe
+        Foda::create([
+            'fortaleza' => $fortalezas,
+            'oportunidad' => $oportunidades,
+            'debilidad' => $debilidades,
+            'amenazas' => $amenazas,
+            'idCuentaTutorado' => $this->idCuentaTutorado
+        ]);
+    }
+}
+
+    /**
+     * Procesar las respuestas de una sección específica
+     */
+    private function procesarRespuestas($seccion)
+    {
+        $respuestas = [];
+        
+        if (isset($this->answers[$seccion])) {
+            foreach ($this->answers[$seccion] as $preguntaIndex => $opciones) {
+                if (!empty($opciones)) {
+                    $pregunta = $this->questions[$seccion][$preguntaIndex]['question'];
+                    $respuestas[] = $pregunta . ': ' . implode(', ', $opciones);
+                }
+            }
+        }
+        
+        return implode(' | ', $respuestas);
+    }
+
+    /**
+     * Reiniciar el formulario para un nuevo análisis
+     */
     public function salir()
     {
-        $this->fodaCompleted = false; // Por ejemplo, volver al inicio del formulario
+        $this->fodaCompleted = false;
         $this->currentSectionIndex = 0;
-        $this->answers = []; // Limpiar respuestas para un nuevo intento
-        $this->mount(); // Re-inicializar respuestas
-        // return redirect()->to('/'); // O redirigir a una ruta
+        $this->answers = [];
+        $this->mount($this->idCuentaTutorado); // Re-inicializar respuestas
+    }
+
+    /**
+     * Método para obtener un resumen de las respuestas (útil para debugging)
+     */
+    public function getResumenRespuestas()
+    {
+        $resumen = [];
+        
+        foreach ($this->sections as $seccion) {
+            $resumen[$seccion] = $this->procesarRespuestas($seccion);
+        }
+        
+        return $resumen;
+    }
+
+    /**
+     * Validar que al menos una opción esté seleccionada por sección
+     */
+    public function validarSeccionActual()
+    {
+        $seccionActual = $this->sections[$this->currentSectionIndex];
+        $tieneRespuestas = false;
+        
+        if (isset($this->answers[$seccionActual])) {
+            foreach ($this->answers[$seccionActual] as $respuesta) {
+                if (!empty($respuesta)) {
+                    $tieneRespuestas = true;
+                    break;
+                }
+            }
+        }
+        
+        if (!$tieneRespuestas) {
+            session()->flash('warning', 'Por favor selecciona al menos una opción antes de continuar.');
+            return false;
+        }
+        
+        return true;
     }
 }

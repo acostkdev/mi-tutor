@@ -35,10 +35,8 @@ class MiInformacionEEditar extends Component
 
     public function mount()
     {
-         // 🔑 Obtener la CURP desde la sesión del usuario logueado
     $curp = session('curp');
 
-    // ⚠️ Validar que la CURP esté en sesión
     if (!$curp) {
         abort(403, 'No hay CURP en la sesión. Por favor inicia sesión.');
     }
@@ -71,10 +69,8 @@ class MiInformacionEEditar extends Component
 {
     $this->validate();
 
-       // 🔑 Obtener la CURP desde la sesión del usuario logueado
     $curp = session('curp');
 
-    // ⚠️ Validar que la CURP esté en sesión
     if (!$curp) {
         abort(403, 'No hay CURP en la sesión. Por favor inicia sesión.');
     }

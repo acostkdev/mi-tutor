@@ -50,17 +50,17 @@
                         </label>
                         {{-- Contenedor de opciones: Grid para organizar las respuestas en 1 o 2 columnas --}}
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pl-4">
-                            @foreach ($qData['options'] as $option)
+                            @foreach ($qData['options'] as $optionIndex => $option)
                                 <div class="flex items-center">
                                     {{-- Checkbox para selección múltiple --}}
                                     <input type="checkbox"
-                                        id="question_{{ $currentSectionIndex }}_{{ $index }}_option_{{ Str::slug($option) }}"
-                                        wire:model.live="answers.{{ $currentSectionName }}.{{ $index }}"
+                                        id="question_{{ $currentSectionIndex }}_{{ $index }}_option_{{ $optionIndex }}"
+                                        wire:model.live="answers.{{ $currentSectionName }}.{{ $index }}.{{ $optionIndex }}"
                                         value="{{ $option }}"
                                         class="form-checkbox h-5 w-5 text-red-600 rounded focus:ring-red-500">
                                     {{-- Etiqueta del checkbox, vinculada al ID del input para accesibilidad --}}
                                     <label
-                                        for="question_{{ $currentSectionIndex }}_{{ $index }}_option_{{ Str::slug($option) }}"
+                                        for="question_{{ $currentSectionIndex }}_{{ $index }}_option_{{ $optionIndex }}"
                                         class="ml-2 text-gray-700">
                                         {{ $option }}
                                     </label>
@@ -91,10 +91,10 @@
                     </button>
                 @else
                     {{-- Botón "Enviar" en la última sección --}}
-                    <button wire:click="terminarFoda"
-                        class="px-6 py-2 bg-custom-blue text-white rounded-md transition duration-200 ease-in-out">
-                        Terminar
-                    </button>
+                   <button wire:click="terminarFoda"
+    class="px-6 py-2 bg-custom-blue text-white rounded-md transition duration-200 ease-in-out">
+    Terminar
+</button>
                 @endif
             </div>
 
@@ -141,19 +141,28 @@
                     class="p-4 rounded-lg shadow-md bg-white text-left h-48 overflow-y-auto w-full max-w-sm md:w-auto mb-4 md:mb-0 md:col-span-1 md:mr-36">
                     <h3 class="font-bold text-gray-800 mb-2">Fortalezas</h3>
                     @php
-                        $fortalezasPresentes =
-                            isset($answers['Fortalezas']) && count(array_filter($answers['Fortalezas'])) > 0;
+                        $fortalezasPresentes = false;
+                        if (isset($answers['Fortalezas'])) {
+                            foreach ($answers['Fortalezas'] as $pregunta) {
+                                if (is_array($pregunta) && count(array_filter($pregunta)) > 0) {
+                                    $fortalezasPresentes = true;
+                                    break;
+                                }
+                            }
+                        }
                     @endphp
                     @if ($fortalezasPresentes)
                         <ul class="list-none text-gray-700">
                             @foreach ($answers['Fortalezas'] as $qIndex => $selectedOptions)
-                                @if (!empty($selectedOptions))
+                                @if (is_array($selectedOptions) && count(array_filter($selectedOptions)) > 0)
                                     <li class="font-semibold mt-2 text-sm">
                                         {{ $questions['Fortalezas'][$qIndex]['question'] ?? 'Pregunta Desconocida' }}
                                     </li>
                                     <ul class="list-disc list-inside ml-4 text-xs text-gray-600">
-                                        @foreach ($selectedOptions as $option)
-                                            <li>{{ $option }}</li>
+                                        @foreach ($selectedOptions as $optionIndex => $isSelected)
+                                            @if ($isSelected)
+                                                <li>{{ $questions['Fortalezas'][$qIndex]['options'][$optionIndex] }}</li>
+                                            @endif
                                         @endforeach
                                     </ul>
                                 @endif
@@ -169,19 +178,28 @@
                     class="p-4 rounded-lg shadow-md bg-white text-left h-48 overflow-y-auto w-full max-w-sm md:w-auto mb-4 md:mb-0 md:col-span-1 md:ml-36">
                     <h3 class="font-bold text-gray-800 mb-2">Amenazas</h3>
                     @php
-                        $amenazasPresentes =
-                            isset($answers['Amenazas']) && count(array_filter($answers['Amenazas'])) > 0;
+                        $amenazasPresentes = false;
+                        if (isset($answers['Amenazas'])) {
+                            foreach ($answers['Amenazas'] as $pregunta) {
+                                if (is_array($pregunta) && count(array_filter($pregunta)) > 0) {
+                                    $amenazasPresentes = true;
+                                    break;
+                                }
+                            }
+                        }
                     @endphp
                     @if ($amenazasPresentes)
                         <ul class="list-none text-gray-700">
                             @foreach ($answers['Amenazas'] as $qIndex => $selectedOptions)
-                                @if (!empty($selectedOptions))
+                                @if (is_array($selectedOptions) && count(array_filter($selectedOptions)) > 0)
                                     <li class="font-semibold mt-2 text-sm">
                                         {{ $questions['Amenazas'][$qIndex]['question'] ?? 'Pregunta Desconocida' }}
                                     </li>
                                     <ul class="list-disc list-inside ml-4 text-xs text-gray-600">
-                                        @foreach ($selectedOptions as $option)
-                                            <li>{{ $option }}</li>
+                                        @foreach ($selectedOptions as $optionIndex => $isSelected)
+                                            @if ($isSelected)
+                                                <li>{{ $questions['Amenazas'][$qIndex]['options'][$optionIndex] }}</li>
+                                            @endif
                                         @endforeach
                                     </ul>
                                 @endif
@@ -220,19 +238,28 @@
                     class="p-4 rounded-lg shadow-md bg-white text-left h-48 overflow-y-auto w-full max-w-sm md:w-auto mb-4 md:mb-0 md:col-span-1 md:mr-36">
                     <h3 class="font-bold text-gray-800 mb-2">Oportunidades</h3>
                     @php
-                        $oportunidadesPresentes =
-                            isset($answers['Oportunidades']) && count(array_filter($answers['Oportunidades'])) > 0;
+                        $oportunidadesPresentes = false;
+                        if (isset($answers['Oportunidades'])) {
+                            foreach ($answers['Oportunidades'] as $pregunta) {
+                                if (is_array($pregunta) && count(array_filter($pregunta)) > 0) {
+                                    $oportunidadesPresentes = true;
+                                    break;
+                                }
+                            }
+                        }
                     @endphp
                     @if ($oportunidadesPresentes)
                         <ul class="list-none text-gray-700">
                             @foreach ($answers['Oportunidades'] as $qIndex => $selectedOptions)
-                                @if (!empty($selectedOptions))
+                                @if (is_array($selectedOptions) && count(array_filter($selectedOptions)) > 0)
                                     <li class="font-semibold mt-2 text-sm">
                                         {{ $questions['Oportunidades'][$qIndex]['question'] ?? 'Pregunta Desconocida' }}
                                     </li>
                                     <ul class="list-disc list-inside ml-4 text-xs text-gray-600">
-                                        @foreach ($selectedOptions as $option)
-                                            <li>{{ $option }}</li>
+                                        @foreach ($selectedOptions as $optionIndex => $isSelected)
+                                            @if ($isSelected)
+                                                <li>{{ $questions['Oportunidades'][$qIndex]['options'][$optionIndex] }}</li>
+                                            @endif
                                         @endforeach
                                     </ul>
                                 @endif
@@ -248,19 +275,28 @@
                     class="p-4 rounded-lg shadow-md bg-white text-left h-48 overflow-y-auto w-full max-w-sm md:w-auto md:col-span-1 md:ml-36">
                     <h3 class="font-bold text-gray-800 mb-2">Debilidades</h3>
                     @php
-                        $debilidadesPresentes =
-                            isset($answers['Debilidades']) && count(array_filter($answers['Debilidades'])) > 0;
+                        $debilidadesPresentes = false;
+                        if (isset($answers['Debilidades'])) {
+                            foreach ($answers['Debilidades'] as $pregunta) {
+                                if (is_array($pregunta) && count(array_filter($pregunta)) > 0) {
+                                    $debilidadesPresentes = true;
+                                    break;
+                                }
+                            }
+                        }
                     @endphp
                     @if ($debilidadesPresentes)
                         <ul class="list-none text-gray-700">
                             @foreach ($answers['Debilidades'] as $qIndex => $selectedOptions)
-                                @if (!empty($selectedOptions))
+                                @if (is_array($selectedOptions) && count(array_filter($selectedOptions)) > 0)
                                     <li class="font-semibold mt-2 text-sm">
                                         {{ $questions['Debilidades'][$qIndex]['question'] ?? 'Pregunta Desconocida' }}
                                     </li>
                                     <ul class="list-disc list-inside ml-4 text-xs text-gray-600">
-                                        @foreach ($selectedOptions as $option)
-                                            <li>{{ $option }}</li>
+                                        @foreach ($selectedOptions as $optionIndex => $isSelected)
+                                            @if ($isSelected)
+                                                <li>{{ $questions['Debilidades'][$qIndex]['options'][$optionIndex] }}</li>
+                                            @endif
                                         @endforeach
                                     </ul>
                                 @endif

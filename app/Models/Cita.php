@@ -13,6 +13,7 @@ class Cita extends Model
         'fechaCita',
         'idCuentaTutorado',
         'tipo',
+        'canalizacion',
         'resultados',
         'descripcion'
     ];

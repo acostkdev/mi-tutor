@@ -22,6 +22,7 @@ class Vida extends Model
         'fechaHitoCuatro',
         'hitoCinco',
         'fechaHitoCinco',
+        'idCuentaTutorado'
     ];
 
     public function tutorado()  {

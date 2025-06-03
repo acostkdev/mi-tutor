@@ -34,7 +34,14 @@
                 Si usted ya realizó el examen de vocación, aquí podrá ver sus resultados y se muestran posibles áreas de interés.
             </p>
             <div class="text-right">
-                <button onclick="window.location='{{ route('examenv.resultados') }}'"
+@if ($examen && !is_null($examen->carrerasRecomendadas) && $examen->carrerasRecomendadas !== '')
+    <a href="{{ route('examenv.resultados') }}"
+       class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 py-1 text-sm rounded">
+        Consultar
+    </a>
+@else
+@endif
+                <button onclick="window.location='{{ route('examenv.resultados') }}'" 
                     class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 py-1 text-sm rounded">
                     Consultar
                 </button>

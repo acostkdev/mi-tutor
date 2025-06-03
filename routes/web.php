@@ -6,6 +6,40 @@ use App\Livewire\MiInformacionE;
 use App\Livewire\MiInformacionEEditar;
 use App\Livewire\LoginForm;
 use App\Http\Middleware\RemoveUserIdFromSession;
+use App\Livewire\ExamenvPreguntas;
+use App\Livewire\ExamenvResultados;
+use App\Models\ExamenVocacional;
+use App\Models\Tutorado;
+
+Route::get('/examenv-preguntas', ExamenvPreguntas::class)
+    ->middleware('auth')
+    ->name('examenv.preguntas');
+
+
+Route::get('/examenv-resultados', function () {
+    $curp = session('curp');
+    
+    if (!$curp) {
+        return view('livewire.error-view')->with('error', 'Sesión no válida');
+    }
+
+    $tutorado = Tutorado::where('curp', $curp)->first();
+    
+    if (!$tutorado) {
+        return view('livewire.error-view')->with('error', 'Tutorado no encontrado');
+    }
+
+    $fieldKey = $tutorado->idCuentaTutorado ?? $tutorado->idCuenta;
+    $examen = ExamenVocacional::where('idCuentaTutorado', $fieldKey)->first();
+    
+    if (!$examen) {
+        return view('livewire.error-view')->with('error', 'Examen no encontrado');
+    }
+
+    return view('dashboard-examenv-resultados', compact('examen'));
+})->name('examenv.resultados');
+
+
 
 Route::get('/', function () {
     return view('welcome');
@@ -32,9 +66,6 @@ Route::get('/examenv-preguntas', function () {
     return view('dashboard-examenv-preguntas');
 })->name('examenv.preguntas');
 
-Route::get('/examenv-resultados', function () {
-    return view('dashboard-examenv-resultados');
-})->name('examenv.resultados');
 
 Route::get('/cuaderno-actividades', function () {
     return view('dashboard-cuaderno-actividades');
