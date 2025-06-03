@@ -2,19 +2,20 @@
 
 namespace App\Livewire;
 
-use App\Models\CicloEscolar;
-use App\Models\Grupo;
-use App\Models\Tutor;
 use Livewire\Component;
+use App\Models\Tutor;
+use App\Models\Grupo;
+use App\Models\CicloEscolar;
 
 
 
 class TutorActividadesConsultaCard extends Component
 {
-    public $grupo;
-    public $ciclo;
     public $grupos;
     public $ciclos;
+    public $grupo;
+    public $ciclo;
+
 
     public function guardar()
     {

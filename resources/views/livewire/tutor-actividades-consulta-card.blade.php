@@ -14,15 +14,15 @@
                     class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                     <option value="">Seleccione el grupo</option>
                     @foreach ($grupos as $grupo)
-                        <option value="{{ $grupo->idGrupo }}">{{ $grupo->letra }}</option>
+                        <option value="{{$grupo->idGrupo}} ">{{$grupo->letra}}</option>
                     @endforeach
                 </select>
                 <label for="ciclo" class="block text-sm font-medium text-gray-700">Ciclo Escolar</label>
                 <select id="ciclo" wire:model="ciclo"
                     class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
-                    <option value="">Seleccione el ciclo escolar</option>
-                    @foreach ($ciclos as $c)
-                        <option value="{{ $c->idCicloEscolar }}">{{ $c->ciclo }} - {{ $c->year }}</option>
+                    <option value="">Ciclo Escolar</option>
+                    @foreach ($ciclos as $ciclo)
+                        <option value="{{ $ciclo->idCicloEscolar }}">{{ $ciclo->ciclo }} - {{ $ciclo->year }}</option>
                     @endforeach
                 </select>
             </div>
@@ -30,7 +30,7 @@
             <div class="text-right">
                 <button wire:click="guardar"
                     class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 w-full sm:w-auto">
-                    Seleccionar
+                    Guardar
                 </button>
             </div>
         </div>

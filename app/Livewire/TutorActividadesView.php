@@ -2,22 +2,24 @@
 
 namespace App\Livewire;
 
-use App\Models\ExamenVocacional;
-use App\Models\Foda;
-use App\Models\Lectura;
-use App\Models\Tutorado;
-use App\Models\Vida;
 use Livewire\Component;
+use App\Models\Tutorado;
+use App\Models\Foda;
+use App\Models\Vida;
+use App\Models\Lectura;
+use App\Models\ExamenVocacional;
 
 class TutorActividadesView extends Component
 {
     //Ahi le adaptas, asi le puse nomas para calar
-    public $actividades;
-    public $grupoId;
 
     // CAMBIA A LOS FILTROS CORRECTOS
     public $filterByCareer = '';
     public $filterByStatus = '';
+
+    public $grupoId;
+    public $actividades;
+    public $actividad;
 
 
     public function evaluateLevel($cant, $total)
@@ -30,10 +32,14 @@ class TutorActividadesView extends Component
             return 'TERMINADO';
         }
     }
+    public function verDetalles($numeroActividad)
+    {
+
+        return redirect()->route('tutor.actividades.banco.mostrar', ['numeroActividad' => $numeroActividad,'grupoId' => $this->grupoId]);
+    }
     public function mount($grupoId)
     {
         $this->grupoId = $grupoId;
-
         $tutorados = Tutorado::where('idGrupo', $this->grupoId)->get();
         $cantFodas = 0;
         $cantLineas = 0;
@@ -73,25 +79,25 @@ class TutorActividadesView extends Component
                 'numero' => '01',
                 'nombre' => 'Comprensión Lectora',
                 'tipo' => 'Capacidades',
-                'terminado' => $this->evaluateLevel($cantLecturas,$tutorados->count()),
+                'terminado' => $this->evaluateLevel($cantLecturas, $tutorados->count()),
             ],
             (object)[
                 'numero' => '02',
                 'nombre' => 'Análisis FODA',
                 'tipo' => 'Autoconocimiento',
-                'terminado' => $this->evaluateLevel($cantFodas,$tutorados->count()),
+                'terminado' => $this->evaluateLevel($cantFodas, $tutorados->count()),
             ],
             (object)[
                 'numero' => '03',
                 'nombre' => 'Línea de Vida',
                 'tipo' => 'Autoconocimiento',
-                'terminado' => $this->evaluateLevel($cantLineas,$tutorados->count()),
+                'terminado' => $this->evaluateLevel($cantLineas, $tutorados->count()),
             ],
             (object)[
                 'numero' => '04',
                 'nombre' => 'Examen Vocacional',
                 'tipo' => 'Autoconocimiento',
-                'terminado' => $this->evaluateLevel($cantExamenes,$tutorados->count()),
+                'terminado' => $this->evaluateLevel($cantExamenes, $tutorados->count()),
             ],
         ]);
     }

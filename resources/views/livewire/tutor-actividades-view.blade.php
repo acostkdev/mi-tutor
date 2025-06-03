@@ -1,10 +1,6 @@
 <div class="w-full">
     {{-- Poner foreach activi --}}
     <div class="flex flex-col items-center">
-        <div class="px-4 py-6 w-[70%] lg:w-[50%] mx-auto">
-            
-        </div>
-
         @foreach ($actividades as $actividad)
             <div
                 class="bg-white w-[70%] p-4 rounded-lg shadow-md flex flex-col md:flex-row items-center justify-between gap-4 md:gap-8 my-[1px]">
@@ -44,7 +40,7 @@
                     </div>
 
                     {{-- Botón "Ver más" --}}
-                    <button wire:click="verDetalles"
+                    <button wire:click="verDetalles({{ $actividad->numero }})"
                         class="px-5 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-75 flex-shrink-0 w-full sm:w-auto">
                         Ver más
                     </button>
