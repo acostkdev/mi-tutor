@@ -6,6 +6,8 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\Storage;
+
 
 
 class UserController extends Controller
@@ -89,7 +91,42 @@ class UserController extends Controller
     }
 
 
+    public function updateProfile(Request $request)
+{
+    $user = $request->user();
 
+    // Si el usuario no tiene relación con un tutor, abortar
+    if (!$user->tutor) {
+        return response()->json(['error' => 'Este usuario no tiene un perfil de tutor'], 404);
+    }
+
+    $validated = $request->validate([
+        'nombres' => 'required|string|max:100',
+        'apellidoPaterno' => 'required|string|max:100',
+        'apellidoMaterno' => 'required|string|max:100',
+        'fechaNacimiento' => 'nullable|date',
+        'genero' => 'nullable|string',
+        'telefono' => 'nullable|string',
+        'estadoCivil' => 'nullable|string',
+        'email' => 'required|email',
+        'municipio' => 'nullable|string',
+        'estado' => 'nullable|string',
+        'calleYnumero' => 'nullable|string',
+        'codigoPostal' => 'nullable|string',
+        'colonia' => 'nullable|string',
+        'foto' => 'nullable|image|max:2048',
+    ]);
+
+    // Si subió nueva foto
+    if ($request->hasFile('foto')) {
+        $path = $request->file('foto')->store('perfiles', 'public');
+        $validated['fotoPerfil'] = Storage::url($path); // campo real en la tabla `tutores`
+    }
+
+    $user->tutor->update($validated);
+
+    return response()->json($user->load('tutor'));
+}
 
 
     /**
