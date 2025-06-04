@@ -17,7 +17,8 @@ class AlexisCitas extends Seeder
         for ($i=0; $i < 10; $i++) {
                 Cita::create([
                 'fechaCita' => Carbon::create(2025,random_int(5,7),rand(1,30)),
-                'idCuentaTutorado' => 2,
+                'idCuentaTutorado' => random_int(1,30),
+                'descripcion' => 'Example',
                 'canalizacion' => fake()->randomElement(['Psicologia','Enfermeria']),
             ]);
         }
