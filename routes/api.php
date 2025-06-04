@@ -13,6 +13,7 @@ use App\Http\Controllers\VidaController;
 use App\Http\Controllers\ExamenVocacionalController;
 use App\Http\Controllers\LecturaController;
 use App\Http\Controllers\TutorController;
+use App\Http\Controllers\CuadernoActividadesApiController; // Importa el NUEVO controlador
 
 use Illuminate\Validation\ValidationException;
 use Illuminate\Http\Request;
@@ -27,6 +28,7 @@ Route::apiResource('users', UserController::class);
 //RUTA PARA LOGIN
 Route::post('/loginUser', [UserController::class, 'login'])->name('users.login');
 
+Route::get('/tutorados/{tutoradoId}/actividades', [CuadernoActividadesApiController::class, 'getActividadesPorTutorado']);
 
 // Ruta de prueba para verificar que la API funciona
 Route::get('/test', function () {
@@ -77,7 +79,6 @@ Route::middleware('auth:sanctum')->group(function () {
 });
 
 
-
 // Rutas API KuriZd
 
 //Rutas para grupos
@@ -115,13 +116,29 @@ Route::put('/foda/{id}', [FodaController::class, 'update']);
 Route::delete('/foda/{id}', [FodaController::class, 'destroy']);
 Route::get('/foda/tutorado/{idCuentaTutorado}', [FodaController::class, 'porTutorado']);
 
-//Linea de Vida
+// Rutas existentes de Linea de Vida (mantener para tus amigos/admin)
 Route::get('/vida', [VidaController::class, 'index']);
 Route::post('/vida', [VidaController::class, 'store']);
 Route::get('/vida/{id}', [VidaController::class, 'show']);
-Route::get('/vida/tutorado/{idCuentaTutorado}', [VidaController::class, 'porTutorado']);
 Route::put('/vida/{id}', [VidaController::class, 'update']);
 Route::delete('/vida/{id}', [VidaController::class, 'destroy']);
+// **Rutas NUEVAS para tu frontend React (usando '/analisis-fodae')**
+// Estas son las rutas que AnalisisFodae.jsx espera.
+// Asegúrate de que ambas líneas estén presentes y escritas exactamente así.
+Route::get('/analisis-fodae/tutorado/{idCuentaTutorado}', [FodaController::class, 'porTutorado']); // <-- ESTA ES LA RUTA GET QUE ESTÁ FALLANDO
+Route::post('/analisis-fodae/upsert', [FodaController::class, 'upsert']); // <-- Y esta es la ruta POST para guardar/actualizar
+
+
+// **IMPORTANTE:** Esta es la ruta para obtener por tutorado que React está llamando actualmente.
+// ASEGÚRATE que esta ruta exista y que el método 'porTutorado' en VidaController
+// devuelva `response()->json($vida, 200);` como te indiqué.
+Route::get('/vida/tutorado/{idCuentaTutorado}', [VidaController::class, 'porTutorado']); // <-- Esta ya la tienes
+
+// **NUEVAS RUTAS para tu frontend React (usando 'linea-vida' y 'upsert')**
+// Esto es para que tu componente LineaVida.jsx pueda usar '/api/linea-vida/...'
+// y no interfiera con '/api/vida/...' que tus amigos están usando.
+Route::get('/linea-vida/tutorado/{idCuentaTutorado}', [VidaController::class, 'porTutorado']);
+Route::post('/linea-vida/upsert', [VidaController::class, 'upsert']);
 
 //Exam Vocacional
 Route::get('/examenes-vocacionales', [ExamenVocacionalController::class, 'index']);
