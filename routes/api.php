@@ -73,28 +73,35 @@ Route::middleware('auth:sanctum')->group(function () {
 
 
 // Rutas API KuriZd
+
+//Rutas para grupos
 Route::apiResource('grupos', GrupoController::class);
 
+//Rutas para Tutorados
 Route::apiResource('tutorados', TutoradoController::class);
 Route::get('/grupos/{idGrupo}/tutorados', [TutoradoController::class, 'porGrupo']);
 
+//Rutas para Asistencias
 Route::get('/asistencias', [AsistenciaController::class, 'index']);
 Route::post('/asistencias', [AsistenciaController::class, 'store']);
 Route::get('/asistencias/{idCuentaTutorado}', [AsistenciaController::class, 'showPorTutorado']);
 Route::delete('/asistencias/{idCuentaTutorado}/{fecha}', [AsistenciaController::class, 'destroy']);
 Route::get('/asistencias-fechas', [AsistenciaController::class, 'fechasUnicas']);
 Route::get('/asistencias/grupo/{idGrupo}', [AsistenciaController::class, 'porGrupo']);
+Route::post('/asistencias-fechas', [AsistenciaController::class, 'crearFecha']);
 
-
+//Rutas para Ciclos Escolares
 Route::apiResource('ciclos-escolares', CicloEscolarController::class);
 
-
+//Rutas para Citas
 Route::apiResource('citas', CitaController::class);
 Route::get('/citas/tutorado/{id}', [CitaController::class, 'porTutorado']);
 Route::get('/citas/grupo/{idGrupo}', [CitaController::class, 'porGrupo']);
 
-// Rutas de actividades
 
+// Rutas para Actividades
+
+//FODA
 Route::get('/foda', [FodaController::class, 'index']);
 Route::post('/foda', [FodaController::class, 'store']);
 Route::get('/foda/{id}', [FodaController::class, 'show']);
@@ -102,6 +109,7 @@ Route::put('/foda/{id}', [FodaController::class, 'update']);
 Route::delete('/foda/{id}', [FodaController::class, 'destroy']);
 Route::get('/foda/tutorado/{idCuentaTutorado}', [FodaController::class, 'porTutorado']);
 
+//Linea de Vida
 Route::get('/vida', [VidaController::class, 'index']);
 Route::post('/vida', [VidaController::class, 'store']);
 Route::get('/vida/{id}', [VidaController::class, 'show']);
@@ -109,6 +117,7 @@ Route::get('/vida/tutorado/{idCuentaTutorado}', [VidaController::class, 'porTuto
 Route::put('/vida/{id}', [VidaController::class, 'update']);
 Route::delete('/vida/{id}', [VidaController::class, 'destroy']);
 
+//Exam Vocacional
 Route::get('/examenes-vocacionales', [ExamenVocacionalController::class, 'index']);
 Route::post('/examenes-vocacionales', [ExamenVocacionalController::class, 'store']);
 Route::get('/examenes-vocacionales/{id}', [ExamenVocacionalController::class, 'show']);
@@ -116,6 +125,7 @@ Route::get('/examenes-vocacionales/tutorado/{idCuentaTutorado}', [ExamenVocacion
 Route::put('/examenes-vocacionales/{id}', [ExamenVocacionalController::class, 'update']);
 Route::delete('/examenes-vocacionales/{id}', [ExamenVocacionalController::class, 'destroy']);
 
+//Comprencion lectora
 Route::get('/lectura', [LecturaController::class, 'index']);
 Route::post('/lectura', [LecturaController::class, 'store']);
 Route::get('/lectura/{id}', [LecturaController::class, 'show']);
@@ -123,6 +133,7 @@ Route::get('/lectura/tutorado/{idCuentaTutorado}', [LecturaController::class, 'p
 Route::put('/lectura/{id}', [LecturaController::class, 'update']);
 Route::delete('/lectura/{id}', [LecturaController::class, 'destroy']);
 
+//Rutas para Tutores
 Route::apiResource('tutores', TutorController::class);
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user()->load('tutor.grupo');

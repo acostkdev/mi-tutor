@@ -64,5 +64,22 @@ class AsistenciaController extends Controller
         })->get();
     }
 
+    public function crearFecha(Request $request)
+    {
+        $fecha = $request->validate([
+            'fecha' => 'required|date|unique:asistencias,asistencia',
+        ])['fecha'];
+
+        // Insertar una asistencia dummy con fecha única (para registrar la fecha)
+        DB::table('asistencias')->insert([
+            'idCuentaTutorado' => -1, // o algún valor que nunca se relacione con un tutorado real
+            'asistencia' => $fecha,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return response()->json(['message' => 'Fecha registrada'], 201);
+    }
+
 
 }
