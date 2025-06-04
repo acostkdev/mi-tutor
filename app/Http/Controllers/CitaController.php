@@ -17,10 +17,9 @@ class CitaController extends Controller
         $validated = $request->validate([
             'fechaCita' => 'required|date',
             'idCuentaTutorado' => 'required|exists:tutorados,idCuentaTutorado',
-            'tipo' => 'required|string|max:100',
+            'descripcion' => 'nullable|string|max:1000',
             'canalizacion' => 'nullable|string|max:255',
             'resultados' => 'nullable|string|max:255',
-            'descripcion' => 'nullable|string|max:1000',
         ]);
 
         $cita = Cita::create($validated);
@@ -38,10 +37,9 @@ class CitaController extends Controller
 
         $validated = $request->validate([
             'fechaCita' => 'sometimes|date',
-            'tipo' => 'sometimes|string|max:100',
+            'descripcion' => 'nullable|string|max:1000',
             'canalizacion' => 'nullable|string|max:255',
             'resultados' => 'nullable|string|max:255',
-            'descripcion' => 'nullable|string|max:1000',
         ]);
 
         $cita->update($validated);

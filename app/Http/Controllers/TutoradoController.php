@@ -31,7 +31,38 @@ class TutoradoController extends Controller
 
     public function show($id)
     {
-        return Tutorado::with(['grupo', 'user'])->findOrFail($id);
+        return Tutorado::with(['grupo.tutor', 'user'])->findOrFail($id);
+
+        $foda = \App\Models\Foda::where('idCuentaTutorado', $id)->first();
+        $vida = \App\Models\Vida::where('idCuentaTutorado', $id)->first();
+        $examen = \App\Models\ExamenVocacional::where('idCuentaTutorado', $id)->first();
+        $lectura = \App\Models\Lectura::where('idCuentaTutorado', $id)->first();
+
+    return response()->json([
+        ...$tutorado->toArray(),
+        'tutorAsignado' => optional($tutorado->grupo->tutor)?->nombres
+            ? $tutorado->grupo->tutor->nombres . ' ' . $tutorado->grupo->tutor->apellidoPaterno . ' ' . $tutorado->grupo->tutor->apellidoMaterno
+            : 'Sin tutor asignado',
+        'actividades' => [
+            [
+        'nombre' => 'Comprensión Lectora',
+        'estado' => $lectura ? 'SI' : 'NO',
+        'nivelComprensionLectora' => $lectura?->nivelComprensionLectora,
+    ],
+    [
+        'nombre' => 'FODA',
+        'estado' => $foda ? 'SI' : 'NO',
+    ],
+    [
+        'nombre' => 'Línea de Vida',
+        'estado' => $vida ? 'SI' : 'NO',
+    ],
+    [
+        'nombre' => 'Examen Vocacional',
+        'estado' => $examen ? 'SI' : 'NO',
+    ],
+        ],
+    ]);
     }
 
     public function update(Request $request, $id)
