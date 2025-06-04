@@ -20,7 +20,7 @@ class CuadernoActividades extends Component
 
         if ($curp) {
             $this->tutorado = Tutorado::where('curp', $curp)->first();
-            
+
             if ($this->tutorado) {
                 $this->nombre = $this->tutorado->nombres;
                 $this->cargarEstadoActividades();
@@ -76,7 +76,7 @@ class CuadernoActividades extends Component
     private function verificarEstadoFoda($idCuentaTutorado)
     {
         $foda = Foda::where('idCuentaTutorado', $idCuentaTutorado)->first();
-        
+
         if (!$foda) {
             return [
                 'estado' => 'no_iniciada',
@@ -89,7 +89,7 @@ class CuadernoActividades extends Component
         // Contar campos completados
         $campos = ['fortaleza', 'debilidad', 'oportunidad', 'amenazas'];
         $camposCompletos = 0;
-        
+
         foreach ($campos as $campo) {
             if (!empty($foda->$campo)) {
                 $camposCompletos++;
@@ -125,7 +125,7 @@ class CuadernoActividades extends Component
     private function verificarEstadoVida($idCuentaTutorado)
     {
         $vida = Vida::where('idCuentaTutorado', $idCuentaTutorado)->first();
-        
+
         if (!$vida) {
             return [
                 'estado' => 'no_iniciada',
@@ -180,7 +180,7 @@ class CuadernoActividades extends Component
     private function verificarEstadoLectura($idCuentaTutorado)
     {
         $lectura = Lectura::where('idCuentaTutorado', $idCuentaTutorado)->first();
-        
+
         if (!$lectura) {
             return [
                 'estado' => 'no_iniciada',
