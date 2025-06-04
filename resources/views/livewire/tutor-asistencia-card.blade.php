@@ -1,7 +1,7 @@
-<div class="w-5/6 h-4/5 mt-1 overflow-y-auto flex-shrink-0 flex flex-col items-center">
+<div class="w-5/6 h-full mt-1 overflow-y-auto flex-shrink-0 flex flex-col items-center">
     @foreach ($tutorados as $tutorado)
         <div
-            class="bg-white p-4 rounded-lg shadow-md flex flex-wrap items-center justify-between w-full max-w-[950px] my-[1px]">
+            class=" p-4 rounded-lg shadow-md flex flex-wrap bg-white items-center justify-center sm:justify-between w-full max-w-[950px] my-[1px]">
             <!-- Nombre -->
             <span class="font-semibold text-gray-800 text-base">
                 {{ $tutorado->nombres }} {{ $tutorado->apellidoPaterno }} {{ $tutorado->apellidoMaterno }}

@@ -16,10 +16,12 @@ class TutorActividadesMostrarView extends Component
     public $tutoradosGrupo;
     public $tutoradosActividad;
     public $actividad;
+
     public function render()
     {
         return view('livewire.tutor-actividades-mostrar-view');
     }
+
     public function mount($grupoId, $nAct)
     {
 
@@ -66,20 +68,20 @@ class TutorActividadesMostrarView extends Component
     {
         switch ($this->nAct) {
             case '01': //Comprension
-                return redirect()->route('tutor.actividades.banco.comprension', ['idTutorado' => $idTutorado,'grupoId'=>$this->grupoId,'nAct'=>$this->nAct]);
+                $this->redirectRoute('tutor.actividades.banco.comprension', ['idTutorado' => $idTutorado,'grupoId'=>$this->grupoId,'nAct'=>$this->nAct]);
                 break; //Foda
             case '02':
-                return redirect()->route('tutor.actividades.banco.foda', ['idTutorado' => $idTutorado,'grupoId'=>$this->grupoId,'nAct'=>$this->nAct]);
+                $this->redirectRoute('tutor.actividades.banco.foda', ['idTutorado' => $idTutorado,'grupoId'=>$this->grupoId,'nAct'=>$this->nAct]);
                 break;
             // Agrega más casos según sea necesario
             case '03': //Vida
-                return redirect()->route('tutor.actividades.banco.vida', ['idTutorado' => $idTutorado,'grupoId'=>$this->grupoId,'nAct'=>$this->nAct]);
+                $this->redirectRoute('tutor.actividades.banco.vida', ['idTutorado' => $idTutorado,'grupoId'=>$this->grupoId,'nAct'=>$this->nAct]);
                 break;
             case '04': //Vocaci
-                return redirect()->route('tutor.actividades.banco.examen', ['idTutorado' => $idTutorado,'grupoId'=>$this->grupoId,'nAct'=>$this->nAct]);
+                $this->redirectRoute('tutor.actividades.banco.examen', ['idTutorado' => $idTutorado,'grupoId'=>$this->grupoId,'nAct'=>$this->nAct]);
                 break;
             default:
-                return redirect()->view('login');
+                $this->redirectRoute('login');
         }
     }
 }

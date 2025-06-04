@@ -29,7 +29,7 @@ class AnalisisFodaIndex extends Component
 
     public function goBack(){
 
-        return redirect()->route('tutor.actividades.index', ['idTutorado' => $this->idTutorado,'grupoId'=>$this->grupoId,'nAct'=>$this->nAct]);
+        $this->redirectRoute('tutor.index', ['idTutorado' => $this->idTutorado,'grupoId'=>$this->grupoId,'nAct'=>$this->nAct]);
     }
 
 

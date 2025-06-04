@@ -51,12 +51,11 @@
                     </p>
                 </div>
                 {{-- Contenedor del botón "Consultar" adaptado para responsividad --}}
-                <div class="mt-4 flex justify-center md:justify-end"> {{-- Centra en móvil, a la derecha en md+ --}}
-                    <a href="{{ route('tutor.tutorados.tutorado.necesidad', ['idCuentaTutorado' => $alumno->id]) }}"
-                        class="px-5 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-75 text-center w-full md:w-auto inline-block"
-                        {{-- w-full en móvil, w-auto en md+ --}}>
+                <div class="mt-4 flex justify-center md:justify-end">
+                    <button type="button" wire:click="consultarNecesidad({{ $alumno->id }})"
+                        class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-4 py-2 rounded">
                         Consultar
-                    </a>
+                    </button>
                 </div>
             </div>
         </div>
@@ -68,6 +67,12 @@
                 <div class="bg-[#FFEEEC] text-[#F5A89F] p-2 rounded-full w-max mx-auto sm:mx-0 mb-4 sm:mb-2">
                     <span class="font-semibold text-lg">Actividades</span>
                 </div>
+                @if (session()->has('error'))
+                    <div class="bg-red-50 border border-red-200 text-red-700 px-3 py-1 mb-3 rounded-md w-32 mx-auto"
+                        role="alert">
+                        <p class="text-xs">{{ session('error') }}</p>
+                    </div>
+                @endif
                 {{-- Contenedor con altura máxima y scroll --}}
                 <div class="space-y-3 mt-3 max-h-40 overflow-y-auto">
                     @forelse ($alumno->actividades as $actividad)
@@ -125,7 +130,7 @@
                                 {{-- Botón "Consultar" para CADA ACTIVIDAD --}}
                             </div>
                             <div class="mt-2 sm:mt-0 sm:ml-4 sm:w-fit w-full flex justify-center sm:justify-end">
-                                <button type="button" wire:click="consultarActividad({{$actividad->numero}})"
+                                <button type="button" wire:click="consultarActividad({{ $actividad->numero }})"
                                     class="bg-gray-300 hover:bg-gray-400 text-gray-700 px-4 py-2 rounded">
                                     Consultar
                                 </button>

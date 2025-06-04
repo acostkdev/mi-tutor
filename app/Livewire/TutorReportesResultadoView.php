@@ -17,29 +17,33 @@ class TutorReportesResultadoView extends Component
     public $promAsistencia;
     public $atenciones;
 
-        public function mount($grupoId, $cicloId)
-{
-    $grupo = Grupo::where('idGrupo', $grupoId)->firstOrFail();
-    $ciclo = CicloEscolar::where('idCicloEscolar', $cicloId)->firstOrFail();
+    public function mount($grupoId, $cicloId)
+    {
+        $grupo = Grupo::where('idGrupo', $grupoId)->firstOrFail();
+        $ciclo = CicloEscolar::where('idCicloEscolar', $cicloId)->firstOrFail();
 
-    $this->grupo = 'Grupo ' . $grupo->letra;
-    $this->cicloEscolar = $ciclo->ciclo . ' - ' . $ciclo->year;
-    $this->sesiones = $ciclo->sesiones;
+        $this->grupo = 'Grupo ' . $grupo->letra;
+        $this->cicloEscolar = $ciclo->ciclo . ' - ' . $ciclo->year;
+        $this->sesiones = $ciclo->sesiones;
 
-    $tutorados = Tutorado::where('idGrupo', $grupo->idGrupo)->get();
-    $totalEsperadas = $tutorados->count() * 24;
+        $tutorados = Tutorado::where('idGrupo', $grupo->idGrupo)->get();
+        $totalEsperadas = $tutorados->count() * 24;
 
-    $this->promAsistencia = $totalEsperadas > 0
-        ? round((Asistencia::whereIn('idCuentaTutorado', $tutorados->pluck('idCuentaTutorado'))->count() / $totalEsperadas) * 100, 2)
-        : 0;
+        $this->promAsistencia = $totalEsperadas > 0
+            ? round((Asistencia::whereIn('idCuentaTutorado', $tutorados->pluck('idCuentaTutorado'))->count() / $totalEsperadas) * 100, 2)
+            : 0;
 
-    $this->atenciones = Cita::whereIn('idCuentaTutorado', $tutorados->pluck('idCuentaTutorado'))->count();
-}
+        $this->atenciones = Cita::whereIn('idCuentaTutorado', $tutorados->pluck('idCuentaTutorado'))->count();
+    }
 
 
 
     public function render()
     {
         return view('livewire.tutor-reportes-resultado-view');
+    }
+
+    public function goBack(){
+        $this->redirectRoute('tutor.index');
     }
 }

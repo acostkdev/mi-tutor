@@ -13,18 +13,17 @@ class TutorExamenVocacional extends Component
     public $nAct;
     public $respuestaVocacional;
     public $tutorado;
-    public function mount($idTutorado,$grupoId,$nAct)
+    public function mount($idTutorado, $grupoId, $nAct)
     {
         $this->idTutorado = $idTutorado;
         $this->grupoId = $grupoId;
         $this->nAct = $nAct;
-        $this->respuestaVocacional = ExamenVocacional::where('idCuentaTutorado',$idTutorado)->first();
-        $this->tutorado = Tutorado::where('idCuentaTutorado',$idTutorado)->first();
-
+        $this->respuestaVocacional = ExamenVocacional::where('idCuentaTutorado', $idTutorado)->first();
+        $this->tutorado = Tutorado::where('idCuentaTutorado', $idTutorado)->first();
     }
-    public function goBack(){
-
-        return redirect()->route('tutor.actividades.index', ['idTutorado' => $this->idTutorado,'grupoId'=>$this->grupoId,'nAct'=>$this->nAct]);
+    public function goBack()
+    {
+        $this->redirectRoute('tutor.index', ['idTutorado' => $this->idTutorado, 'grupoId' => $this->grupoId, 'nAct' => $this->nAct]);
     }
     public function render()
     {

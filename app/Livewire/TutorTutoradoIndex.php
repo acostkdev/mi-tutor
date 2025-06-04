@@ -81,26 +81,43 @@ class TutorTutoradoIndex extends Component
             ]),
         ];
     }
-    public function consultarActividad($numeroActividad){
+    public function consultarNecesidad($idCuentaTutorado)
+    {
+        $this->redirectRoute('tutor.tutorados.tutorado.necesidad', $idCuentaTutorado);
+    }
+    public function consultarActividad($numeroActividad)
+    {
         switch ($numeroActividad) {
             case 1:
-                redirect()->route('tutor.actividades.banco.comprension',['idTutorado'=>$this->alumno->id,'grupoId'=>$this->alumno->idGrupo,'nAct'=>$numeroActividad]);
+                if (!(Lectura::where('idCuentaTutorado', $this->alumno->id)->exists())) {
+                    session()->flash('error', 'No realizado');
+                } else
+                    $this->redirectRoute('tutor.actividades.banco.comprension', ['idTutorado' => $this->alumno->id, 'grupoId' => $this->alumno->idGrupo, 'nAct' => $numeroActividad]);
                 break;
             case 2:
                 // Lógica para FODA
-                redirect()->route('tutor.actividades.banco.foda',['idTutorado'=>$this->alumno->id,'grupoId'=>$this->alumno->idGrupo,'nAct'=>$numeroActividad]);
+                if (!(Foda::where('idCuentaTutorado', $this->alumno->id)->exists())) {
+                    session()->flash('error', 'No realizado');
+                } else
+                    $this->redirectRoute('tutor.actividades.banco.foda', ['idTutorado' => $this->alumno->id, 'grupoId' => $this->alumno->idGrupo, 'nAct' => $numeroActividad]);
                 break;
             case 3:
                 // Lógica para Línea de Vida
-                redirect()->route('tutor.actividades.banco.vida',['idTutorado'=>$this->alumno->id,'grupoId'=>$this->alumno->idGrupo,'nAct'=>$numeroActividad]);
+                if (!(Vida::where('idCuentaTutorado', $this->alumno->id)->exists())) {
+                    session()->flash('error', 'No realizado');
+                } else
+                    $this->redirectRoute('tutor.actividades.banco.vida', ['idTutorado' => $this->alumno->id, 'grupoId' => $this->alumno->idGrupo, 'nAct' => $numeroActividad]);
                 break;
             case 4:
                 // Lógica para Examen Vocacional
-                redirect()->route('tutor.actividades.banco.examen',['idTutorado'=>$this->alumno->id,'grupoId'=>$this->alumno->idGrupo,'nAct'=>$numeroActividad]);
+                if (!(ExamenVocacional::where('idCuentaTutorado', $this->alumno->id)->exists())) {
+                    session()->flash('error', 'No realizado');
+                } else
+                    $this->redirectRoute('tutor.actividades.banco.examen', ['idTutorado' => $this->alumno->id, 'grupoId' => $this->alumno->idGrupo, 'nAct' => $numeroActividad]);
                 break;
             default:
                 // Opción no válida
-                redirect()->route('login');
+                $this->redirectRoute('login');
                 break;
         }
     }

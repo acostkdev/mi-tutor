@@ -1,4 +1,5 @@
 <div class="w-full">
+
     <div class="relative mt-32 mb-6 mx-auto w-[80%]">
         <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
             <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
@@ -7,10 +8,11 @@
                     clip-rule="evenodd"></path>
             </svg>
         </div>
-        <input type="search" wire:model.live.debounce.300ms="searchQuery" {{-- Aquí usamos 'searchQuery' --}}
+        <input type="search" wire:model.live.debounce.300ms="search" {{-- Aquí usamos 'search' --}}
             placeholder="Buscar por nombre o carrera..."
             class="w-full pl-10 pr-4 py-2 border border-gray-500 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
     </div>
+
     <div class="flex flex-col items-center">
 
         @foreach ($tutorados as $tutorado)
@@ -84,12 +86,17 @@
                     </div>
 
                     {{-- Botón "Ver más" --}}
-                    <a href="{{ route('tutor.tutorados.tutorado.tutorado', ['idCuentaTutorado' => $tutorado->idCuentaTutorado]) }}"
+                    <button type="button" wire:click="more({{ $tutorado->idCuentaTutorado }})"
                         class="px-5 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-75 flex-shrink-0 w-full sm:w-auto text-center">
                         Ver más
-                    </a>
+                    </button>
                 </div>
             </div>
         @endforeach
+
+        {{-- Aquí se añaden los enlaces de paginación --}}
+        <div class="mt-8 mb-6 mx-auto w-[80%]">
+            {{ $tutorados->links() }}
+        </div>
     </div>
 </div>

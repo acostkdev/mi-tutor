@@ -34,8 +34,7 @@ class TutorActividadesView extends Component
     }
     public function verDetalles($numeroActividad)
     {
-
-        return redirect()->route('tutor.actividades.banco.mostrar', ['numeroActividad' => $numeroActividad,'grupoId' => $this->grupoId]);
+        $this->redirectRoute('tutor.actividades.banco.mostrar', ['numeroActividad' => $numeroActividad,'grupoId' => $this->grupoId]);
     }
     public function mount($grupoId)
     {

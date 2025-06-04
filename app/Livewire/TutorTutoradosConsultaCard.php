@@ -5,16 +5,25 @@ namespace App\Livewire;
 use App\Models\Grupo;
 use App\Models\Tutor;
 use Livewire\Component;
+use Illuminate\Validation\ValidationException;
 
 class TutorTutoradosConsultaCard extends Component
 {
     public $grupo;
 
+    protected $rules = [
+        'grupo' => 'required', // 'grupo' es el nombre de tu propiedad wire:model
+    ];
+
     public function guardar()
     {
-        if ($this->grupo) {
-        return redirect()->route('tutor.tutorados.result', ['grupo' => $this->grupo]);
-    }
+        $this->resetValidation();
+        try {
+            $this->validate();
+            $this->redirectRoute('tutor.tutorados.result', ['grupo' => $this->grupo]);
+        } catch (ValidationException $e) {
+            session()->flash('error', 'Por favor, selecciona un grupo');
+        }
     }
 
     public function render()
@@ -28,4 +37,3 @@ class TutorTutoradosConsultaCard extends Component
         ]);
     }
 }
-

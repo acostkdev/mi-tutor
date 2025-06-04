@@ -6,8 +6,8 @@ use Livewire\Component;
 
 class TutorSidebar extends Component
 {
-    public $activeSection = 'inicio';
-    public $isOpen = false; // Controla si el sidebar está abierto en pantallas pequeñas
+    public $activeSection;
+    public $isOpen; // Controla si el sidebar está abierto en pantallas pequeñas
 
     public function setActiveSection($section)
     {
@@ -22,6 +22,10 @@ class TutorSidebar extends Component
         $this->isOpen = !$this->isOpen;
     }
 
+    public function mount(){
+        $this->activeSection = 'inicio';
+        $this->isOpen = false;
+    }
     public function render()
     {
         return view('livewire.tutor-sidebar');
