@@ -6,9 +6,11 @@ use App\Models\Grupo;
 use App\Models\Tutor;
 use App\Models\Tutorado;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class ListaTutoresTutorados extends Component
 {
+    use WithPagination;
     public $tutores = false;
     public $modalStatus = 'hidden';
     public $modalStatusGrupo = 'hidden';
@@ -20,6 +22,8 @@ class ListaTutoresTutorados extends Component
     public $tutorNuevoGrupo;
     public $tutoradoAsignado;
     public $asignacion;
+    public $search = "";
+    public $rowsPerPage = 10;
 
     public function setTutores($data)
     {
@@ -84,13 +88,20 @@ class ListaTutoresTutorados extends Component
 
     public function render()
     {
-        if(!$this->tutores){
-            $data = Tutor::all();
+
+        if($this->search === ""){
+            if(!$this->tutores){
+                $data = Tutor::all();
+            } else {
+                $data = Tutorado::all();
+            }
         } else {
-            $data = Tutorado::all();
+            if(!$this->tutores){
+                $data = Tutor::where('nombres','ilike','%'. $this->search .'%')->orWhere('apellidoPaterno','ilike','%'. $this->search .'%')->orWhere('apellidoMaterno','ilike','%'. $this->search .'%')->get();
+            } else {
+                $data = Tutorado::where('nombres','ilike','%'. $this->search .'%')->get();
+            }
         }
-
-
 
         return view('livewire.lista-tutores-tutorados',compact('data'));
     }

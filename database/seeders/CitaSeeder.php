@@ -39,6 +39,13 @@ class CitaSeeder extends Seeder
                 'resultados' => 'Concluida',
                 'descripcion' => 'Orientación vocacional',
             ],
+            [
+                'fechaCita' => Carbon::now()->addDays(1)->format('Y-m-d H:i:s'),
+                'idCuentaTutorado' => 6,
+                'canalizacion' => 'Psicologia',
+                'resultados' => 'En atención',
+                'descripcion' => 'Evaluación inicial sobre estrés académico',
+            ],
         ];
 
         foreach ($citas as $cita) {

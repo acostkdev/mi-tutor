@@ -42,9 +42,9 @@
                         <label class="block text-sm font-medium text-gray-700">Género</label>
                         <select wire:model.defer="genero" class="w-full mt-1 rounded-md border-gray-300 shadow-sm">
                             <option value="">Selecciona</option>
-                            <option>Masculino</option>
-                            <option>Femenino</option>
-                            <option>Otro</option>
+                            <option value="M">Masculino</option>
+                            <option value="F">Femenino</option>
+
                         </select>
                         @error('genero') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
                     </div>
@@ -90,8 +90,9 @@
                         <label class="block text-sm font-medium text-gray-700">Estado civil</label>
                         <select wire:model.defer="estadoCivil" class="w-full mt-1 rounded-md border-gray-300 shadow-sm">
                             <option value="">Selecciona</option>
-                            <option>Soltero</option>
-                            <option>Casado</option>
+                            <option value="Soltero/a">Soltero/a</option>
+                            <option value="Casado/a">Casado</option>
+                            <option value="Viudo/a">Viudo/a</option>
                         </select>
                         @error('estadoCivil') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
                     </div>
@@ -111,11 +112,8 @@
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700">Estado</label>
-                        <select wire:model.defer="estado" class="w-full mt-1 rounded-md border-gray-300 shadow-sm">
-                            <option value="">Selecciona</option>
-                            <option>Michoacán</option>
-                            <option>Otro</option>
-                        </select>
+                        <input wire:model.defer="estado" type="text" class="w-full mt-1 rounded-md border-gray-300 shadow-sm">
+
                         @error('estado') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
                     </div>
                     <div>
@@ -155,5 +153,5 @@
             </button>
         </div>
     </form>
-  
+
 </div>
