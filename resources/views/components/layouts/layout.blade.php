@@ -58,7 +58,7 @@
                     </button>
                 </a>
 
-                <a href="{{ route('profile') }}" class="w-full flex justify-center">
+                <a href="{{ route('admin-agregar-user') }}" class="w-full flex justify-center">
                     <button class="flex items-center gap-3 px-4 py-2 text-lg rounded-md transition hover:bg-gray-100">
                         <svg class="h-8 w-8 text-gray-700 group-hover:text-blue-600 cursor-pointer"
                                 xmlns="http://www.w3.org/2000/svg"

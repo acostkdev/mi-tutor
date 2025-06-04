@@ -80,9 +80,10 @@ Route::get('/admin-home-page', function () {
     return view('admin-home-page');
 })->name('admin-home-page');
 
-Route::get('/profile', function () {
-    return view('pages.profile');
-})->name('profile');
+Route::get('/admin-agregar-user', function () {
+    return view('admin-agregar-user');
+})->name('admin-agregar-user');
+
 Route::get('/admin-citas', function () {
     return view('admin-citas-perfil');
 })->name('admin-citas');
