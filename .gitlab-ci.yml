@@ -32,7 +32,6 @@ configure-job:
     - npm run build
     - php artisan key:generate
     - php artisan migrate --seed
-    - php artisan db:seed
     - php artisan storage:link
     - php artisan cache:clear
     - php artisan key:generate --env=testing
