@@ -35,9 +35,14 @@
         <div class="space-y-2">
             <p class="pl-3"><span class="font-medium">Matrícula: {{ $tutorado->idCuentaTutorado }} </span> </p>
             <p class="pl-3"><span class="font-medium">Carrera deseada: {{ $tutorado->carrera }} </span> </p>
+            <p class="pl-3"><span class="font-medium">Razones carrera: {{ $tutorado->razonesCarrera }} </span> </p>
+
             <p class="pl-3">
                 <span class="font-medium">Necesidad especial:</span>
-                <span class="bg-red-100 text-red-600 px-2 py-0.5 rounded text-xs font-semibold">SI/NO</span>
+                <!-- Cambio aquí: usar la variable del componente en lugar del texto estático -->
+                <span class="@if($necesidad_especial === 'SI') bg-red-100 text-red-600 @else bg-red-100 text-red-600 @endif px-2 py-0.5 rounded text-xs font-semibold">
+                    {{ $necesidad_especial }}
+                </span>
             </p>
         </div>
     </div>

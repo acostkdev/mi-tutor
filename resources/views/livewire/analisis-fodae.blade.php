@@ -1,291 +1,200 @@
-<div class="h-fit w-fit">
-    @if (!$fodaCompleted)
-        <div class="bg-white p-6 rounded-lg shadow-lg max-w-lg mx-auto my-8">
-            {{-- Encabezado del Card: Muestra el título de la sección y el progreso --}}
-            <div class="flex justify-between items-center border-b pb-4 mb-6">
-                <div class="bg-custom-blue text-[#fff] p-2 rounded-full w-max mx-auto sm:mx-0 mb-4 sm:mb-2">
-                    <span class="font-semibold text-lg">Análisis FODA ({{ $currentSectionName }})</span>
+<div class="min-h-screen w-full flex flex-col items-center justify-start py-8 px-4">
+    <!-- Encabezado FODA -->
+    <div class="flex items-center space-x-2 bg-[#86A0FE] text-white px-6 py-3 rounded-full shadow-md mb-8">
+        <h2 class="text-xl font-semibold">Análisis FODA</h2>
+    </div>
+
+    <!-- Contenedor principal -->
+    <div class="w-full max-w-5xl flex flex-col items-center">
+        <!-- Versión móvil del círculo FODA -->
+        <div class="block md:hidden w-56 h-56 bg-teal-600 rounded-full flex flex-col items-center justify-center shadow-xl mb-10">
+            <div class="grid grid-cols-2 gap-0 w-full h-full text-white text-center font-bold text-3xl">
+                <div class="flex items-center justify-center relative border-r border-b border-teal-500 p-2">
+                    F
+                    <span class="absolute bottom-2 text-xs font-normal">Fortalezas</span>
                 </div>
-                <span class="text-gray-600">{{ $currentSectionIndex + 1 }} / {{ $totalSections }}</span>
-            </div>
-
-            {{-- Párrafo informativo dinámico según la sección actual --}}
-            <div class="mb-6 text-gray-700 text-sm">
-                @if ($currentSectionName === 'Fortalezas')
-                    <p class="italic">
-                        En esta sección, identifica las **Fortalezas** de tu proyecto o empresa. Piensa en aquellos
-                        atributos internos y positivos que te dan una ventaja competitiva o que haces excepcionalmente
-                        bien.
-                    </p>
-                @elseif ($currentSectionName === 'Oportunidades')
-                    <p class="italic">
-                        Ahora, explora las **Oportunidades**. Son factores externos y positivos que podrías aprovechar
-                        para impulsar tu proyecto. Considera tendencias del mercado, nuevas tecnologías, o cambios en el
-                        entorno que beneficien.
-                    </p>
-                @elseif ($currentSectionName === 'Debilidades')
-                    <p class="italic">
-                        Es momento de analizar tus **Debilidades**. Son los atributos internos y negativos de tu
-                        proyecto o empresa que limitan tu capacidad. Reflexiona sobre lo que podrías mejorar o las áreas
-                        donde eres vulnerable.
-                    </p>
-                @elseif ($currentSectionName === 'Amenazas')
-                    <p class="italic">
-                        Finalmente, identifica las **Amenazas**. Estos son factores externos que podrían perjudicar el
-                        desempeño de tu proyecto. Piensa en obstáculos, riesgos del entorno o la competencia que están
-                        fuera de tu control.
-                    </p>
-                @endif
-            </div>
-
-            {{-- Contenedor de Preguntas CON SCROLL: Cuando el contenido desborda, aparece una barra de desplazamiento --}}
-            {{-- Le damos una altura máxima (max-h-96, que es 24rem o 384px) y overflow-y-auto para el scroll vertical --}}
-            <div class="space-y-8 max-h-96 overflow-y-auto pr-4">
-                @foreach ($currentQuestions as $index => $qData)
-                    <div>
-                        <hr class="w-full bg-custom-blue h-2 rounded-t-md">
-                        {{-- Etiqueta de la pregunta --}}
-                        <label class="block text-gray-700 font-medium mb-3 text-lg">
-                            {{ $index + 1 }}. {{ $qData['question'] }}
-                        </label>
-                        {{-- Contenedor de opciones: Grid para organizar las respuestas en 1 o 2 columnas --}}
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pl-4">
-                            @foreach ($qData['options'] as $option)
-                                <div class="flex items-center">
-                                    {{-- Checkbox para selección múltiple --}}
-                                    <input type="checkbox"
-                                        id="question_{{ $currentSectionIndex }}_{{ $index }}_option_{{ Str::slug($option) }}"
-                                        wire:model.live="answers.{{ $currentSectionName }}.{{ $index }}"
-                                        value="{{ $option }}"
-                                        class="form-checkbox h-5 w-5 text-red-600 rounded focus:ring-red-500">
-                                    {{-- Etiqueta del checkbox, vinculada al ID del input para accesibilidad --}}
-                                    <label
-                                        for="question_{{ $currentSectionIndex }}_{{ $index }}_option_{{ Str::slug($option) }}"
-                                        class="ml-2 text-gray-700">
-                                        {{ $option }}
-                                    </label>
-                                </div>
-                            @endforeach
-                        </div>
-                        {{-- Mensaje de error para validación --}}
-                        @error('answers.' . $currentSectionName . '.' . $index)
-                            <span class="text-red-500 text-sm mt-2 block">{{ $message }}</span>
-                        @enderror
-                    </div>
-                @endforeach
-            </div>
-
-            {{-- Controles de navegación/Envío: Botones "Atrás", "Siguiente" o "Enviar" --}}
-            <div class="flex justify-end space-x-4 mt-8">
-                {{-- Botón "Atrás" --}}
-                <button wire:click="previousPage" @if ($currentSectionIndex === 0) disabled @endif
-                    class="px-6 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 disabled:opacity-50 disabled:cursor-not-allowed transition duration-200 ease-in-out">
-                    Atrás
-                </button>
-
-                {{-- Botón "Siguiente" (si no es la última sección) o "Enviar" (si es la última sección) --}}
-                @if ($currentSectionIndex < $totalSections - 1)
-                    <button wire:click="nextPage"
-                        class="px-6 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition duration-200 ease-in-out">
-                        Siguiente
-                    </button>
-                @else
-                    {{-- Botón "Enviar" en la última sección --}}
-                    <button wire:click="terminarFoda"
-                        class="px-6 py-2 bg-custom-blue text-white rounded-md transition duration-200 ease-in-out">
-                        Terminar
-                    </button>
-                @endif
-            </div>
-
-            {{-- Mensaje de éxito o notificación (opcional, se muestra después de submitFoda) --}}
-            @if (session()->has('message'))
-                <div class="mt-4 p-3 bg-green-100 text-green-700 rounded-md">
-                    {{ session('message') }}
+                <div class="flex items-center justify-center relative border-b border-teal-500 p-2">
+                    A
+                    <span class="absolute bottom-2 text-xs font-normal">Amenazas</span>
                 </div>
-            @endif
+                <div class="flex items-center justify-center relative border-r border-teal-500 p-2">
+                    <span class="absolute top-2 text-xs font-normal">Oportunidades</span>
+                    O
+                </div>
+                <div class="flex items-center justify-center relative p-2">
+                    <span class="absolute top-2 text-xs font-normal">Debilidades</span>
+                    D
+                </div>
+            </div>
         </div>
-    @else
-        {{-- Aquí está el contenido que se muestra cuando fodaCompleted es true (el resumen) --}}
-        <div class="flex flex-col items-center justify-center p-4 min-h-screen">
 
-            {{-- Círculo Central para Mobile (visible solo en pantallas pequeñas) --}}
-            <div
-                class="block md:hidden w-64 h-64 bg-teal-600 rounded-full flex flex-col items-center justify-center shadow-xl mb-8 mx-auto">
-                <div class="grid grid-cols-2 gap-0 w-full h-full text-white text-center font-bold text-4xl">
+        <!-- Diagrama FODA para desktop -->
+        <div class="hidden md:block relative w-full">
+            <!-- Círculo central más pequeño -->
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 w-48 h-48 bg-teal-600 rounded-full shadow-2xl">
+                <div class="grid grid-cols-2 gap-0 w-full h-full text-white text-center font-bold text-3xl">
                     <div class="flex items-center justify-center relative border-r border-b border-teal-500 p-2">
                         F
-                        <span class="absolute bottom-2 text-sm font-normal">Fortalezas</span>
+                        <span class="absolute bottom-2 text-xs font-normal">Fortalezas</span>
                     </div>
                     <div class="flex items-center justify-center relative border-b border-teal-500 p-2">
                         A
-                        <span class="absolute bottom-2 text-sm font-normal">Amenazas</span>
+                        <span class="absolute bottom-2 text-xs font-normal">Amenazas</span>
                     </div>
                     <div class="flex items-center justify-center relative border-r border-teal-500 p-2">
-                        <span class="absolute top-2 text-sm font-normal">Oportunidades</span>
+                        <span class="absolute top-2 text-xs font-normal">Oportunidades</span>
                         O
                     </div>
                     <div class="flex items-center justify-center relative p-2">
-                        <span class="absolute top-2 text-sm font-normal">Debilidades</span>
+                        <span class="absolute top-2 text-xs font-normal">Debilidades</span>
                         D
                     </div>
                 </div>
             </div>
 
-            {{-- Contenedor principal del diagrama FODA --}}
-            <div
-                class="flex flex-col items-center md:grid md:grid-cols-2 gap-x-8 gap-y-6 max-w-6xl w-full mx-auto relative p-4">
-
-                {{-- Nube Superior Izquierda: Fortalezas --}}
-                <div
-                    class="p-4 rounded-lg shadow-md bg-white text-left h-48 overflow-y-auto w-full max-w-sm md:w-auto mb-4 md:mb-0 md:col-span-1 md:mr-36">
-                    <h3 class="font-bold text-gray-800 mb-2">Fortalezas</h3>
-                    @php
-                        $fortalezasPresentes =
-                            isset($answers['Fortalezas']) && count(array_filter($answers['Fortalezas'])) > 0;
-                    @endphp
-                    @if ($fortalezasPresentes)
-                        <ul class="list-none text-gray-700">
-                            @foreach ($answers['Fortalezas'] as $qIndex => $selectedOptions)
-                                @if (!empty($selectedOptions))
-                                    <li class="font-semibold mt-2 text-sm">
-                                        {{ $questions['Fortalezas'][$qIndex]['question'] ?? 'Pregunta Desconocida' }}
-                                    </li>
-                                    <ul class="list-disc list-inside ml-4 text-xs text-gray-600">
-                                        @foreach ($selectedOptions as $option)
-                                            <li>{{ $option }}</li>
-                                        @endforeach
-                                    </ul>
-                                @endif
-                            @endforeach
-                        </ul>
-                    @else
-                        <p class="text-gray-500 text-sm">Sin resultados.</p>
-                    @endif
-                </div>
-
-                {{-- Nube Superior Derecha: Amenazas --}}
-                <div
-                    class="p-4 rounded-lg shadow-md bg-white text-left h-48 overflow-y-auto w-full max-w-sm md:w-auto mb-4 md:mb-0 md:col-span-1 md:ml-36">
-                    <h3 class="font-bold text-gray-800 mb-2">Amenazas</h3>
-                    @php
-                        $amenazasPresentes =
-                            isset($answers['Amenazas']) && count(array_filter($answers['Amenazas'])) > 0;
-                    @endphp
-                    @if ($amenazasPresentes)
-                        <ul class="list-none text-gray-700">
-                            @foreach ($answers['Amenazas'] as $qIndex => $selectedOptions)
-                                @if (!empty($selectedOptions))
-                                    <li class="font-semibold mt-2 text-sm">
-                                        {{ $questions['Amenazas'][$qIndex]['question'] ?? 'Pregunta Desconocida' }}
-                                    </li>
-                                    <ul class="list-disc list-inside ml-4 text-xs text-gray-600">
-                                        @foreach ($selectedOptions as $option)
-                                            <li>{{ $option }}</li>
-                                        @endforeach
-                                    </ul>
-                                @endif
-                            @endforeach
-                        </ul>
-                    @else
-                        <p class="text-gray-500 text-sm">Sin resultados.</p>
-                    @endif
-                </div>
-
-                {{-- Círculo Central FODA para Desktop (visible solo en pantallas medianas y grandes) --}}
-                <div
-                    class="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-64 h-64 md:w-80 md:h-80 bg-teal-600 rounded-full flex flex-col items-center justify-center shadow-xl">
-                    <div class="grid grid-cols-2 gap-0 w-full h-full text-white text-center font-bold text-4xl">
-                        <div class="flex items-center justify-center relative border-r border-b border-teal-500 p-2">
-                            F
-                            <span class="absolute bottom-2 text-sm font-normal">Fortalezas</span>
-                        </div>
-                        <div class="flex items-center justify-center relative border-b border-teal-500 p-2">
-                            A
-                            <span class="absolute bottom-2 text-sm font-normal">Amenazas</span>
-                        </div>
-                        <div class="flex items-center justify-center relative border-r border-teal-500 p-2">
-                            <span class="absolute top-2 text-sm font-normal">Oportunidades</span>
-                            O
-                        </div>
-                        <div class="flex items-center justify-center relative p-2">
-                            <span class="absolute top-2 text-sm font-normal">Debilidades</span>
-                            D
-                        </div>
-                    </div>
-                </div>
-
-                {{-- Nube Inferior Izquierda: Oportunidades --}}
-                <div
-                    class="p-4 rounded-lg shadow-md bg-white text-left h-48 overflow-y-auto w-full max-w-sm md:w-auto mb-4 md:mb-0 md:col-span-1 md:mr-36">
-                    <h3 class="font-bold text-gray-800 mb-2">Oportunidades</h3>
-                    @php
-                        $oportunidadesPresentes =
-                            isset($answers['Oportunidades']) && count(array_filter($answers['Oportunidades'])) > 0;
-                    @endphp
-                    @if ($oportunidadesPresentes)
-                        <ul class="list-none text-gray-700">
-                            @foreach ($answers['Oportunidades'] as $qIndex => $selectedOptions)
-                                @if (!empty($selectedOptions))
-                                    <li class="font-semibold mt-2 text-sm">
-                                        {{ $questions['Oportunidades'][$qIndex]['question'] ?? 'Pregunta Desconocida' }}
-                                    </li>
-                                    <ul class="list-disc list-inside ml-4 text-xs text-gray-600">
-                                        @foreach ($selectedOptions as $option)
-                                            <li>{{ $option }}</li>
-                                        @endforeach
-                                    </ul>
-                                @endif
-                            @endforeach
-                        </ul>
-                    @else
-                        <p class="text-gray-500 text-sm">Sin resultados.</p>
-                    @endif
-                </div>
-
-                {{-- Nube Inferior Derecha: Debilidades --}}
-                <div
-                    class="p-4 rounded-lg shadow-md bg-white text-left h-48 overflow-y-auto w-full max-w-sm md:w-auto md:col-span-1 md:ml-36">
-                    <h3 class="font-bold text-gray-800 mb-2">Debilidades</h3>
-                    @php
-                        $debilidadesPresentes =
-                            isset($answers['Debilidades']) && count(array_filter($answers['Debilidades'])) > 0;
-                    @endphp
-                    @if ($debilidadesPresentes)
-                        <ul class="list-none text-gray-700">
-                            @foreach ($answers['Debilidades'] as $qIndex => $selectedOptions)
-                                @if (!empty($selectedOptions))
-                                    <li class="font-semibold mt-2 text-sm">
-                                        {{ $questions['Debilidades'][$qIndex]['question'] ?? 'Pregunta Desconocida' }}
-                                    </li>
-                                    <ul class="list-disc list-inside ml-4 text-xs text-gray-600">
-                                        @foreach ($selectedOptions as $option)
-                                            <li>{{ $option }}</li>
-                                        @endforeach
-                                    </ul>
-                                @endif
-                            @endforeach
-                        </ul>
-                    @else
-                        <p class="text-gray-500 text-sm">Sin resultados.</p>
-                    @endif
-                </div>
+            <!-- Textareas posicionados alrededor del círculo -->
+            <!-- Fortalezas - Arriba Izquierda -->
+            <div class="absolute top-0 left-0 w-64 p-4 rounded-xl shadow-lg bg-white">
+                <h3 class="font-bold text-gray-800 text-base mb-3">Escribe Aquí Tus Fortalezas</h3>
+                <textarea
+                    wire:model.live="fortaleza"
+                    class="w-full h-24 p-3 text-sm text-gray-700 bg-white border-2 border-gray-200 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200"
+                    placeholder="Escribe tus fortalezas aquí...">
+                </textarea>
+                @error('fortaleza')
+                    <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span>
+                @enderror
             </div>
 
-            {{-- Botones Inferiores - Fluyen con el contenido y se centran --}}
-            <div class="mt-8 flex space-x-4 justify-center w-full max-w-6xl">
-                <button wire:click="terminarFoda" onclick="window.location='{{ route('cuaderno.actividades') }}'"
-                    class="px-6 py-2 bg-custom-blue text-white rounded-md transition duration-200 ease-in-out">
+            <!-- Amenazas - Arriba Derecha -->
+            <div class="absolute top-0 right-0 w-64 p-4 rounded-xl shadow-lg bg-white">
+                <h3 class="font-bold text-gray-800 text-base mb-3">Escribe Aquí Tus Amenazas</h3>
+                <textarea
+                    wire:model.live="amenazas"
+                    class="w-full h-24 p-3 text-sm text-gray-700 bg-white border-2 border-gray-200 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200"
+                    placeholder="Escribe tus amenazas aquí...">
+                </textarea>
+                @error('amenazas')
+                    <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <!-- Oportunidades - Abajo Izquierda -->
+            <div class="absolute bottom-0 left-0 w-64 p-4 rounded-xl shadow-lg bg-white">
+                <h3 class="font-bold text-gray-800 text-base mb-3">Escribe Aquí Tus Oportunidades</h3>
+                <textarea
+                    wire:model.live="oportunidad"
+                    class="w-full h-24 p-3 text-sm text-gray-700 bg-white border-2 border-gray-200 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200"
+                    placeholder="Escribe tus oportunidades aquí...">
+                </textarea>
+                @error('oportunidad')
+                    <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <!-- Debilidades - Abajo Derecha -->
+            <div class="absolute bottom-0 right-0 w-64 p-4 rounded-xl shadow-lg bg-white">
+                <h3 class="font-bold text-gray-800 text-base mb-3">Escribe Aquí Tus Debilidades</h3>
+                <textarea
+                    wire:model.live="debilidad"
+                    class="w-full h-24 p-3 text-sm text-gray-700 bg-white border-2 border-gray-200 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200"
+                    placeholder="Escribe tus debilidades aquí...">
+                </textarea>
+                @error('debilidad')
+                    <span class="text-red-500 text-xs mt-1 block">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <!-- Espaciador para dar altura al contenedor relativo -->
+            <div class="w-full h-80"></div>
+        </div>
+
+        <!-- Versión móvil de textareas -->
+        <div class="block md:hidden w-full space-y-6">
+            <!-- Fortalezas -->
+            <div class="p-4 rounded-xl shadow-lg bg-white">
+                <h3 class="font-bold text-gray-800 text-lg mb-4">Escribe Aquí Tus Fortalezas</h3>
+                <textarea
+                    wire:model.live="fortaleza"
+                    class="w-full h-32 p-4 text-gray-700 bg-white border-2 border-gray-200 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200"
+                    placeholder="Escribe tus fortalezas aquí...">
+                </textarea>
+                @error('fortaleza')
+                    <span class="text-red-500 text-sm mt-1 block">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <!-- Amenazas -->
+            <div class="p-4 rounded-xl shadow-lg bg-white">
+                <h3 class="font-bold text-gray-800 text-lg mb-4">Escribe Aquí Tus Amenazas</h3>
+                <textarea
+                    wire:model.live="amenazas"
+                    class="w-full h-32 p-4 text-gray-700 bg-white border-2 border-gray-200 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200"
+                    placeholder="Escribe tus amenazas aquí...">
+                </textarea>
+                @error('amenazas')
+                    <span class="text-red-500 text-sm mt-1 block">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <!-- Oportunidades -->
+            <div class="p-4 rounded-xl shadow-lg bg-white">
+                <h3 class="font-bold text-gray-800 text-lg mb-4">Escribe Aquí Tus Oportunidades</h3>
+                <textarea
+                    wire:model.live="oportunidad"
+                    class="w-full h-32 p-4 text-gray-700 bg-white border-2 border-gray-200 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200"
+                    placeholder="Escribe tus oportunidades aquí...">
+                </textarea>
+                @error('oportunidad')
+                    <span class="text-red-500 text-sm mt-1 block">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <!-- Debilidades -->
+            <div class="p-4 mt-[100px] rounded-xl shadow-lg bg-white">
+                <h3 class="font-bold text-gray-800 text-lg mb-4">Escribe Aquí Tus Debilidades</h3>
+                <textarea
+                    wire:model.live="debilidad"
+                    class="w-full h-32 p-4 text-gray-700 bg-white border-2 border-gray-200 rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200"
+                    placeholder="Escribe tus debilidades aquí...">
+                </textarea>
+                @error('debilidad')
+                    <span class="text-red-500 text-sm mt-1 block">{{ $message }}</span>
+                @enderror
+            </div>
+        </div>
+
+        <!-- Botones de acción -->
+        <div class="mt-12 flex flex-col sm:flex-row gap-4 justify-center w-full px-4">
+            <button wire:click="guardarFoda"
+                class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg shadow-md transition duration-200 text-lg font-medium">
+                {{ $fodaExistente ? 'Actualizar FODA' : 'Guardar FODA' }}
+            </button>
+
+            <button wire:click="limpiarCampos"
+                class="bg-yellow-500 hover:bg-yellow-600 text-white px-8 py-3 rounded-lg shadow-md transition duration-200 text-lg font-medium">
+                Limpiar
+            </button>
+
+            <a href="/cuaderno-actividades" class="w-full sm:w-auto">
+                <button wire:click="goBack"
+                    class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg shadow-md transition duration-200 w-full text-lg font-medium">
                     Salir
                 </button>
-            </div>
+            </a>
+        </div>
+    </div>
 
-            {{-- Mensajes flash (opcional) --}}
-            @if (session()->has('info'))
-                <div class="absolute top-4 right-4 p-3 bg-blue-100 text-blue-700 rounded-md shadow-md">
-                    {{ session('info') }}
-                </div>
-            @endif
+    <!-- Mensajes flash -->
+    @if (session()->has('info'))
+        <div class="fixed top-6 right-6 p-4 bg-green-100 border-l-4 border-green-500 text-green-700 rounded-lg shadow-lg z-50 max-w-xs">
+            {{ session('info') }}
+        </div>
+    @endif
+
+    @if (session()->has('error'))
+        <div class="fixed top-6 right-6 p-4 bg-red-100 border-l-4 border-red-500 text-red-700 rounded-lg shadow-lg z-50 max-w-xs">
+            {{ session('error') }}
         </div>
     @endif
 </div>

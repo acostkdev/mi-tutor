@@ -3,11 +3,14 @@
 namespace App\Livewire;
 
 use Livewire\Component;
+use App\Models\Lectura;
+use App\Models\Tutorado;
 
 class ComprensionLectorae extends Component
 {
     public $readingTab = 'introduction';
     public $readingQuizAnswers = [];
+    public $idCuentaTutorado; // Propiedad para almacenar el ID del tutorado
     public $readingQuizQuestions = [
         [
             'question' => '¿Cuál es la paradoja central que plantea la Inteligencia Artificial, según el texto?',
@@ -115,6 +118,26 @@ class ComprensionLectorae extends Component
 
     public function mount()
     {
+        // Validar CURP en sesión
+        $curp = session('curp');
+
+        if (!$curp) {
+            abort(403, 'No tienes una sesión activa.');
+        }
+
+        $tutorado = Tutorado::where('curp', $curp)->first();
+
+        if (!$tutorado) {
+            abort(403, 'No tienes un tutorado asociado.');
+        }
+
+        // Obtener el ID correcto del tutorado
+        $this->idCuentaTutorado = $tutorado->idCuentaTutorado ?? $tutorado->idCuenta;
+
+        if (!$this->idCuentaTutorado) {
+            abort(403, 'No se pudo obtener el ID de la cuenta del tutorado.');
+        }
+
         // Inicializa las respuestas del cuestionario a null o vacío para cada pregunta
         foreach ($this->readingQuizQuestions as $index => $q) {
             $this->readingQuizAnswers['q' . ($index + 1)] = null;
@@ -137,6 +160,12 @@ class ComprensionLectorae extends Component
                 $this->correctAnswersCount++;
             }
         }
+
+        // Guardar en la base de datos
+        Lectura::create([
+            'nivelComprensionLectora' => $this->correctAnswersCount,
+            'idCuentaTutorado' => $this->idCuentaTutorado,
+        ]);
 
         $this->quizSubmitted = true;
         session()->flash('message', 'Cuestionario completado. ¡Revisa tus resultados!');

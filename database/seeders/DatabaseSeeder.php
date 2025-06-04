@@ -12,6 +12,8 @@ use Database\Seeders\TutorSeeder;
 use Database\Seeders\UserSeeder;
 use Database\Seeders\TutoradoSeeder;
 use Database\Seeders\ActividadesGeneralSeeder;
+use Database\Seeders\EstudianteSeeder;
+
 
 class DatabaseSeeder extends Seeder
 {
@@ -20,7 +22,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-       // $this->call(AlexisTutoresTutorados::class);
+        //$this->call(AlexisCitas::class);
+        // $this->call(AlexisTutoresTutorados::class);
         // User::factory(10)->create();
 
         /*User::factory()->create([
@@ -40,6 +43,8 @@ class DatabaseSeeder extends Seeder
         VidaSeeder::class,
         LecturaSeeder::class,
         ExamenVocacionalSeeder::class,
+        EstudianteSeeder::class,
+
     ]);
     }
 }

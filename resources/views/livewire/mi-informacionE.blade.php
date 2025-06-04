@@ -37,7 +37,7 @@
 
 <!-- Pregunta 3: Condición especial -->
 <div class="mb-4">
-    <label class="block text-gray-700 mb-2">¿Usted tiene alguna condición especial?</label>
+    <label class="block text-gray-700 mb-2">¿Usted tiene alguna situación psicologica?</label>
     <select wire:model.defer="PsychologicalSituation" class="block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500" x-model="condition">
         <option value="">--Seleccione una opción--</option>
         <option value="Sí">Sí</option>
