@@ -32,10 +32,11 @@ configure-job:
     - npm run build
     - php artisan key:generate
     - php artisan migrate --seed
+    - php artisan db:seed
     - php artisan storage:link
     - php artisan cache:clear
     - php artisan key:generate --env=testing
-    - php artisan test --filter=ProductosAPITest
+    - php artisan test --filter=UserApiTest
 
 test-job:
   stage: testing
