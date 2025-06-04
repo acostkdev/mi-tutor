@@ -35,14 +35,19 @@ class MiInformacionEEditar extends Component
 
     public function mount()
     {
-        $curpEstatica = "GALA850615HMCRPN08";
+    $curp = session('curp');
 
-        $tutorado = Tutorado::where('curp', $curpEstatica)->first();
+    if (!$curp) {
+        abort(403, 'No hay CURP en la sesión. Por favor inicia sesión.');
+    }
 
-        if (!$tutorado) {
-            abort(403, 'No se encontró el tutorado con la CURP proporcionada');
-        }
+    // 📌 Buscar el tutorado asociado a la CURP
+    $tutorado = Tutorado::where('curp', $curp)->first();
 
+
+
+    // Si quieres, puedes asignar el tutorado a una propiedad pública
+    $this->tutorado = $tutorado;
         $this->nombres = $tutorado->nombres;
         $this->apellidoPaterno = $tutorado->apellidoPaterno;
         $this->apellidoMaterno = $tutorado->apellidoMaterno;
@@ -56,7 +61,7 @@ class MiInformacionEEditar extends Component
         $this->calleYnumero = $tutorado->calleYnumero;
         $this->codigoPostal = $tutorado->codigoPostal;
         $this->colonia = $tutorado->colonia;
-        $this->foto = $tutorado->foto ?? null;
+        $this->foto = $tutorado->fotoPerfil ?? null;
     }
 
 
@@ -64,9 +69,14 @@ class MiInformacionEEditar extends Component
 {
     $this->validate();
 
-    $curpEstatica = "CURP1234567890123";
+    $curp = session('curp');
 
-    $tutorado = Tutorado::where('curp', $curpEstatica)->firstOrFail();
+    if (!$curp) {
+        abort(403, 'No hay CURP en la sesión. Por favor inicia sesión.');
+    }
+
+    // 📌 Buscar el tutorado asociado a la CURP
+    $tutorado = Tutorado::where('curp', $curp)->first();
 
     $tutorado->update([
         'nombres' => $this->nombres,
@@ -81,15 +91,21 @@ class MiInformacionEEditar extends Component
         'estado' => $this->estado,
         'calleYnumero' => $this->calleYnumero,
         'codigoPostal' => $this->codigoPostal,
-        'colonia' => $this->colonia
+        'colonia' => $this->colonia,
+        'fotoPerfil' => $this->foto 
 
     ]);
-        if ($this->nuevaFoto) {
-        $nombreArchivo = $this->nuevaFoto->store('fotos', 'public');
-        $tutorado->fotoPerfil = $nombreArchivo;
-         $tutorado->save();
+      if ($this->nuevaFoto) {
+    $rutaFoto = $this->nuevaFoto->store('fotos', 'public');
+    $this->foto = $rutaFoto;
 
-    }
+    // 🔥 ACTUALIZAR la columna 'fotoPerfil' en la base de datos
+    $tutorado->update([
+        'fotoPerfil' => $rutaFoto,
+    ]);
+}
+
+
 
 
     session()->flash('mensaje', '¡Datos actualizados correctamente!');

@@ -10,9 +10,16 @@
         <div class="lg:col-span-2 space-y-6">
             <!-- Datos generales -->
             <div class="bg-white rounded-lg shadow">
-                <div class="bg-[#86A0FE] text-white p-1 rounded-t-lg shadow-sm mb-2 text-center">
-                    <h2 class="text-xl font-medium">Bienvenido {{ $tutorado->nombres }}</h2>
-                </div>
+                @if ($tutorado)
+    <div class="bg-[#86A0FE] text-white p-1 rounded-t-lg shadow-sm mb-2 text-center">
+        <h2 class="text-xl font-medium">Bienvenido {{ $tutorado->nombres }}</h2>
+    </div>
+@else
+    <div class="bg-[#86A0FE] text-white p-1 rounded-t-lg shadow-sm mb-2 text-center">
+        <h2 class="text-xl font-medium">Bienvenido, Usuario desconocido</h2>
+    </div>
+@endif
+
                 <div class="p-4 pl-0">
 
                    <h3 class="text-black font-normal mb-4 pl-3 flex items-center gap-2">Seleccione la opción que requiera de acuerdo a sus actividades en:
@@ -23,16 +30,28 @@
 
 
 
-                    <div class="rounded-md p-1">
-                        <div class="space-y-2">
-                            <p class="pl-3"><span class="font-medium">Matrícula: {{ $tutorado->idCuentaTutorado }} </span> </p>
-                            <p class="pl-3"><span class="font-medium">Carrera deseada: {{ $tutorado->carrera }} </span> </p>
-                            <p class="pl-3">
-                                <span class="font-medium">Necesidad especial:</span>
-                                <span class="bg-red-100 text-red-600 px-2 py-0.5 rounded text-xs font-semibold">SI/NO</span>
-                            </p>
-                        </div>
-                    </div>
+                    @if ($tutorado)
+    <div class="rounded-md p-1">
+        <div class="space-y-2">
+            <p class="pl-3"><span class="font-medium">Matrícula: {{ $tutorado->idCuentaTutorado }} </span> </p>
+            <p class="pl-3"><span class="font-medium">Carrera deseada: {{ $tutorado->carrera }} </span> </p>
+            <p class="pl-3"><span class="font-medium">Razones carrera: {{ $tutorado->razonesCarrera }} </span> </p>
+
+            <p class="pl-3">
+                <span class="font-medium">Necesidad especial:</span>
+                <!-- Cambio aquí: usar la variable del componente en lugar del texto estático -->
+                <span class="@if($necesidad_especial === 'SI') bg-red-100 text-red-600 @else bg-red-100 text-red-600 @endif px-2 py-0.5 rounded text-xs font-semibold">
+                    {{ $necesidad_especial }}
+                </span>
+            </p>
+        </div>
+    </div>
+@else
+    <div class="rounded-md p-1">
+        <p class="text-red-500 font-semibold">No se encontró información del tutorado.</p>
+    </div>
+@endif
+
                 </div>
             </div>
 

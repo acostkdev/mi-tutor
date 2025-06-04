@@ -4,4 +4,5 @@
 
 @section('content')
     @livewire('mi-informacionE-editar')
+    
 @endsection

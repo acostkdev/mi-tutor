@@ -13,19 +13,32 @@ class InicioEstudiante extends Component
     public $carrera;
     public $necesidad_especial;
     public $tutorado;
-  public function mount()
-{
-    $tutorado = \App\Models\Tutorado::first(); // 👈 así jalas el primero de la tabla
+    public $razonesCarrera;
 
-    if ($tutorado) {
-        $this->tutorado = $tutorado;
-        $this->nombre = $tutorado->nombres;
-        $this->matricula = $tutorado->idCuentaTutorado;
-        $this->carrera = $tutorado->carrera;
-        $this->necesidad_especial = $tutorado->necesidad_especial ? 'SI' : 'NO';
+    public function mount()
+    {
+        $curp = session('curp');
+
+        if ($curp) {
+            $this->tutorado = Tutorado::where('curp', $curp)->first();
+            
+            if ($this->tutorado) {
+                $this->nombre = $this->tutorado->nombres;
+                $this->matricula = $this->tutorado->idCuentaTutorado;
+                $this->carrera = $this->tutorado->carrera;
+                $this->razonesCarrera = $this->tutorado->razonesCarrera;
+                
+                // Validación para necesidad especial
+                // Si el campo está vacío, null o es cadena vacía, mostrar "NO"
+                // Si tiene cualquier valor, mostrar "SI"
+                $this->necesidad_especial = (!empty($this->tutorado->necesidadEspecial) && 
+                                           !is_null($this->tutorado->necesidadEspecial) && 
+                                           trim($this->tutorado->necesidadEspecial) !== '') ? 'SI' : 'NO';
+            }
+        } else {
+            $this->tutorado = null;
+        }
     }
-}
-
 
     public function render()
     {

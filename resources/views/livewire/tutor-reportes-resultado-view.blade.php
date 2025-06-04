@@ -15,24 +15,24 @@
 
             <div class="mb-4 bg-gray-200 w-3/4 flex justify-center flex-col lg:flex-row gap-4 lg:gap-12 p-4 rounded-lg mx-auto">
                 <div class="flex flex-col items-center">
-                    <h1 class="text-8xl">{{$sesiones}}</h1>
+                    <h1 class="text-8xl overflow-x-auto overflow-y-hidden">{{$sesiones}}</h1>
                     <p class="text-lg">Sesiones</p>
                 </div>
-                <div class="flex flex-col items-center">
+                <div class="flex flex-col items-center overflow-x-auto">
                     <h1 class="text-8xl">{{$promAsistencia}}%</h1>
                     <p class="text-lg">Asistencia alumnos</p>
                 </div>
-                <div class="flex flex-col items-center">
+                <div class="flex flex-col items-center overflow-x-auto">
                     <h1 class="text-8xl">{{$atenciones}}</h1>
                     <p class="text-lg">Atenciones</p>
                 </div>
             </div>
 
             <div class="text-right">
-                <button wire:click="guardar"
-                    class="bg-blue-500 text-white px-4 py-2 rounded-md hover:bg-blue-600 w-full sm:w-auto">
+                <a href="{{ route('tutor.index') }}"
+                    class="bg-blue-500 text-white px-4 py-2 mb-6 rounded-md hover:bg-blue-600 w-full sm:w-auto inline-block text-center">
                     Volver
-                </button>
+                </a>
             </div>
         </div>
     </div>
