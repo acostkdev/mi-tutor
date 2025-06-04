@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Tutor;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 class TutorController extends Controller
 {
@@ -49,17 +50,45 @@ class TutorController extends Controller
 
     // Actualizar un tutor
     public function update(Request $request, $id)
-    {
-        $tutor = Tutor::findOrFail($id);
+{
+    Log::info('Campos recibidos:', array_keys($request->all()));
 
-        $request->validate([
-            'email' => 'sometimes|email|unique:tutores,email,' . $id . ',idCuentaTutor',
-            // otras validaciones opcionales
-        ]);
 
-        $tutor->update($request->all());
-        return response()->json($tutor);
+    $tutor = Tutor::findOrFail($id);
+    // Validación
+    $request->validate([
+        'nombres' => 'nullable|string|max:100',
+        'apellidoPaterno' => 'nullable|string|max:100',
+        'apellidoMaterno' => 'nullable|string|max:100',
+        'fechaNacimiento' => 'nullable|date',
+        'genero' => 'nullable|string',
+        'telefono' => 'nullable|string',
+        'estadoCivil' => 'nullable|string',
+        'email' => 'sometimes|email|unique:tutores,email,' . $id . ',idCuentaTutor',
+        'municipio' => 'nullable|string',
+        'estado' => 'nullable|string',
+        'calleYnumero' => 'nullable|string',
+        'codigoPostal' => 'nullable|string',
+        'colonia' => 'nullable|string',
+        'foto' => 'nullable|image|max:2048', // <--- este es el nombre correcto desde React
+    ]);
+
+    // Procesar la imagen enviada como 'foto'
+    if ($request->hasFile('foto')) {
+        $path = $request->file('foto')->store('fotos', 'public');
+        $request->merge(['fotoPerfil' => $path]); // fotoPerfil es el campo real de BD
     }
+
+    // Actualiza todo excepto el campo 'foto' (archivo sin guardar directo)
+    $tutor->fill($request->except('foto'));
+    $tutor->save();
+
+    return response()->json([
+        'message' => 'Perfil actualizado correctamente',
+        'tutor' => $tutor,
+        'foto' => $tutor->fotoPerfil ? asset('storage/' . $tutor->fotoPerfil) : null,
+    ]);
+}
 
     // Eliminar un tutor
     public function destroy($id)

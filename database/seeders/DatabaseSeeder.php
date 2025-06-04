@@ -12,8 +12,6 @@ use Database\Seeders\TutorSeeder;
 use Database\Seeders\UserSeeder;
 use Database\Seeders\TutoradoSeeder;
 use Database\Seeders\ActividadesGeneralSeeder;
-use Database\Seeders\EstudianteSeeder;
-
 
 class DatabaseSeeder extends Seeder
 {
