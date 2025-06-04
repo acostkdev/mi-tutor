@@ -132,10 +132,12 @@
                 Limpiar
             </button>
             
+            <a href="/cuaderno-actividades">
             <button wire:click="goBack"
                 class="bg-blue-500 text-white px-6 py-2 rounded-md hover:bg-blue-600 w-full sm:w-auto transition duration-200">
                 Salir
             </button>
+            </a>
         </div>
 
         {{-- Mensajes flash --}}
