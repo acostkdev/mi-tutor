@@ -34,7 +34,10 @@ class EditarPerfil extends Component
                     $this->user = Tutor::where('curp' , Crypt::decrypt($curp))->with('grupo')->first();
                     //dd($this->user->grupo);
                     break;
-
+                case 'Admin':
+                    $this->user = Tutor::where('curp' , Crypt::decrypt($curp))->with('grupo')->first();
+                    //dd($this->user->grupo);
+                    break;
                 case 'Estudiante':
                     $this->user = Tutorado::where('curp' , Crypt::decrypt($curp))->with('grupo')->first();
                     if($this->user->enfemerdad === null){
@@ -61,7 +64,7 @@ class EditarPerfil extends Component
 
 
         } catch (\Throwable $th) {
-            redirect()->route('selector');
+            redirect()->route('admin-editar-perfil');
         }
 
     }

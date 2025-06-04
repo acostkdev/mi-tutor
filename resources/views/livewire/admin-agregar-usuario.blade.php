@@ -1,4 +1,16 @@
 <div>
+    @if(session()->has('succesStore'))
+        <div x-data="{ show: true }"
+            x-show="show"
+            x-init="setTimeout(() => show = false, 8000)"
+            class="fixed z-50 bottom-4 right-4 bg-green-500 text-white px-4 py-2 rounded-lg text-3xl shadow-lg transition-opacity duration-300"
+            x-transition:leave="transition ease-in duration-300"
+            x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0">
+            {{ session('succesStore') }}
+        </div>
+    @endif
+
     <h3 class="text-3xl font-medium">Agregar Usuario</h3>
     {{-- INFORMACION DE GENRRAL --}}
     <div class="mt-5 p-6 bg-white font-medium relative rounded-lg shadow-[0_5px_3px_#909497] overflow-x-clip">
