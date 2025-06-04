@@ -46,5 +46,6 @@ class DatabaseSeeder extends Seeder
         EstudianteSeeder::class,
 
     ]);
+            
     }
 }
