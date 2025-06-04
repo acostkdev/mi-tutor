@@ -128,7 +128,7 @@
                             class="object-cover w-full h-full" alt="Perfil">
                     </div>
                     <span class="text-lg font-semibold text-gray-800">
-                        {{ session('curp') ?? 'Usuario' }}
+                        {{ session('nameAdmin') ?? 'Usuario' }}
                     </span>
                 </div>
             </nav>

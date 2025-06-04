@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\Tutor;
 use Livewire\Component;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
@@ -39,11 +40,15 @@ class LoginForm extends Component
         // ⚠️ Simula inicio de sesión: guarda la CURP en sesión
         session(['curp' => $user->curp, 'rol' => $user->rol]);
 
+        if($user->rol === 'Admin'){
+            $admin = Tutor::where('curp',$user->curp)->first();
+            $nameAdmin = $admin->nombres ." ". $admin->apellidoPaterno." ". $admin->apellidoMaterno;
+        }
+
         // Redirige según rol
         return match ($user->rol) {
             'Profesor'   => redirect()->route('tutor.index'),
-            'Admin',
-            'Admin',     => redirect()->route('admin-home-page'),
+            'Admin',     => redirect()->route('admin-home-page')->with('nameAdmin',$nameAdmin),
             'Estudiante' => redirect()->route('dashboardE'),
             default      => redirect('/'),
         };
