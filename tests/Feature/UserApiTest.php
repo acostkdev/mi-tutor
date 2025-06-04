@@ -24,7 +24,7 @@ class UserApiTest extends TestCase
         $data = [
             'curp' => 'GACA030930HGTRNLA9',
             'contrasena' => '12345678',
-            'rol' => 'A'
+            'rol' => 'Admin'
         ];
 
         $response = $this->postJson(route('users.store'), $data);
@@ -104,7 +104,7 @@ class UserApiTest extends TestCase
          Livewire::test(LivewireLoginForm::class)
              ->set('curp', 'wrongCurp123')       // CURP incorrecto
              ->set('contrasena', 'wrongPassword')  // Contraseña incorrecta
-             ->set('rol', 'A')                   // Rol incorrecto
+                               // Rol incorrecto
              ->call('login')                     // Llamamos al método login
              ->assertHasErrors(['curp' => 'exists']); // Verifica que haya un error para el CURP
      }
@@ -120,7 +120,7 @@ class UserApiTest extends TestCase
         DB::table('users')->insert([
             'curp' => 'ABC123456789MICH00',
             'contrasena' => bcrypt('password123'),
-            'rol' => '1',
+            'rol' => 'Admin',
             'created_at' => now(),
             'updated_at' => now(),
         ]);

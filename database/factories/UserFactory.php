@@ -29,7 +29,7 @@ class UserFactory extends Factory
         return [
             'curp' => strtoupper(fake()->regexify('[A-Z0-9]{18}')), // CURP con 18 caracteres
             'contrasena' => bcrypt('12345678'), // Encriptar la contraseña
-            'rol' => fake()->randomElement(['A', 'P' ,'E']), // "A" para admin, "P" para tutor y E para tutorado
+            'rol' => fake()->randomElement(['Admin', 'Profesor' ,'Estudiante']), // "A" para admin, "P" para tutor y E para tutorado
         ];
     }
 
