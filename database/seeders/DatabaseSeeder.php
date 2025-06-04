@@ -12,6 +12,8 @@ use Database\Seeders\TutorSeeder;
 use Database\Seeders\UserSeeder;
 use Database\Seeders\TutoradoSeeder;
 use Database\Seeders\ActividadesGeneralSeeder;
+use Database\Seeders\EstudianteSeeder;
+
 
 class DatabaseSeeder extends Seeder
 {
@@ -30,7 +32,7 @@ class DatabaseSeeder extends Seeder
             'rol' => 'A'
         ]);*/
 
-        /*$this->call([
+        $this->call([
         UserSeeder::class,
         TutorSeeder::class,
         GrupoSeeder::class,
@@ -41,6 +43,8 @@ class DatabaseSeeder extends Seeder
         VidaSeeder::class,
         LecturaSeeder::class,
         ExamenVocacionalSeeder::class,
-    ]);*/
+        EstudianteSeeder::class,
+
+    ]);
     }
 }

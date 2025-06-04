@@ -9,7 +9,7 @@
                           d="M15 19l-7-7 7-7"/>
                 </svg>
             </button>
-            <h2 class="text-xl font-semibold text-gray-800 uppercase">{{ strtoupper($mesActual) }}</h2>
+            <h2 class="text-xl font-semibold text-gray-800 uppercase">{{ strtoupper($mesActual) }} {{ $añoActual }}</h2>
             <button wire:click="mesSiguiente" class="text-gray-500 hover:text-gray-700">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
                      viewBox="0 0 24 24" stroke="currentColor">
@@ -21,16 +21,30 @@
 
         <!-- Lista de citas -->
         <div class="space-y-3">
-            @for ($i = 1; $i <= 7; $i++)
+            @forelse ($citas as $cita)
                 <div class="flex justify-between items-center bg-[#86A0FE] text-white px-4 py-2 rounded-lg">
                     <div class="text-sm">
-                        Cita psicológica, en el aula D2 con el dr. Jorge Ramos.
+                        @if($cita->descripcion)
+                            {{ $cita->descripcion }}
+                        @else
+                            Cita {{ $cita->tipo ?? 'programada' }}
+                            @if($cita->canalizacion)
+                                - {{ $cita->canalizacion }}
+                            @endif
+                        @endif
                     </div>
                     <div class="text-sm">
-                        Lunes, 02 {{ strtoupper($mesActual) }}. 11:30AM-1:30PM
+                        {{ \Carbon\Carbon::parse($cita->fechaCita)->locale('es')->isoFormat('dddd, DD [de] MMMM [de] YYYY') }}
+                        @if(\Carbon\Carbon::parse($cita->fechaCita)->format('H:i') !== '00:00')
+                            - {{ \Carbon\Carbon::parse($cita->fechaCita)->format('h:i A') }}
+                        @endif
                     </div>
                 </div>
-            @endfor
+            @empty
+                <div class="text-center py-8 text-gray-500">
+                    <p>No hay citas programadas para {{ strtolower($mesActual) }} {{ $añoActual }}</p>
+                </div>
+            @endforelse
         </div>
     </div>
 </div>
