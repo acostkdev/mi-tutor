@@ -33,6 +33,12 @@ Route::get('/test', function () {
     return response()->json(['message' => 'API funcionando correctamente']);
 });
 
+Route::middleware('auth:sanctum')->post('/user', [UserController::class, 'updateProfile']);
+
+Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+    return $request->user()->load('tutor');
+});
+
 // Ruta de autenticación para iniciar sesión y obtener un token
 Route::post('/login', function (Request $request) {
     $request->validate([
