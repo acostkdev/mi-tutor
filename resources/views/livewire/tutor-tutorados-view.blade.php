@@ -54,10 +54,10 @@
                 </div>
 
                 {{-- Botón "Ver más" --}}
-                <button wire:click="verDetalles"
-                    class="px-5 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-75 flex-shrink-0 w-full sm:w-auto">
+                <a href="{{ route('tutor.tutorados.tutorado.tutorado', ['idCuentaTutorado' => $tutorado->idCuentaTutorado]) }}"
+                    class="px-5 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition duration-150 ease-in-out focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-opacity-75 flex-shrink-0 w-full sm:w-auto text-center">
                     Ver más
-                </button>
+                </a>
             </div>
         </div>
         @endforeach

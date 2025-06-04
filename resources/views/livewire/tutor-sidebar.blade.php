@@ -55,9 +55,9 @@
         ])>
             {{-- Inicio --}}
             <a href="{{ route('tutor.index') }}" onclick="@this.setActiveSection('inicio')" @class([
-                'flex items-center p-3 rounded-full shadow-md transition duration-200 ease-in-out',
-                'bg-red-400 text-white' => $activeSection === 'inicio',
-                'text-gray-600 hover:bg-gray-100 hover:text-gray-800 rounded-md' =>
+                'flex items-center p-3 rounded-full transition duration-200 ease-in-out',
+                'bg-red-400 text-white rounded-full' => request()->routeIs('tutor.index'),
+                'text-gray-600 hover:bg-gray-100 hover:text-gray-800'=> !request()->routeIs('tutor.index'),
                     $activeSection !== 'inicio',
 
                 // Alineación de los elementos de navegación
@@ -69,19 +69,16 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                 </svg>
-                <span @class([
-                    'sr-only', // Oculto por defecto (si sidebar está contraído)
-                    'not-sr-only' => $isOpen, // Visible si sidebar está expandido
-                ])>Inicio</span>
+                <span @class(['hidden' => !$isOpen,'inline' => $isOpen])>Inicio</span>
             </a>
 
             {{-- Tutorados --}}
-            <a href="{{ route('tutor.tutorados.index') }}" onclick="@this.setActiveSection('tutorados')" @class([
-                'flex items-center p-3 rounded-md transition duration-200 ease-in-out',
-                'bg-red-400 text-white shadow-md rounded-full' =>
+            <a href="{{ route('tutor.tutorados.index') }}" @class([
+                'flex items-center p-3 rounded-full transition duration-200 ease-in-out',
+                'bg-red-400 text-white rounded-full' => request()->routeIs('tutor.tutorados.index','tutor.tutorados.result'),
                     $activeSection === 'tutorados',
-                'text-gray-600 hover:bg-gray-100 hover:text-gray-800' =>
-                    $activeSection !== 'tutorados',
+                'text-gray-600 hover:bg-gray-100 hover:text-gray-800' => !request()->routeIs('tutor.tutorados.index','tutor.tutorados.result'),
+                    $activeSection === 'tutorados',
                 'justify-center' => !$isOpen,
                 'justify-start space-x-3' => $isOpen,
             ])>
@@ -90,15 +87,15 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                 </svg>
-                <span @class(['sr-only', 'not-sr-only' => $isOpen])>Tutorados</span>
+                <span @class(['hidden' => !$isOpen,'inline' => $isOpen])>Tutorados</span>
             </a>
 
             {{-- Actividades --}}
             <a href="{{ route('tutor.actividades.index') }}" onclick="@this.setActiveSection('actividades')" @class([
-                'flex items-center p-3 rounded-md transition duration-200 ease-in-out',
-                'bg-red-400 text-white shadow-md rounded-full' =>
+                'flex items-center p-3 rounded-full transition duration-200 ease-in-out',
+                'bg-red-400 text-white rounded-full' => request()->routeIs('tutor.actividades.index'),
                     $activeSection === 'actividades',
-                'text-gray-600 hover:bg-gray-100 hover:text-gray-800' =>
+                'text-gray-600 hover:bg-gray-100 hover:text-gray-800'=> !request()->routeIs('tutor.actividades.index'),
                     $activeSection !== 'actividades',
                 'justify-center' => !$isOpen,
                 'justify-start space-x-3' => $isOpen,
@@ -108,15 +105,15 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                 </svg>
-                <span @class(['sr-only', 'not-sr-only' => $isOpen])>Actividades</span>
+                <span @class(['hidden' => !$isOpen,'inline' => $isOpen])>Actividades</span>
             </a>
 
             {{-- Asistencia --}}
             <a href="{{ route('tutor.asistencia.seleccion') }}" onclick="@this.setActiveSection('asistencia')" @class([
-                'flex items-center p-3 rounded-md transition duration-200 ease-in-out',
-                'bg-red-400 text-white shadow-md rounded-full' =>
+                'flex items-center p-3 rounded-full transition duration-200 ease-in-out',
+                'bg-red-400 text-white rounded-full' => request()->routeIs('tutor.asistencia.seleccion','tutor-asistencia-index'),
                     $activeSection === 'asistencia',
-                'text-gray-600 hover:bg-gray-100 hover:text-gray-800' =>
+                'text-gray-600 hover:bg-gray-100 hover:text-gray-800'=> !request()->routeIs('tutor.asistencia.seleccion','tutor-asistencia-index'),
                     $activeSection !== 'asistencia',
                 'justify-center' => !$isOpen,
                 'justify-start space-x-3' => $isOpen,
@@ -126,15 +123,15 @@
                     <rect x="3" y="2" width="18" height="28" rx="2" ry="2" stroke-width="2" />
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 17l3 3 5-5" />
                 </svg>
-                <span @class(['sr-only', 'not-sr-only' => $isOpen])>Asistencia</span>
+                <span @class(['hidden' => !$isOpen,'inline' => $isOpen])>Asistencia</span>
             </a>
 
             {{-- Reportes --}}
             <a href="{{ route('tutor.reportes.index') }}" onclick="@this.setActiveSection('reportes')" @class([
-                'flex items-center p-3 rounded-md transition duration-200 ease-in-out',
-                'bg-red-400 text-white shadow-md rounded-full' =>
+                'flex items-center p-3 rounded-full transition duration-200 ease-in-out',
+                'bg-red-400 text-white rounded-full' => request()->routeIs('tutor.reportes.index'),
                     $activeSection === 'reportes',
-                'text-gray-600 hover:bg-gray-100 hover:text-gray-800' =>
+                'text-gray-600 hover:bg-gray-100 hover:text-gray-800'=> !request()->routeIs('tutor.reportes.index'),
                     $activeSection !== 'reportes',
                 'justify-center' => !$isOpen,
                 'justify-start space-x-3' => $isOpen,
@@ -144,7 +141,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                         d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
-                <span @class(['sr-only', 'not-sr-only' => $isOpen])>Reportes</span>
+                <span @class(['hidden' => !$isOpen,'inline' => $isOpen])>Reportes</span>
             </a>
         </nav>
     </div>
@@ -159,7 +156,7 @@
         'md:flex',
     ])>
         {{-- Cerrar Sesión --}}
-        <a href="{{ route('logout') }}" @class([
+        <a href="{{ route('login') }}" @class([
             'flex items-center p-3 rounded-md text-gray-600 hover:bg-gray-100 hover:text-gray-800 transition duration-200 ease-in-out',
             'justify-center' => !$isOpen,
             'justify-start space-x-3' => $isOpen,
@@ -170,7 +167,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                     d="M17 16l4-4m0 0l-4-4m4 4H9m4 4v1a2 2 0 01-2 2H7a2 2 0 01-2-2V7a2 2 0 012-2h4a2 2 0 012 2v1" />
             </svg>
-            <span @class(['sr-only', 'not-sr-only' => $isOpen])>Cerrar Sesión</span>
+            <span @class(['hidden' => !$isOpen,'inline' => $isOpen])>Cerrar Sesión</span>
         </a>
     </div>
 </div>

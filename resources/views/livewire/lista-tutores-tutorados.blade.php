@@ -1,7 +1,7 @@
-<div class="m-10 flex flex-col w-[85%] relative">
+<div class="m-10 flex flex-col w-[90%] relative">
 
-    <div class="flex">
-        <div class="w-[500px] p-1 text-xl font-medium bg-[#D9D9D9] flex relative rounded-lg justify-evenly items-center cursor-pointer shadow-xl">
+    <div class="flex justify-between">
+        <div class="w-[400px] p-1 text-xl font-medium bg-[#D9D9D9] flex relative rounded-lg justify-evenly items-center cursor-pointer shadow-xl">
             <button wire:click="setTutores(false)" class="z-20 w-[45%] py-3 flex items-center justify-center rounded-lg "
                     :class="{ 'bg-[#86DE91]': @json($tutores === false), 'hover:bg-[#ecfcee]': @json($tutores === true) }">
                         <img class="w-[26px] mr-2" src="{{ asset('icons/manzana.png') }}"/>Tutores
@@ -11,6 +11,8 @@
                         <img class="w-[26px] mr-2" src="{{ asset('icons/gorro-de-graduacion.png') }}"/>Tutorados
             </button>
         </div>
+        <input type="search" wire:model.live='search' placeholder="🔎 Buscar..." class="rounded border-2 mx-4 border-gray-300 w-1/3">
+
         <button wire:click="showModalGrupo" class="ml-10 px-5  shadow-[0px_1px_5px_#a3be8c] text-xl font-medium rounded-lg bg-[#86DE91]">
             Crear Grupo
         </button>
@@ -37,7 +39,7 @@
                 <img class="w-[26px] cursor-pointer " src="{{ asset('icons/menu-de-puntos.png') }}"/>
                 <ul class="z-30 hidden py-3 px-5 top-0 right-0 w-[225px] bg-white rounded-lg shadow-[3px_3px_10px_#909497] absolute group-hover/div:block">
                     <li wire:click='showModal("{{ $element->curp }}")' class="text-nowrap py-1 flex items-center rounded-lg hover:bg-[#ecfcee] cursor-pointer"><img class="w-[40px] px-2" src="{{ asset('icons/wachar-perfil.png') }}"/>Ver perfil</li>
-                    <li class="text-nowrap py-1 flex items-center rounded-lg hover:bg-[#ecfcee] cursor-pointer"><img class="w-[40px] px-2" src="{{ asset('icons/editar-perfil.png') }}"/>Editar perfil</li>
+                    <li wire:click='editarPerfil("{{ Crypt::encrypt($element->curp) }}")' class="text-nowrap py-1 flex items-center rounded-lg hover:bg-[#ecfcee] cursor-pointer"><img class="w-[40px] px-2" src="{{ asset('icons/editar-perfil.png') }}"/>Editar perfil</li>
                     @if($tutores)
                         <li wire:click="showModalAginacion('{{ $element->idCuentaTutorado }}')" class="text-nowrap py-1 flex items-center rounded-lg hover:bg-[#ecfcee] cursor-pointer"><img class="w-[40px] px-2" src="{{ asset('icons/morros.png') }}"/> Asignar grupo</li>
                     @endif
@@ -106,7 +108,7 @@
                     <div class="px-7 py-3 w-full relative bg-white rounded-lg border shadow-[0_2px_5px_#909497] ">
                 @if (isset($usuario))
                         <h2 class=" mb-3 bg-[#86DE91] text-xl rounded-xl px-5 px-3 w-fit">Informacion General</h2>
-                        <img class="absolute w-[225px] rounded-full border-2 border-black top-[5%]  right-[10%]" src="{{ asset('icons/foto-de-perfil-example.jpg') }}"/>
+                        <img class="absolute w-[225px] h-[225px] rounded-full border-2 border-black top-[5%]  right-[10%]" src="{{ $usuario->fotoPerfil }}"/>
                         <p class="my-1 mx-6">Nombre: {{ $usuario->nombres ." ".$usuario->apellidoPaterno." ".$usuario->apellidoMaterno}}</p>
                         <p class="my-1 mx-6">Fecha de nacimiento: {{ $usuario->fechaNacimiento }}</p>
                         <p class="my-1 mx-6">Genero: {{ $usuario->genero }}</p>

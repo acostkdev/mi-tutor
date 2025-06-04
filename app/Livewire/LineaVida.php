@@ -7,7 +7,7 @@ use App\Models\Vida;
 use App\Models\Tutorado;
 use Carbon\Carbon;
 
-class Lineavida extends Component
+class LineaVida extends Component
 {
     public $fechas = [];
     public $hitos = [];
@@ -150,8 +150,9 @@ class Lineavida extends Component
         }
     }
 
+    public $reviewing = false;
     public function render()
     {
-        return view('livewire.lineavida');
+        return view('livewire.linea-vida');
     }
 }

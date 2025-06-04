@@ -40,6 +40,7 @@
         Consultar
     </a>
 @else
+    <span class="text-red-600">No tiene chiste presionar el boton si no haz realizado el examen </br></span>
 @endif
                 <button onclick="window.location='{{ route('examenv.resultados') }}'" 
                     class="bg-gray-300 hover:bg-gray-400 text-gray-800 px-3 py-1 text-sm rounded">
